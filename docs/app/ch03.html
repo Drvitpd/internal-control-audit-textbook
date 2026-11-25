@@ -1,5 +1,25 @@
 <!doctype html>
-<html lang="th"><head><meta charset="utf-8">
+<html lang="th"><head><meta name="gate-root" content="../"><!--GATE-->
+<style id="gate-css">html.gate-lock body>*:not(#gate){display:none!important}
+#gate{position:fixed;inset:0;z-index:99999;background:#F2F7FB;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Sarabun,system-ui,sans-serif;color:#1d2b3a}
+#gate .gb{background:#fff;border:1px solid #d9e1ea;border-top:5px solid #1F5C8B;border-radius:12px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 6px 24px rgba(31,56,100,.12)}
+#gate img{height:30px}#gate h2{font-size:1.15rem;color:#1F5C8B;margin:12px 0 4px;line-height:1.4}#gate p{margin:0 0 14px;font-size:.95rem;color:#4b5d70;line-height:1.55}
+#gate .row{display:flex;gap:6px;align-items:stretch}#gate .row>*{margin:0;box-sizing:border-box}#gate input[type=password],#gate input[type=text]{flex:1;font:inherit;font-size:1.05rem;padding:10px 12px;border:1px solid #b9c6d4;border-radius:8px;letter-spacing:.06em;min-width:0}
+#gate .eye{font:inherit;padding:0 12px;border:1px solid #b9c6d4;background:#fff;border-radius:8px;cursor:pointer;color:#1F5C8B}
+#gate label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:10px 0 14px;color:#4b5d70}
+#gate .go{width:100%;font:inherit;font-weight:700;font-size:1rem;padding:11px;border:0;border-radius:8px;background:#1F5C8B;color:#fff;cursor:pointer}
+#gate .err{color:#9b2c2c;font-size:.9rem;min-height:1.3em;margin-top:8px}</style>
+<script>(function(){var H="36814aaf3a1d75ace5b20e3e47a9976edb3211618775bd95ed61814baea359b5",K="icia_gate";function ok(){try{return localStorage.getItem(K)===H||sessionStorage.getItem(K)===H}catch(e){return false}}
+if(ok())return;document.documentElement.classList.add("gate-lock");
+function norm(s){return (s||"").toUpperCase().replace(/[\s\-]/g,"")}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function build(){var root=(document.querySelector('meta[name="gate-root"]')||{}).content||"";var d=document.createElement("div");d.id="gate";
+d.innerHTML='<form class="gb" autocomplete="off"><img src="'+root+'img/logo.png" alt="Dr.VIT &amp; PD"><h2>แอปประจำเล่ม<br>การควบคุมภายใน<br>และการตรวจสอบภายใน</h2><p>สำหรับผู้ซื้อตำรา โปรดใส่รหัสเข้าแอปที่พิมพ์ไว้ในตำรา</p><div class="row"><input id="gate-in" type="password" placeholder="รหัสเข้าแอป" aria-label="รหัสเข้าแอป"><button type="button" class="eye" aria-label="แสดงหรือซ่อนรหัส">แสดง</button></div><label><input type="checkbox" id="gate-rem" checked> จำรหัสในเครื่องนี้</label><button class="go" type="submit">เปิดแอป</button><div class="err" role="alert"></div></form>';
+document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("#gate-in"),e=d.querySelector(".err"),b=d.querySelector(".eye");
+b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"ซ่อน":"แสดง";i.focus()};
+f.onsubmit=async function(ev){ev.preventDefault();var h=await sha(norm(i.value));if(h===H){try{(d.querySelector("#gate-rem").checked?localStorage:sessionStorage).setItem(K,H)}catch(x){}document.documentElement.classList.remove("gate-lock");d.remove()}else{e.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";i.select()}};setTimeout(function(){i.focus()},50)}
+if(document.body)build();else document.addEventListener("DOMContentLoaded",build)})();</script>
+<!--/GATE--><meta charset="utf-8">
 <!doctype html>
 <html lang="th">
 <meta charset="utf-8">

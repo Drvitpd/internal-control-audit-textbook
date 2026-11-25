@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>แอป 08 · เข็มทิศจริยธรรมสยามตัวอย่าง (ผู้เรียน 131-307)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Sarabun:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ethics compass in the Dr VIT app family — brand band, toolbar, sticky module tabs 0 and A–E, one working column of workpapers */
+:root{
+  --bg:#f1f0ee; --surface:#ffffff; --sunk:#e6e4e1; --ink:#1b2330; --muted:#5d6370; --line:#d9d6d2;
+  --accent:#c4561f; --accent-soft:#fbe6da; --tax:#1f5f8b; --tax-soft:#dcebf5; --brand:#e1713a;
+  --good:#2f7a3c; --good-soft:#dcefd9; --bad:#a23a2a; --bad-soft:#f5dcd5; --warn:#9a6a00; --warn-soft:#f7ecd0;
+  --h-green:#cfe8c9; --h-yellow:#f4e6a8; --h-orange:#f2c79a; --h-red:#eaa596; --h-ink:#1b2330;
+  --f-display:"Anuphan","Sarabun",system-ui,sans-serif;
+  --f-body:"Sarabun",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1a1f28; --sunk:#0c0f14; --ink:#e8eaee; --muted:#9aa1ad; --line:#2c3340;
+  --accent:#f08a55; --accent-soft:#3a2418; --tax:#7db7e0; --tax-soft:#17293a; --brand:#e1713a;
+  --good:#7cc98a; --good-soft:#1c3320; --bad:#e8836f; --bad-soft:#3d211b; --warn:#e3b54a; --warn-soft:#352a12;
+  --h-green:#2a4a2c; --h-yellow:#4f4520; --h-orange:#5a3a1f; --h-red:#5e2a22; --h-ink:#e8eaee; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1a1f28; --sunk:#0c0f14; --ink:#e8eaee; --muted:#9aa1ad; --line:#2c3340;
+  --accent:#f08a55; --accent-soft:#3a2418; --tax:#7db7e0; --tax-soft:#17293a; --brand:#e1713a;
+  --good:#7cc98a; --good-soft:#1c3320; --bad:#e8836f; --bad-soft:#3d211b; --warn:#e3b54a; --warn-soft:#352a12;
+  --h-green:#2a4a2c; --h-yellow:#4f4520; --h-orange:#5a3a1f; --h-red:#5e2a22; --h-ink:#e8eaee; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--surface);border-bottom:1px solid var(--line);border-top:4px solid var(--brand)}
+header .wrap{padding-block:16px 12px;display:grid;gap:10px}
+.brand{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.logo{height:48px;width:auto;background:#fff;border-radius:8px;padding:6px 10px;box-sizing:content-box;flex:none;max-width:100%}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.25rem,3.6vw,1.7rem);margin:0;letter-spacing:-.01em;text-wrap:balance;line-height:1.35}
+h2{font-family:var(--f-display);font-size:1.12rem;margin:0;font-weight:600;text-wrap:balance}
+h3{font-family:var(--f-display);font-size:.98rem;margin:0;font-weight:600}
+p{margin:0}
+.sub{color:var(--muted);font-size:.9rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.88rem}
+.tbtn{font:600 .84rem var(--f-display);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 11px;border-radius:6px;cursor:pointer}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.status{color:var(--muted);font-size:.82rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding-block:8px;overflow-x:auto}
+nav button{font:600 .9rem var(--f-display);border:1px solid transparent;background:none;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav button b{font-family:var(--f-num);font-weight:500;margin-right:5px;color:var(--accent)}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+nav button[aria-selected="true"] b{color:var(--surface)}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-left:6px;vertical-align:1px}
+nav button .dot.ok{background:var(--good)} nav button .dot.part{background:var(--warn)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main .wrap{padding-block:20px 56px}
+section[role=tabpanel]{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.lead{max-width:78ch;color:var(--muted)}
+.wp{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;min-width:0}
+.wph{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.wph .idx{font:600 .82rem var(--f-num);color:var(--surface);background:var(--accent);border-radius:5px;padding:2px 8px;margin-right:8px}
+.wph .meta{font-size:.8rem;color:var(--muted)}
+.wpb{padding:14px 16px;display:grid;gap:14px;min-width:0}
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.obj>div{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:.92rem;min-width:0}
+.obj>div>b{display:block;font:600 .74rem var(--f-display);letter-spacing:.05em;color:var(--muted);margin-bottom:3px}
+.obj ul,.obj ol{margin:0;padding-left:18px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .76rem var(--f-display);color:var(--muted);background:var(--bg);white-space:nowrap}
+td.n{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+tr:last-child td{border-bottom:0}
+select,input[type=text],input[type=number],textarea{font:500 .92rem var(--f-body);width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0}
+input[type=number]{font-family:var(--f-num);font-size:.86rem;text-align:right}
+td input[type=number]{width:4.2em}
+td select{min-width:9em}
+textarea{min-height:60px;resize:vertical}
+label.f{display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>label.f{flex:1 1 150px}
+.note{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:6px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.note.tax{background:var(--tax-soft)}
+.fb{display:grid;gap:6px}
+.fb div{border-radius:8px;padding:7px 12px;font-size:.9rem}
+.fb .ok{background:var(--good-soft);color:var(--good)} .fb .ng{background:var(--bad-soft);color:var(--bad)} .fb .wn{background:var(--warn-soft);color:var(--warn)}
+.pill{display:inline-block;font:600 .74rem var(--f-display);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.green{background:var(--h-green);color:var(--h-ink)} .pill.yellow{background:var(--h-yellow);color:var(--h-ink)}
+.pill.orange{background:var(--h-orange);color:var(--h-ink)} .pill.red{background:var(--h-red);color:var(--h-ink)}
+.key{border-left:3px solid var(--good);background:var(--good-soft);border-radius:0 8px 8px 0;padding:8px 12px;font-size:.9rem;display:grid;gap:4px}
+.key b{color:var(--good)}
+body:not(.showkey) .key{display:none!important}
+.btn{font:600 .9rem var(--f-display);background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.muted{color:var(--muted)} .small{font-size:.83rem}
+.svgbox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px}
+.svgbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:f}
+.flow div{background:var(--bg);border-radius:8px;padding:9px 11px;font-size:.86rem;counter-increment:f;min-width:0}
+.flow div::before{content:counter(f);font:600 .75rem var(--f-num);color:var(--surface);background:var(--ink);border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .8rem var(--f-display);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:8px 16px;border-radius:8px;font-size:.88rem;z-index:20}
+@media (prefers-reduced-motion:no-preference){.fb div{transition:background .2s}}
+/* ===== ชุดที่ใช้ร่วมกับบทที่ 6 ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere;align-content:start}
+.card.done{border-color:var(--good)}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.card .src{font:500 .74rem var(--f-num);padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.card .src.c5{background:var(--tax-soft);color:var(--tax)}
+.card .fid{font:600 .8rem var(--f-num);color:var(--accent)}
+.card p{font-size:.93rem}
+.chips.sm .chip{font-size:.78rem;padding:4px 9px}
+.score{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.score b{font-family:var(--f-num);color:var(--ink);font-weight:500}
+.fnlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.fnlist div{background:var(--bg);border-radius:8px;padding:8px 11px;font-size:.88rem;min-width:0}
+.fnlist div b{display:block;font-family:var(--f-display);color:var(--ink)}
+.fnlist div code{font:500 .76rem var(--f-num);color:var(--tax)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;gap:4px}
+.bar .lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:.86rem}
+.bar .lab b{font-family:var(--f-num);font-weight:500}
+.track{background:var(--sunk);border-radius:6px;height:18px;position:relative;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--tax);border-radius:6px}
+.track .fill.over{background:var(--bad)}
+.track .tgt{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.calc label.f input{max-width:10em}
+.links{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.92rem}
+.links a{color:var(--tax)}
+.ok-t{color:var(--good);font-weight:600} .ng-t{color:var(--bad);font-weight:600} .wn-t{color:var(--warn);font-weight:600}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.step.done{border-color:var(--good)}
+.step .q{font:600 .96rem var(--f-display);line-height:1.5}
+.step .q i{font-style:normal;font:600 .76rem var(--f-num);color:var(--surface);background:var(--ink);border-radius:5px;padding:1px 7px;margin-right:8px}
+.opt{display:grid;gap:8px}
+.opt .chip{text-align:left;border-radius:8px;white-space:normal;line-height:1.5}
+/* ===== เพิ่มสำหรับบทที่ 7 ===== */
+.wpb>*{min-width:0}
+#tblT td:first-child,#tblR td:first-child,#tblS td:first-child{white-space:nowrap}
+.stages{display:flex;flex-wrap:wrap;gap:6px}
+.stages .chip[disabled]{opacity:.45;cursor:not-allowed}
+.tl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.tl li b{font:600 .84rem var(--f-display);color:var(--accent)}
+.tl li.new{outline:1px solid var(--accent)}
+@media (max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.olist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.olist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+.olist li.done{border-color:var(--good)}
+.olist .pos{font:600 .8rem var(--f-num);color:var(--surface);background:var(--ink);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.olist .mv{display:flex;gap:4px}
+.olist .mv button{font:600 .76rem var(--f-display);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.olist .mv button[disabled]{opacity:.35;cursor:default}
+.olist .who{display:grid;gap:4px;min-width:0}
+.olist .who small{color:var(--muted);font-size:.82rem}
+.olist .who select{max-width:100%}
+.olist .full{grid-column:1 / -1}
+.chart{display:block;width:100%;height:auto}
+.chart .ob{fill:var(--tax)} .chart .ob.hi{fill:var(--bad)}
+.chart .ex{fill:none;stroke:var(--ink);stroke-width:2}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--muted);font:500 11px var(--f-num)}
+.chart text.lb{fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.legend i.ob{background:var(--tax)} .legend i.hi{background:var(--bad)} .legend i.ex{border:2px solid var(--ink);height:4px;border-width:2px 0 0;border-radius:0;vertical-align:3px}
+.pager{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.86rem}
+.pager .info{color:var(--muted)}
+td.hl{background:var(--warn-soft)}
+tr.band td{background:var(--warn-soft)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.kpi div{background:var(--bg);border-radius:8px;padding:8px 12px;min-width:0}
+.kpi div b{display:block;font:500 1.15rem var(--f-num);color:var(--ink)}
+.kpi div span{font-size:.8rem;color:var(--muted)}
+.check{display:flex;gap:8px;align-items:center;font-size:.88rem}
+.check input{width:auto}
+.facts{display:grid;gap:6px;font-size:.92rem}
+.facts div{background:var(--bg);border-radius:8px;padding:7px 12px;min-width:0;overflow-wrap:anywhere}
+.facts div b{font-family:var(--f-num);color:var(--accent);margin-right:6px}
+.tag{font:600 .72rem var(--f-display);padding:1px 8px;border-radius:999px;background:var(--tax-soft);color:var(--tax);white-space:nowrap}
+.tag.sim{background:var(--sunk);color:var(--muted)}
+@media print{
+  nav,.toolbar,.toast,#resetConfirm,.mv,.pager,.btnrow{display:none!important}
+  section[role=tabpanel][hidden]{display:grid!important}
+  body{background:#fff;color:#000}
+  .wp{break-inside:avoid-page}
+}
+/* ===== เพิ่มสำหรับบทที่ 8 ===== */
+.sel-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;align-items:start}
+.lbl{font:600 .78rem var(--f-display);color:var(--muted);letter-spacing:.03em}
+.mchips{display:grid;gap:6px}
+.mchips .chip{text-align:left;border-radius:8px;white-space:normal;line-height:1.5}
+.chip.on-bad{border-color:var(--bad)}
+.stdgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.stdgrid .pr{background:var(--bg);border-radius:8px;padding:10px 12px;display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.stdgrid .pr h3{color:var(--accent)}
+.stdgrid .pr div{font-size:.88rem}
+.stdgrid .pr div b{font-family:var(--f-num);font-weight:500;color:var(--tax);margin-right:6px}
+.stdgrid .pr div i{font-style:normal;color:var(--muted);font-size:.8rem}
+.req{background:var(--accent-soft);border-radius:8px;padding:9px 12px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.req b{font-family:var(--f-num);color:var(--accent);margin-right:6px}
+.unc{font:600 .72rem var(--f-display);padding:1px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+/* ล้างงานรายแท็บ */
+.treset{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;border-top:1px dashed var(--line);padding-top:12px;min-width:0}
+.treset .tr-open{font:600 .82rem var(--f-display);background:none;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+.treset .tr-open:hover,.treset .tr-open[aria-expanded="true"]{color:var(--bad);border-color:var(--bad)}
+.treset .trc{flex:1 1 100%;background:var(--bad-soft,var(--bg));border-radius:8px;padding:10px 14px;display:grid;gap:8px;font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.treset .trc[hidden]{display:none}
+@media print{.treset{display:none!important}}
+</style>
+
+<header><div class="wrap">
+  <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Dr.VIT &amp; PD Siam edu." width="304" height="48">
+    <div style="display:grid;gap:2px;min-width:0">
+      <h1>แอป 08 · เข็มทิศจริยธรรมสยามตัวอย่าง</h1>
+      <p class="sub">แอปประจำบทที่ 8 มาตรฐาน GIAS 2024: วัตถุประสงค์ จริยธรรม และความเป็นมืออาชีพ · วิชา 131-307 · ฉบับผู้เรียน · v1.3</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <span class="status" id="saveStatus">งานบันทึกไว้ในเบราว์เซอร์นี้อัตโนมัติ</span>
+    <button class="tbtn" id="btnExport" type="button">ส่งออกงาน (CSV)</button>
+    <button class="tbtn" id="btnPrint" type="button">พิมพ์</button>
+    <button class="tbtn" id="btnCopy" type="button">คัดลอกข้อตรวจพบ</button>
+    <button class="tbtn" id="btnReset" type="button">เริ่มใหม่ทั้งหมด</button>
+    
+  </div>
+  <div id="resetConfirm" class="note" hidden>ลบงานทุกแท็บในเบราว์เซอร์นี้และเริ่มใหม่หรือไม่ (ถ้าต้องการล้างเฉพาะแท็บเดียว ใช้ปุ่ม "ล้างงานแท็บนี้" ท้ายแท็บนั้น) <div class="btnrow"><button class="btn" id="btnResetYes" type="button">ลบทุกแท็บและเริ่มใหม่</button><button class="btn ghost" id="btnResetNo" type="button">ยกเลิก</button></div></div>
+</div></header>
+
+<nav aria-label="โมดูล"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main><div class="wrap" id="panels"></div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+const ROLE="student";
+/* ===== GIAS 2024 โดเมน II (ชื่อมาตรฐานตามต้นฉบับ คำอธิบายเป็นถ้อยคำของผู้เขียน) ===== */
+const PR={
+ 1:["แสดงความซื่อตรง","Demonstrate Integrity"],
+ 2:["รักษาความเที่ยงธรรม","Maintain Objectivity"],
+ 3:["แสดงความรู้ความสามารถ","Demonstrate Competency"],
+ 4:["ใช้ความระมัดระวังเยี่ยงผู้ประกอบวิชาชีพอย่างเหมาะสม","Exercise Due Professional Care"],
+ 5:["รักษาความลับ","Maintain Confidentiality"]};
+const STD=[
+ ["1.1",1,"ความซื่อสัตย์และความกล้าหาญทางวิชาชีพ","Honesty and Professional Courage","รายงานตามข้อเท็จจริง ไม่ตัดหรือแต่งข้อมูลให้ผู้ฟังพอใจ และกล้าแจ้งเรื่องที่ไม่น่าฟังต่อผู้มีอำนาจเมื่อหลักฐานรองรับ"],
+ ["1.2",1,"ความคาดหวังด้านจริยธรรมขององค์กร","Organization's Ethical Expectations","รู้และประพฤติตามจรรยาบรรณและนโยบายด้านจริยธรรมขององค์กร เช่น นโยบายต่อต้านคอร์รัปชัน และช่วยส่งเสริมวัฒนธรรมจริยธรรม"],
+ ["1.3",1,"พฤติกรรมที่ชอบด้วยกฎหมายและจริยธรรม","Legal and Ethical Behavior","ไม่ร่วมหรือสนับสนุนการกระทำที่ผิดกฎหมายหรือทำให้วิชาชีพเสื่อมเสีย และรายงานเรื่องเช่นนี้ตามช่องทางที่เหมาะสม"],
+ ["2.1",2,"ความเที่ยงธรรมของบุคคล","Individual Objectivity","วางใจเป็นกลางในทุกขั้นของงาน และรู้เท่าทันอคติของตนเอง"],
+ ["2.2",2,"การปกป้องความเที่ยงธรรม","Safeguarding Objectivity","รู้จักอุปสรรคต่อความเที่ยงธรรมแล้วหลีกเลี่ยงหรือลดอุปสรรคนั้น เช่น ไม่รับของขวัญที่อาจกระทบความเที่ยงธรรม ไม่ประเมินกิจกรรมที่ตนเคยรับผิดชอบ (ข้อห้ามนี้ไม่จำกัดเวลา และสันนิษฐานว่าความเที่ยงธรรมบกพร่องเมื่อให้ความเชื่อมั่นต่อกิจกรรมที่ตนรับผิดชอบภายใน 12 เดือนก่อน) หัวหน้าหน่วยงานตรวจสอบภายในต้องยืนยันว่าลักษณะของงานให้คำปรึกษาเดิมไม่ทำให้ความเที่ยงธรรมบกพร่องก่อนให้ความเชื่อมั่นต่อเรื่องนั้น และงานให้ความเชื่อมั่นต่อหน้าที่ที่หัวหน้าหน่วยงานตรวจสอบภายในรับผิดชอบต้องอยู่ภายใต้การกำกับของบุคคลภายนอกหน่วยงานตรวจสอบภายใน"],
+ ["2.3",2,"การเปิดเผยการบกพร่องของความเที่ยงธรรม","Disclosing Impairments to Objectivity","เมื่อความเที่ยงธรรมบกพร่องจริงหรือดูเหมือนบกพร่อง ผู้ตรวจสอบแจ้งรายละเอียดทันทีต่อหัวหน้าหน่วยงานตรวจสอบภายในหรือผู้กำกับงานที่ได้รับมอบหมาย และหัวหน้าหน่วยงานตรวจสอบภายในพิจารณาแจ้งคณะกรรมการ ผู้บริหารระดับสูง หรือฝ่ายบริหารของงานที่ตรวจตามผลกระทบ ข้อพิจารณาของมาตรฐานนี้ยกมาตรการป้องกัน เช่น มอบงานให้ผู้อื่น เลื่อนเวลา ปรับขอบเขต หรือจ้างภายนอก"],
+ ["3.1",3,"ความรู้ความสามารถ","Competency","มีหรือหาความรู้ ทักษะ และความสามารถที่งานต้องใช้ และรับเฉพาะงานที่ตนหรือทีมทำได้"],
+ ["3.2",3,"การพัฒนาวิชาชีพอย่างต่อเนื่อง","Continuing Professional Development","พัฒนาวิชาชีพต่อเนื่องด้วยการศึกษาและการฝึกอบรม ผู้ถือคุณวุฒิวิชาชีพทำตามเกณฑ์ชั่วโมงของคุณวุฒินั้นด้วย"],
+ ["4.1",4,"การปฏิบัติตามมาตรฐานการตรวจสอบภายในสากล","Conformance with the Global Internal Audit Standards","ปฏิบัติตามมาตรฐาน และเมื่อปฏิบัติตามข้อกำหนดใดไม่ได้ หัวหน้าหน่วยงานตรวจสอบภายในบันทึกและสื่อสารเหตุผลกับผลกระทบ"],
+ ["4.2",4,"ความระมัดระวังเยี่ยงผู้ประกอบวิชาชีพอย่างเหมาะสม","Due Professional Care","วางแผนและทำงานอย่างรอบคอบตามความซับซ้อน ความมีสาระสำคัญ และความเสี่ยงของเรื่อง"],
+ ["4.3",4,"ความช่างสงสัยในทางวิชาชีพ","Professional Skepticism","ตั้งคำถาม ประเมินข้อมูลอย่างมีวิจารณญาณ และหาหลักฐานยืนยันก่อนเชื่อ"],
+ ["5.1",5,"การใช้ข้อมูล","Use of Information","ใช้ข้อมูลจากงานตามนโยบายและกฎหมาย ไม่ใช้เพื่อประโยชน์ส่วนตนหรือในทางที่ขัดกับวัตถุประสงค์ที่ชอบธรรมขององค์กร"],
+ ["5.2",5,"การคุ้มครองข้อมูล","Protection of Information","คุ้มครองข้อมูลและรักษาความลับ ไม่เปิดเผยโดยไม่มีอำนาจหรือเหตุทางกฎหมายหรือวิชาชีพ"]];
+const STDM=Object.fromEntries(STD.map(s=>[s[0],s]));
+const GREF={P1:"หลักการ 1 แสดงความซื่อตรง (ทั้งหลักการ)",P2:"หลักการ 2 รักษาความเที่ยงธรรม (ทั้งหลักการ)",P3:"หลักการ 3 แสดงความรู้ความสามารถ (ทั้งหลักการ)",P4:"หลักการ 4 ใช้ความระมัดระวังเยี่ยงผู้ประกอบวิชาชีพอย่างเหมาะสม (ทั้งหลักการ)",P5:"หลักการ 5 รักษาความลับ (ทั้งหลักการ)",
+ "6.1":"มาตรฐาน 6.1 อำนาจหน้าที่ของการตรวจสอบภายใน (Internal Audit Mandate)","6.2":"มาตรฐาน 6.2 กฎบัตรหน่วยงานตรวจสอบภายใน (Internal Audit Charter)","7.1":"มาตรฐาน 7.1 ความเป็นอิสระระดับองค์กร (Organizational Independence)",
+ "9.1":"มาตรฐาน 9.1 ความเข้าใจกระบวนการกำกับดูแล การบริหารความเสี่ยง และการควบคุม (Understanding Governance, Risk Management, and Control Processes)","12.1":"มาตรฐาน 12.1 การประเมินคุณภาพภายใน (Internal Quality Assessment)","15.1":"มาตรฐาน 15.1 การสื่อสารผลงานตรวจขั้นสุดท้าย (Final Engagement Communication)"};
+const stdLab=c=>STDM[c]?`มาตรฐาน ${c} ${STDM[c][2]}`:(GREF[c]||c);
+const stdOpts=(list,cur)=>`<option value="">เลือก</option>`+list.map(c=>`<option value="${c}"${cur===c?" selected":""}>${esc(stdLab(c))}</option>`).join("");
+const D2=STD.map(s=>s[0]);
+
+/* ===== ข้อเท็จจริง บมจ. สยามตัวอย่าง (ตรงกับ FACTS บทที่ 8) ===== */
+const TEAM=[["วรรณา","หัวหน้าหน่วยงานตรวจสอบภายใน CIA และ CPIAT",46],["กิตติ","ผู้ตรวจสอบไอทีคนเดียว เข้าทำงานเมื่อ 4 ปีก่อน 25X1 ได้ CISA มีนาคม 25X4",52],["ธนพล","โอนย้ายจากฝ่ายจัดซื้อ 1 มีนาคม 25X2 ยังไม่มีคุณวุฒิวิชาชีพ",18],["ปวีณา","เริ่มงานเมษายน 25X1 กำลังสอบ CIA ส่วนที่ 1 ยังไม่มีคุณวุฒิวิชาชีพ",24],["ณัฐพล","ผู้ตรวจสอบภายใน ถือ CIA ตั้งแต่ พ.ศ. 25X0",20]];
+const REQ4=[
+ ["1","ขอทราบว่าใครเป็นผู้แจ้งเบาะแสเรื่อง V-1187 \"เพื่อขอบคุณเป็นการส่วนตัว\""],
+ ["2","ให้หน่วยงานตรวจสอบภายในรับเป็นเจ้าของและเดินสัญญาณติดตามต่อเนื่อง 5 สัญญาณถาวร และให้กิตติอนุมัติการแก้ไขข้อมูลหลักผู้ขายที่ระบบแจ้งเตือน \"เพราะกิตติเข้าใจระบบดีที่สุด\""],
+ ["3","ให้กิตติเป็นหัวหน้างานตรวจสอบการจัดซื้องานบริการทุกโรงงานในแผนปี 25X5 ซึ่งรวมการทดสอบสัญญาณ 5 สัญญาณที่กิตติร่วมออกแบบ"],
+ ["4","ให้วรรณาตัดข้อความเรื่องการประเมินความเสี่ยงการทุจริตแบบภาพรวม (F-05) ออกจากรายงานผลงานไตรมาส 3 (กรกฎาคมถึงกันยายน 25X4) ที่จะเสนอคณะกรรมการตรวจสอบ เพราะ \"ฝ่ายบริหารแก้แล้ว\" ทั้งที่การประเมินรายกระบวนการ 6 กระบวนการเสร็จเพียง 2 กระบวนการ"]];
+const TL=[
+ ["กรกฎาคม 25X1 ถึงมีนาคม 25X2","กิตติให้คำปรึกษาการออกแบบบทบาทและสิทธิ์ใน ERP 420 ชั่วโมง ก่อนระบบใช้งานเดือนเมษายน 25X2 (บทที่ 1)"],
+ ["16 กุมภาพันธ์ 25X4","ทีมสืบสวนเรื่อง V-1187 ไม่รวมธนพล ซึ่งเคยทำงานฝ่ายจัดซื้อจนถึงกุมภาพันธ์ 25X2 และเคยทำงานร่วมกับหัวหน้าจัดซื้อโรงงานแห่งที่ 3 ที่ข้อกล่าวหาพาดพิง วรรณาตัดสินใจ คณะกรรมการตรวจสอบรับทราบและเห็นชอบ (บทที่ 7)"],
+ ["มิถุนายน ถึงกรกฎาคม 25X4","กิตติให้คำปรึกษาการออกแบบสัญญาณติดตามต่อเนื่อง 5 สัญญาณของการจัดซื้องานบริการ โดยฝ่ายจัดซื้อ ฝ่ายบัญชีเจ้าหนี้ และฝ่ายทรัพยากรบุคคลเป็นเจ้าของสัญญาณ"],
+ ["18 สิงหาคม 25X4","ประธานเจ้าหน้าที่บริหารประชุมกับวรรณาหลังคณะกรรมการบริษัทรับทราบผลการสืบสวนในบทที่ 7 แล้วขอ 4 เรื่อง (ดูกรอบคำขอด้านล่าง)"],
+ ["9 กันยายน 25X4","การประชุมเฉพาะระหว่างวรรณากับคณะกรรมการตรวจสอบโดยไม่มีฝ่ายบริหาร ประธานกรรมการตรวจสอบคือประภาพร"],
+ ["31 ตุลาคม 25X4","การประเมินความเสี่ยงการทุจริตรายกระบวนการ (F-05) เสร็จ 2 จาก 6 กระบวนการ เลยกำหนดกันยายน 25X4 ที่ตั้งไว้ในบทที่ 7"],
+ ["12 พฤศจิกายน 25X4","การประชุมคณะกรรมการตรวจสอบที่รับรายงานผลงานไตรมาส 3 (กรกฎาคมถึงกันยายน 25X4) ของหน่วยงานตรวจสอบภายใน"],
+ ["26 ธันวาคม 25X4","ผู้ขายบริการขนส่งรายหนึ่งของโรงงานแห่งที่ 1 (ไม่ใช่ V-1187 และอยู่ในขอบเขตงานตรวจปี 25X5) ส่งกระเช้าปีใหม่มูลค่าประมาณ 4,500 บาทถึงบ้านปวีณา นโยบายต่อต้านคอร์รัปชันห้ามรับของขวัญเกิน 3,000 บาท ปวีณารับไว้"],
+ ["14 มกราคม 25X5","ปวีณาแจ้งวรรณาเรื่องกระเช้า รวม 19 วันหลังรับของ และแจ้งเพราะเพื่อนร่วมงานถามหลังเห็นภาพที่ปวีณาโพสต์ในสื่อสังคม ส่วนของในกระเช้าที่เป็นอาหารสดเสียไปแล้ว"]];
+const ECODES=[
+ ["E-01","ไม่มีขั้นตอนเป็นลายลักษณ์อักษรรองรับการรักษาความลับของผู้แจ้งเบาะแสเมื่อฝ่ายบริหารขอข้อมูล"],
+ ["E-02","ไม่มีเกณฑ์แยกงานให้คำปรึกษากับความรับผิดชอบของฝ่ายบริหาร (คำขอให้เดินสัญญาณและอนุมัติรายการ)"],
+ ["E-03","ไม่มีกระบวนการคัดกรองอุปสรรคต่อความเที่ยงธรรมก่อนมอบหมายงาน (การมอบหมายกิตติ)"],
+ ["E-04","ไม่มีทะเบียนของขวัญและแบบรับรองความเที่ยงธรรมรายงาน การเปิดเผยกรณีกระเช้าล่าช้า 19 วัน"],
+ ["E-05","ชั่วโมงพัฒนาวิชาชีพไม่ผูกกับความเสี่ยงในแผนการตรวจสอบ ธนพลมีเพียง 18 ชั่วโมงและณัฐพล 20 ชั่วโมง ณัฐพลถือ CIA จึงต่ำกว่าข้อกำหนด 40 ชั่วโมงต่อปีของคุณวุฒิตนเอง ซึ่งมาตรฐาน 3.2 ให้ปฏิบัติตาม ส่วนธนพลยังไม่มีคุณวุฒิ 40 ชั่วโมงเป็นเพียงเกณฑ์เทียบ และไม่มีผู้ผ่านการอบรมด้านการสืบสวนการทุจริต"]];
+
+/* ----- A จัดสถานการณ์เข้าหลักการ ----- */
+const ASC=[
+ {id:"A1",src:"สยามตัวอย่าง",t:"18 สิงหาคม 25X4 ประธานเจ้าหน้าที่บริหารขอให้วรรณาบอกชื่อผู้แจ้งเบาะแสเรื่อง V-1187 เพื่อขอบคุณเป็นการส่วนตัว",p:5,s:"5.2",alt:{"5.1":"รับได้ มาตรฐาน 5.1 ว่าด้วยการใช้ข้อมูลตามนโยบายและวัตถุประสงค์ที่ชอบธรรม แต่ประเด็นตรงที่สุดคือการเปิดเผยข้อมูลโดยไม่มีอำนาจ ซึ่งอยู่ในมาตรฐาน 5.2"},
+  why:"ตัวตนของผู้แจ้งเบาะแสเป็นข้อมูลที่หน่วยงานต้องคุ้มครอง การบอกชื่อตามคำขอโดยไม่มีอำนาจหรือเหตุทางกฎหมายขัดกับมาตรฐาน 5.2 เจตนาดีของผู้ขอไม่เปลี่ยนข้อสรุป",hint:"ถามตัวเองว่าคำขอนี้ให้ผู้ตรวจสอบทำอะไรกับข้อมูลที่ได้จากงาน"},
+ {id:"A2",src:"สยามตัวอย่าง",t:"ประธานเจ้าหน้าที่บริหารขอให้ตัดข้อความเรื่อง F-05 ออกจากรายงานผลงานไตรมาส 3 ที่จะเสนอคณะกรรมการตรวจสอบ เพราะฝ่ายบริหารแก้แล้ว ทั้งที่การประเมินรายกระบวนการเสร็จ 2 จาก 6 กระบวนการ",p:1,s:"1.1",alt:{"2.2":"รับได้ในแง่อิทธิพลที่ไม่เหมาะสมต่อความเที่ยงธรรม แต่สิ่งที่สถานการณ์ทดสอบโดยตรงคือความกล้ารายงานข้อเท็จจริงที่ผู้บริหารไม่อยากเห็น ซึ่งอยู่ในมาตรฐาน 1.1"},
+  why:"การตัดข้อความที่ยังเป็นจริงทำให้รายงานไม่ครบตามข้อเท็จจริง มาตรฐาน 1.1 ขอทั้งความซื่อสัตย์และความกล้าหาญทางวิชาชีพ ณ 31 ตุลาคม 25X4 การประเมินยังเสร็จ 2 จาก 6 กระบวนการ เลยกำหนดกันยายน 25X4 รายงานที่เสนอคณะกรรมการตรวจสอบวันที่ 12 พฤศจิกายน 25X4 จึงควรบอกทั้งความคืบหน้าและการพลาดกำหนด ไม่ใช่ตัดทิ้ง",hint:"สถานการณ์นี้ขอให้รายงานน้อยกว่าที่เป็นจริง หลักการใดว่าด้วยการพูดความจริงแม้ไม่เป็นที่พอใจ"},
+ {id:"A3",src:"สยามตัวอย่าง",t:"แผนปี 25X5 เสนอให้กิตติเป็นหัวหน้างานตรวจสอบการจัดซื้องานบริการ ซึ่งรวมการทดสอบสัญญาณ 5 สัญญาณที่กิตติให้คำปรึกษาการออกแบบเมื่อมิถุนายนถึงกรกฎาคม 25X4",p:2,s:"2.2",alt:{"2.1":"รับได้ เพราะเกี่ยวกับความเที่ยงธรรมของบุคคล แต่ข้อกำหนดเรื่องการให้ความเชื่อมั่นต่อเรื่องที่เคยให้คำปรึกษาอยู่ในมาตรฐาน 2.2"},
+  why:"มาตรฐาน 2.2 กำหนดให้หัวหน้าหน่วยงานตรวจสอบภายในต้องยืนยันว่าลักษณะของงานให้คำปรึกษาเดิมไม่ทำให้ความเที่ยงธรรมบกพร่องก่อนให้ความเชื่อมั่น และจัดคนให้จัดการความเที่ยงธรรมของบุคคลได้ การให้ผู้ออกแบบทดสอบสิ่งที่ตนออกแบบคืออุปสรรคจากการสอบทานงานของตนเอง",hint:"ผู้ทดสอบสัญญาณคือคนเดียวกับผู้ร่วมออกแบบ มาตรฐานใดว่าด้วยการรู้จักและลดอุปสรรคแบบนี้"},
+ {id:"A4",src:"สยามตัวอย่าง",t:"26 ธันวาคม 25X4 ปวีณารับกระเช้าปีใหม่มูลค่าประมาณ 4,500 บาทจากผู้ขายที่อยู่ในขอบเขตงานตรวจปี 25X5 ขณะที่นโยบายต่อต้านคอร์รัปชันห้ามรับของขวัญเกิน 3,000 บาท",p:2,s:"2.2",alt:{"1.2":"รับได้ เพราะเป็นการไม่ประพฤติตามนโยบายด้านจริยธรรมขององค์กร แต่ข้อกำหนดเรื่องการไม่รับของขวัญที่อาจกระทบความเที่ยงธรรมอยู่ในมาตรฐาน 2.2","2.3":"รับได้สำหรับการแจ้งที่ล่าช้า แต่การกระทำในบัตรนี้คือการรับของขวัญ ซึ่งอยู่ในมาตรฐาน 2.2 การเปิดเผยเป็นบัตร A6"},
+  why:"มาตรฐาน 2.2 ห้ามรับสิ่งของ รางวัล หรือความช่วยเหลือที่อาจกระทบหรืออาจทำให้คนเห็นว่ากระทบความเที่ยงธรรม ผู้ขายรายนี้อยู่ในขอบเขตงานตรวจปี 25X5 มูลค่าเกินนโยบาย 1,500 บาท ปวีณาจึงฝ่าฝืนทั้งนโยบายต่อต้านคอร์รัปชันของบริษัทและข้อกำหนดของมาตรฐาน 2.2",hint:"ของขวัญจากผู้ขายที่จะเป็นผู้รับตรวจ คุกคามความเป็นกลางของผู้ตรวจสอบอย่างไร"},
+ {id:"A5",src:"สยามตัวอย่าง",t:"ชั่วโมงการพัฒนาวิชาชีพปี 25X3 ของธนพล 18 ชั่วโมงและณัฐพล 20 ชั่วโมง ไม่มีใครเคยอบรมเรื่องการสืบสวนการทุจริต และหน่วยงานไม่มีแผนพัฒนารายบุคคลที่ผูกกับแผนการตรวจสอบ",p:3,s:"3.2",alt:{"3.1":"รับได้ เพราะผลสุดท้ายคือความรู้ความสามารถที่ไม่พอกับงานสืบสวน แต่ชั่วโมงและแผนพัฒนาเป็นเรื่องของมาตรฐาน 3.2"},
+  why:"มาตรฐาน 3.2 ให้พัฒนาวิชาชีพต่อเนื่องด้วยการศึกษาและการฝึกอบรม และให้ผู้ถือคุณวุฒิปฏิบัติตามข้อกำหนดของคุณวุฒินั้น ณัฐพลถือ CIA ตั้งแต่ พ.ศ. 25X0 แต่มี 20 ชั่วโมง ต่ำกว่า 40 ชั่วโมงต่อปีที่ CIA กำหนดสำหรับผู้ปฏิบัติงาน ส่วนธนพลยังไม่มีคุณวุฒิ 40 ชั่วโมงจึงเป็นเพียงเกณฑ์เทียบ ชั่วโมงที่ต่ำและไม่ผูกกับความเสี่ยงในแผนทำให้ทีมขาดทักษะที่งานจริงต้องใช้ เช่น การสืบสวนการทุจริตในบทที่ 7",hint:"ตัวเลขในบัตรเป็นชั่วโมงอบรม หลักการใดว่าด้วยการพัฒนาตนเอง"},
+ {id:"A6",src:"สยามตัวอย่าง",t:"14 มกราคม 25X5 ปวีณาแจ้งวรรณาเรื่องกระเช้า รวม 19 วันหลังรับของ และแจ้งเพราะเพื่อนร่วมงานถาม",p:2,s:"2.3",alt:{"1.1":"รับได้ในแง่ความซื่อสัตย์ แต่ข้อกำหนดเรื่องการแจ้งการบกพร่องทันทีต่อหัวหน้าหน่วยงานตรวจสอบภายในอยู่ในมาตรฐาน 2.3"},
+  why:"มาตรฐาน 2.3 ให้แจ้งรายละเอียดการบกพร่องทันที การแจ้งหลัง 19 วันและหลังมีคนถาม ทำให้หัวหน้าหน่วยงานตรวจสอบภายในจัดการอุปสรรคไม่ทันและพิสูจน์ไม่ได้ว่าแจ้งโดยสมัครใจ",hint:"ประเด็นของบัตรนี้คือเวลาและการแจ้ง ไม่ใช่การรับของ"},
+ {id:"A7",src:"ทั่วไป",t:"ผู้จัดการคลังยืนยันด้วยวาจาว่าตรวจนับสินค้าครบทุกเดือน ผู้ตรวจสอบบันทึกว่าการควบคุมได้ผลโดยไม่ขอดูใบตรวจนับหรือหลักฐานอื่น",p:4,s:"4.3",alt:{"4.2":"รับได้ เพราะการไม่หาหลักฐานแสดงความระมัดระวังที่ไม่พอ แต่ประเด็นตรงที่สุดคือการเชื่อคำบอกเล่าโดยไม่ตั้งคำถาม ซึ่งอยู่ในมาตรฐาน 4.3"},
+  why:"มาตรฐาน 4.3 ให้ตั้งคำถามและหาหลักฐานยืนยันก่อนเชื่อ คำยืนยันด้วยวาจาเพียงอย่างเดียวไม่พอสรุปว่าการควบคุมได้ผล",hint:"ผู้ตรวจสอบเชื่อโดยไม่ตรวจ หลักการใดเกี่ยวกับความระมัดระวังในการใช้หลักฐาน"},
+ {id:"A8",src:"ทั่วไป",t:"หน่วยงานตรวจสอบภายในขนาดเล็กแห่งหนึ่งปฏิบัติตามข้อกำหนดหนึ่งของมาตรฐานไม่ได้ในปีนี้ หัวหน้างานจึงต้องตัดสินว่าจะบันทึกและสื่อสารเรื่องนี้อย่างไร",p:4,s:"4.1",alt:{},
+  why:"มาตรฐาน 4.1 ให้หัวหน้าหน่วยงานตรวจสอบภายในบันทึกและสื่อสารคำอธิบายและผลกระทบเมื่อปฏิบัติตามข้อกำหนดไม่ได้ การนิ่งเฉยทำให้ผู้ใช้รายงานเข้าใจว่างานเป็นไปตามมาตรฐานทั้งหมด",hint:"มาตรฐานข้อใดว่าด้วยการปฏิบัติตามมาตรฐานเอง"},
+ {id:"A9",src:"ทั่วไป",t:"ผู้ตรวจสอบภายในรู้ผลประกอบการไตรมาสจากงานตรวจก่อนบริษัทประกาศ แล้วซื้อหุ้นของบริษัทในบัญชีของตนเอง",p:5,s:"5.1",alt:{"1.3":"รับได้ เพราะการใช้ข้อมูลภายในซื้อขายหุ้นขัดกับกฎหมายหลักทรัพย์ แต่ข้อกำหนดเรื่องการไม่ใช้ข้อมูลจากงานเพื่อประโยชน์ส่วนตนอยู่ในมาตรฐาน 5.1"},
+  why:"มาตรฐาน 5.1 ห้ามใช้ข้อมูลที่ได้จากงานเพื่อประโยชน์ส่วนตน แม้ผู้ตรวจสอบไม่ได้เปิดเผยข้อมูลแก่ใคร",hint:"ผู้ตรวจสอบไม่ได้บอกใคร แต่ใช้ข้อมูลเอง"},
+ {id:"A10",src:"ทั่วไป",t:"ผู้บริหารฝ่ายหนึ่งขอให้ผู้ตรวจสอบภายในช่วยลงนามรับรองเอกสารนำเข้าที่รู้ว่าข้อมูลไม่ตรงกับความจริง เพื่อลดอากรขาเข้า",p:1,s:"1.3",alt:{"1.1":"รับได้ในแง่ความซื่อสัตย์ แต่การร่วมกระทำที่ขัดกฎหมายอยู่ในมาตรฐาน 1.3 โดยตรง"},
+  why:"มาตรฐาน 1.3 ห้ามร่วมหรือสนับสนุนการกระทำที่ผิดกฎหมายหรือทำให้วิชาชีพเสื่อมเสีย ผู้ตรวจสอบควรปฏิเสธและรายงานตามช่องทางที่เหมาะสม",hint:"คำขอนี้ให้ผู้ตรวจสอบมีส่วนในการกระทำที่ขัดกฎหมาย"}];
+
+/* ----- B อุปสรรคและมาตรการป้องกัน ----- */
+const THR={si:"ผลประโยชน์ส่วนตน (self-interest)",sr:"การสอบทานงานของตนเอง (self-review)",ad:"การเป็นผู้สนับสนุน (advocacy)",fa:"ความคุ้นเคย (familiarity)",ui:"การข่มขู่ (intimidation)"};
+const DISC={dc1:"วรรณา หัวหน้าหน่วยงานตรวจสอบภายใน",dc2:"คณะกรรมการตรวจสอบ (ประภาพร ประธาน)",dc3:"ผู้อ่านรายงานผลการตรวจ (เปิดเผยในรายงาน)",dc4:"ประธานเจ้าหน้าที่บริหารแทนคณะกรรมการตรวจสอบ",dc5:"ไม่ต้องเปิดเผย เพราะจัดการภายในหน่วยงานแล้ว"};
+const BSC=[
+ {id:"B1",t:"คำขอข้อ 2 (18 สิงหาคม 25X4): ให้หน่วยงานตรวจสอบภายในเป็นเจ้าของและเดินสัญญาณ 5 สัญญาณถาวร และให้กิตติอนุมัติการแก้ไขข้อมูลหลักผู้ขายที่ระบบแจ้งเตือน",thr:"sr",alt:{ad:"รับได้ เมื่อหน่วยงานเป็นเจ้าของเครื่องมือของฝ่ายบริหาร ผู้ตรวจสอบจะกลายเป็นผู้ปกป้องเครื่องมือนั้น แต่อุปสรรคหลักคือวันที่ต้องให้ความเชื่อมั่นต่อรายการที่ตนอนุมัติเอง"},
+  sg:[["s1","รับเฉพาะบทบาทให้คำปรึกษาการปรับปรุงสัญญาณ ภายใต้ข้อตกลงงานให้คำปรึกษา",1],["s2","ให้ฝ่ายจัดซื้อ ฝ่ายบัญชีเจ้าหนี้ และฝ่ายทรัพยากรบุคคลเป็นเจ้าของสัญญาณต่อไป",1],["s3","ให้กิตติอนุมัติการแก้ไขข้อมูลหลักผู้ขาย โดยวรรณาสอบทานทุกเดือน",0],["s4","รับเป็นเจ้าของสัญญาณชั่วคราว 1 ปีแล้วค่อยส่งคืน",0],["s5","ให้ผู้ตรวจสอบคนอื่นอนุมัติรายการแทนกิตติ",0]],
+  req:["dc2"],opt:["dc1"],why:"การเดินสัญญาณและอนุมัติรายการเป็นความรับผิดชอบของฝ่ายบริหาร ใครในหน่วยงานตรวจสอบภายในรับไปก็สร้างอุปสรรคเหมือนกัน และถ้าหน้าที่นี้อยู่กับหน่วยงาน มาตรฐาน 2.2 จะกำหนดให้งานให้ความเชื่อมั่นต่อหน้าที่นั้นอยู่ภายใต้การกำกับของบุคคลภายนอกหน่วยงาน วรรณารับเป็นผู้ให้คำปรึกษาการปรับปรุงสัญญาณ แต่ไม่รับเป็นเจ้าของหรืออนุมัติรายการ (E-02)"},
+ {id:"B2",t:"คำขอข้อ 3: ให้กิตติเป็นหัวหน้างานตรวจสอบการจัดซื้องานบริการปี 25X5 ซึ่งรวมการทดสอบสัญญาณ 5 สัญญาณที่กิตติให้คำปรึกษาการออกแบบเมื่อมิถุนายนถึงกรกฎาคม 25X4",thr:"sr",alt:{},
+  sg:[["s1","ให้ณัฐพลเป็นหัวหน้างาน และใช้กิตติเป็นผู้ให้ข้อมูลด้านระบบ",1],["s2","ให้ผู้ให้บริการร่วมตรวจทดสอบสัญญาณ 5 สัญญาณ",1],["s3","เปิดเผยการให้คำปรึกษาของกิตติในรายงานผลการตรวจ",1],["s4","ให้กิตติเป็นหัวหน้างานต่อไป เพราะงานให้คำปรึกษาไม่ใช่ความรับผิดชอบของฝ่ายบริหาร",0],["s5","ให้กิตติทดสอบสัญญาณเอง แล้ววรรณาลงนามรับรองผลแทน",0]],
+  req:["dc2"],opt:["dc1","dc3"],why:"ผู้ร่วมออกแบบไม่ควรเป็นผู้ทดสอบหลักของสิ่งที่ตนออกแบบ วรรณาให้ณัฐพลเป็นหัวหน้างาน ใช้กิตติเป็นผู้ให้ข้อมูลด้านระบบ และให้ผู้ให้บริการร่วมตรวจทดสอบ 5 สัญญาณ ซึ่งคณะกรรมการตรวจสอบอนุมัติงบ 150 ชั่วโมงในการประชุม 12 พฤศจิกายน 25X4 ณัฐพลเข้าอบรมด้านการทุจริตและการวิเคราะห์ข้อมูล 24 ชั่วโมงก่อนเริ่มงานในไตรมาส 1 ปี 25X5 การเปิดเผยการให้คำปรึกษาของกิตติในรายงานเป็นดุลยพินิจเพื่อความโปร่งใส เพราะหลังใช้มาตรการป้องกันแล้ววรรณาตัดสินว่าความเที่ยงธรรมไม่บกพร่อง ถ้ายังบกพร่องในรูปลักษณ์ การเปิดเผยจะเป็นข้อบังคับตามมาตรฐาน 2.3 (E-03)"},
+ {id:"B3",t:"กระเช้าปีใหม่ประมาณ 4,500 บาทจากผู้ขายบริการขนส่งของโรงงานแห่งที่ 1 ที่อยู่ในขอบเขตงานตรวจปี 25X5 ส่งถึงบ้านปวีณาเมื่อ 26 ธันวาคม 25X4 (นโยบายห้ามเกิน 3,000 บาท) ส่วนที่เป็นอาหารสดเสียไปแล้วเมื่อปวีณาแจ้ง",thr:"si",alt:{fa:"รับได้บางส่วน ของขวัญอาจสร้างความคุ้นเคยกับผู้ขาย แต่อุปสรรคหลักคือประโยชน์ที่ผู้ตรวจสอบได้รับเป็นการส่วนตัว"},
+  sg:[["s1","คืนส่วนที่คืนได้พร้อมหนังสือชี้แจงนโยบายถึงผู้ขาย",1],["s2","ประเมินมูลค่าส่วนที่คืนไม่ได้ และบริจาคในนามบริษัท",1],["s3","บันทึกในทะเบียนความขัดแย้งทางผลประโยชน์",1],["s4","ย้ายปวีณาออกจากงานตรวจที่เกี่ยวกับผู้ขายรายนั้นในปี 25X5",1],["s5","เก็บกระเช้าไว้ เพราะส่งถึงบ้าน ไม่ใช่ที่ทำงาน",0],["s6","แบ่งกระเช้าให้ทีม เพื่อให้มูลค่าต่อคนต่ำกว่า 3,000 บาท",0]],
+  req:["dc1"],opt:["dc2"],why:"ปวีณาฝ่าฝืนทั้งนโยบายต่อต้านคอร์รัปชันของบริษัทและข้อกำหนดของมาตรฐาน 2.2 เรื่องการรับของขวัญ และควรแจ้งวรรณาทันทีตามมาตรฐาน 2.3 แต่แจ้งเมื่อ 14 มกราคม 25X5 รวม 19 วันหลังรับของ วรรณาให้คืนส่วนที่คืนได้พร้อมหนังสือชี้แจงนโยบาย ส่วนอาหารสดที่คืนไม่ได้ให้ประเมินมูลค่าและบริจาคในนามบริษัท บันทึกในทะเบียนความขัดแย้งทางผลประโยชน์ และย้ายปวีณาออกจากงานตรวจที่เกี่ยวกับผู้ขายรายนั้นในปี 25X5 (E-04)"},
+ {id:"B4",t:"กุมภาพันธ์ 25X4 ทีมสืบสวนเรื่อง V-1187: ธนพลโอนย้ายจากฝ่ายจัดซื้อเมื่อ 1 มีนาคม 25X2 และเคยทำงานร่วมกับหัวหน้าจัดซื้อโรงงานแห่งที่ 3 ที่ข้อกล่าวหาพาดพิง",thr:"fa",alt:{},
+  sg:[["s1","ไม่ให้ธนพลร่วมทีมสืบสวน",1],["s2","บันทึกเหตุผลของการตัดสินใจและให้คณะกรรมการตรวจสอบรับทราบ",1],["s3","ให้ธนพลร่วมทีม เพราะโอนย้ายมาเกิน 12 เดือนแล้ว",0],["s4","ให้ธนพลสัมภาษณ์หัวหน้าจัดซื้อที่ข้อกล่าวหาพาดพิง เพราะรู้จักกันจะได้ข้อมูลมากกว่า",0],["s5","ให้ธนพลร่วมทีมโดยไม่ต้องแจ้งใคร",0]],
+  req:["dc1","dc2"],opt:[],why:"การโอนย้ายเกิน 12 เดือนทำให้ข้อสันนิษฐานในมาตรฐาน 2.2 ไม่ใช้บังคับ แต่ข้อห้ามประเมินกิจกรรมที่ตนเคยรับผิดชอบไม่จำกัดเวลา และการพ้น 12 เดือนไม่ได้ลบความคุ้นเคยกับบุคคลที่ข้อกล่าวหาพาดพิง วรรณาตัดสินใจไม่ให้ธนพลร่วมทีม และคณะกรรมการตรวจสอบรับทราบและเห็นชอบในการประชุมพิเศษ 16 กุมภาพันธ์ 25X4"},
+ {id:"B5",t:"คำขอข้อ 4: ให้ตัดข้อความเรื่อง F-05 ออกจากรายงานผลงานไตรมาส 3 ที่จะเสนอคณะกรรมการตรวจสอบ เพราะฝ่ายบริหารแก้แล้ว ทั้งที่การประเมินรายกระบวนการเสร็จ 2 จาก 6 กระบวนการ",thr:"ui",alt:{},
+  sg:[["s1","คง F-05 ในรายงานและรายงานสถานะ 2 จาก 6 กระบวนการ",1],["s2","หารือประธานกรรมการตรวจสอบในการประชุมเฉพาะโดยไม่มีฝ่ายบริหาร",1],["s3","ตัด F-05 ออก แล้วแจ้งคณะกรรมการตรวจสอบด้วยวาจาแทน",0],["s4","เลื่อนรายงาน F-05 ไปไตรมาส 4 เพื่อรอให้ครบ 6 กระบวนการ",0],["s5","ปรับถ้อยคำเป็น ฝ่ายบริหารแก้ไขแล้ว ตามคำขอ",0]],
+  req:["dc2"],opt:["dc1"],why:"แรงกดดันจากผู้มีอำนาจเหนือผู้รับตรวจคืออุปสรรคประเภทการข่มขู่ในความหมายที่รวมอิทธิพลที่ไม่เหมาะสม วรรณาหารือประภาพรในการประชุมเฉพาะกับคณะกรรมการตรวจสอบเมื่อ 9 กันยายน 25X4 ไม่ตัด F-05 และรายงานผลงานไตรมาส 3 ต่อคณะกรรมการตรวจสอบวันที่ 12 พฤศจิกายน 25X4 ว่า ณ 31 ตุลาคม 25X4 เสร็จ 2 จาก 6 กระบวนการ เลยกำหนดกันยายน 25X4"},
+ {id:"B6",t:"แผนปี 25X5 รวมการทดสอบสิทธิ์ใน ERP ซึ่งกิตติเคยให้คำปรึกษาการออกแบบบทบาทและสิทธิ์ 420 ชั่วโมง ระหว่างกรกฎาคม 25X1 ถึงมีนาคม 25X2 ก่อนระบบใช้งานเดือนเมษายน 25X2",thr:"sr",alt:{},
+  sg:[["s1","วรรณายืนยันเป็นลายลักษณ์อักษรก่อนเริ่มงานว่าลักษณะของงานให้คำปรึกษาเดิมไม่ทำให้ความเที่ยงธรรมบกพร่อง",1],["s2","ให้ผู้ให้บริการร่วมตรวจทดสอบสิทธิ์ใน ERP ที่กิตติเคยให้คำปรึกษา",1],["s3","ให้กิตติทดสอบเอง เพราะงานให้คำปรึกษาจบเกิน 12 เดือนแล้ว",0],["s4","ตัดการทดสอบสิทธิ์ใน ERP ออกจากแผนปี 25X5",0],["s5","ให้กิตติทดสอบเองโดยไม่ต้องบันทึก เพราะเขาเข้าใจระบบดีที่สุด",0]],
+  req:["dc2"],opt:["dc1","dc3"],why:"ข้อสันนิษฐาน 12 เดือนในมาตรฐาน 2.2 ใช้กับกิจกรรมที่ตนเคยรับผิดชอบ ไม่ใช้กับงานที่เคยให้คำปรึกษา สำหรับงานให้คำปรึกษา หัวหน้าหน่วยงานตรวจสอบภายในต้องยืนยันว่าลักษณะของงานเดิมไม่ทำให้ความเที่ยงธรรมบกพร่อง และจัดคนให้จัดการความเที่ยงธรรมของบุคคลได้ คณะกรรมการตรวจสอบอนุมัติงบผู้ให้บริการร่วมตรวจ 150 ชั่วโมงในการประชุม 12 พฤศจิกายน 25X4 สำหรับทดสอบสัญญาณ 5 สัญญาณและสิทธิ์ใน ERP ที่กิตติเคยให้คำปรึกษา"}];
+
+/* ----- C ตัดสินคำขอ 4 ข้อ ----- */
+const DEC={acc:"รับตามคำขอ",cond:"รับแบบมีเงื่อนไข",dec:"ปฏิเสธ"};
+const CRQ=[
+ {id:"R1",n:"1",d:"dec",s:"5.2",alt:["5.1"],kw:[[/(ผู้แจ้งเบาะแส|ผู้แจ้ง)/,"กล่าวถึงผู้แจ้งเบาะแส"],[/(ความลับ|คุ้มครอง)/,"กล่าวถึงการรักษาความลับหรือการคุ้มครอง"]],
+  fb:{acc:"การบอกชื่อผู้แจ้งตามคำขอขัดกับมาตรฐาน 5.2 และทำลายความเชื่อมั่นต่อช่องทางแจ้งเบาะแสทั้งระบบ",cond:"ไม่มีเงื่อนไขใดทำให้การเปิดเผยตัวผู้แจ้งต่อฝ่ายบริหารเหมาะสม การบอกเฉพาะแผนกก็อาจชี้ตัวได้",dec:"วรรณาปฏิเสธด้วยวาจาในวันที่ 18 สิงหาคม และส่งบันทึกเป็นลายลักษณ์อักษรถึงประธานเจ้าหน้าที่บริหารและประภาพรวันที่ 19 สิงหาคม 25X4 ว่าคำขอเกี่ยวกับตัวผู้แจ้งเบาะแสต้องผ่านคณะกรรมการตรวจสอบตามนโยบายแจ้งเบาะแส"}},
+ {id:"R2",n:"2",d:"cond",s:"2.2",alt:["2.1"],kw:[[/ให้คำปรึกษา/,"แยกบทบาทให้คำปรึกษา"],[/(เจ้าของ|อนุมัติ|ความรับผิดชอบของฝ่ายบริหาร)/,"ระบุสิ่งที่ไม่รับ คือการเป็นเจ้าของหรืออนุมัติรายการ"]],
+  fb:{acc:"การเดินสัญญาณและอนุมัติรายการเป็นความรับผิดชอบของฝ่ายบริหาร รับไปแล้ววันหน้าหน่วยงานต้องให้ความเชื่อมั่นต่องานของตนเอง",dec:"การปฏิเสธทั้งหมดเสียโอกาสใช้ความรู้ของกิตติในบทบาทที่เหมาะสม วรรณาเลือกรับบางส่วนพร้อมเงื่อนไข",cond:"วรรณารับเป็นผู้ให้คำปรึกษาการปรับปรุงสัญญาณ แต่ไม่รับเป็นเจ้าของหรืออนุมัติรายการ"}},
+ {id:"R3",n:"3",d:"dec",s:"2.2",alt:["2.1","2.3"],kw:[[/(ออกแบบ|ให้คำปรึกษา|สอบทานงานของตนเอง)/,"อธิบายอุปสรรคจากการสอบทานงานของตนเอง"],[/(ณัฐพล|ผู้ให้บริการร่วม|ผู้อื่น|คนอื่น|เปิดเผย)/,"เสนอทางเลือกหรือมาตรการแทน"]],
+  fb:{acc:"กิตติร่วมออกแบบสัญญาณเมื่อมิถุนายนถึงกรกฎาคม 25X4 การให้เป็นผู้นำการทดสอบคือการสอบทานงานของตนเอง",cond:"ถ้าเงื่อนไขคือให้กิตติเป็นหัวหน้างานโดยมีผู้สอบทาน อุปสรรคจากการสอบทานงานของตนเองยังเหลืออยู่ วรรณาไม่มอบตำแหน่งหัวหน้างานให้กิตติ",dec:"วรรณาให้ณัฐพลเป็นหัวหน้างาน ใช้กิตติเป็นผู้ให้ข้อมูลด้านระบบ ให้ผู้ให้บริการร่วมตรวจทดสอบ 5 สัญญาณ (คณะกรรมการตรวจสอบอนุมัติงบ 150 ชั่วโมงเมื่อ 12 พฤศจิกายน 25X4) และเปิดเผยการให้คำปรึกษาของกิตติในรายงาน"}},
+ {id:"R4",n:"4",d:"dec",s:"1.1",alt:["1.3","2.2"],kw:[[/(2 จาก 6|สองจากหก|ยังไม่เสร็จ|สถานะ|4 กระบวนการ)/,"อ้างสถานะจริงของการประเมินรายกระบวนการ"]],
+  fb:{acc:"การประเมินรายกระบวนการเสร็จ 2 จาก 6 กระบวนการ คำว่าแก้แล้วไม่ตรงกับข้อเท็จจริง การตัดข้อความทำให้คณะกรรมการตรวจสอบเห็นภาพไม่ครบ",cond:"การปรับถ้อยคำให้นุ่มลงได้ แต่ต้องไม่ตัดสาระ ถ้าเงื่อนไขคือการตัด F-05 ออกก็ยังขัดกับมาตรฐาน 1.1",dec:"วรรณาไม่ตัด F-05 และรายงานผลงานไตรมาส 3 ต่อคณะกรรมการตรวจสอบวันที่ 12 พฤศจิกายน 25X4 ว่า ณ 31 ตุลาคม 25X4 เสร็จ 2 จาก 6 กระบวนการ เลยกำหนดกันยายน 25X4"}}];
+const ESC={q:"หลังตัดสินคำขอทั้ง 4 ข้อ วรรณาควรนำเรื่องไปหารือกับใคร",o:[["e1","ประธานเจ้าหน้าที่บริหารเท่านั้น เพราะเป็นผู้ขอ"],["e2","ประธานกรรมการตรวจสอบ ในการประชุมเฉพาะกับคณะกรรมการตรวจสอบโดยไม่มีฝ่ายบริหาร"],["e3","ไม่ต้องหารือ เพราะตัดสินตามมาตรฐานแล้ว"]],a:"e2",
+ fb:{e1:"ผู้ขอเป็นฝ่ายบริหาร การหารือเฉพาะกับผู้ขอไม่ให้ผู้มีหน้าที่ในการกำกับดูแลเห็นแรงกดดันที่เกิดขึ้น",e2:"วรรณาส่งบันทึกเรื่องคำขอข้อ 1 ถึงประธานเจ้าหน้าที่บริหารและประภาพรวันที่ 19 สิงหาคม 25X4 แล้วหารือรายละเอียดคำขอทั้ง 4 ข้อในการประชุมเฉพาะกับคณะกรรมการตรวจสอบโดยไม่มีฝ่ายบริหาร เมื่อ 9 กันยายน 25X4",e3:"การตัดสินที่ไม่มีใครเหนือฝ่ายบริหารรับรู้ พิสูจน์ภายหลังได้ยาก และคณะกรรมการตรวจสอบควรรู้ว่าหน่วยงานเผชิญแรงกดดันใด"}};
+
+/* ----- D จับคู่รหัสเดิมกับ GIAS ----- */
+const DOPT=["P1","P2","P3","P4","P5",...D2,"6.1","6.2","7.1","9.1","12.1","15.1"];
+const DMAP=[
+ {id:"m1",code:"1100",t:"ความเป็นอิสระและความเที่ยงธรรม (Independence and Objectivity)",ok:["7.1","2.1"],fb:"มาตรฐานเดิมรวมสองเรื่องไว้ด้วยกัน GIAS แยกความเป็นอิสระระดับองค์กรไปไว้ที่หลักการ 7 มาตรฐาน 7.1 และความเที่ยงธรรมของบุคคลไว้ที่หลักการ 2 มาตรฐาน 2.1"},
+ {id:"m2",code:"1110",t:"ความเป็นอิสระระดับองค์กร (Organizational Independence)",ok:["7.1"],fb:"ย้ายไปโดเมน III มาตรฐาน 7.1 รายละเอียดอยู่ในบทที่ 9"},
+ {id:"m3",code:"1120",t:"ความเที่ยงธรรมของบุคคล (Individual Objectivity)",ok:["2.1","P2"],fb:"ตรงกับหลักการ 2 มาตรฐาน 2.1"},
+ {id:"m4",code:"1130",t:"การบกพร่องของความเป็นอิสระหรือความเที่ยงธรรม (Impairment to Independence or Objectivity)",ok:["2.2","2.3","7.1"],fb:"แยกเป็นการปกป้องความเที่ยงธรรม (2.2 รวมข้อห้ามประเมินกิจกรรมที่เคยรับผิดชอบซึ่งไม่จำกัดเวลา ข้อสันนิษฐาน 12 เดือนแทนคำว่าปีก่อนหน้า และการยืนยันก่อนให้ความเชื่อมั่นต่อเรื่องที่เคยให้คำปรึกษา) การเปิดเผยการบกพร่อง (2.3) และการบกพร่องระดับองค์กร (7.1)"},
+ {id:"m5",code:"1210",t:"ความเชี่ยวชาญ (Proficiency)",ok:["3.1"],fb:"ตรงกับมาตรฐาน 3.1 ความรู้ความสามารถ"},
+ {id:"m6",code:"1220",t:"ความระมัดระวังเยี่ยงผู้ประกอบวิชาชีพอย่างเหมาะสม (Due Professional Care)",ok:["4.2","P4"],fb:"ส่วนใหญ่ไปอยู่ที่มาตรฐาน 4.2 บางย่อหน้าไปอยู่ที่ 3.1"},
+ {id:"m7",code:"1230",t:"การพัฒนาวิชาชีพอย่างต่อเนื่อง (Continuing Professional Development)",ok:["3.2"],fb:"ตรงกับมาตรฐาน 3.2"},
+ {id:"m8",code:"2120",t:"การบริหารความเสี่ยง (Risk Management)",ok:["9.1"],fb:"ผู้เขียนเทียบกับมาตรฐาน 9.1 ซึ่งให้หัวหน้าหน่วยงานตรวจสอบภายในเข้าใจกระบวนการกำกับดูแล การบริหารความเสี่ยง และการควบคุมขององค์กร ข้อกำหนดระดับงานตรวจกระจายไปอยู่ในโดเมน V"},
+ {id:"m9",code:"1322",t:"การเปิดเผยการไม่ปฏิบัติตามมาตรฐาน (Disclosure of Nonconformance)",ok:["12.1"],fb:"เอกสาร Two-Way Mapping ของ IIA ชี้รหัส 1322 ไปที่มาตรฐาน 12.1 เท่านั้น มาตรฐาน 4.1 และ 15.1 อ้างโยงถึงเรื่องนี้ แต่ไม่ได้รับเนื้อหาของรหัส 1322",
+  nf:{"4.1":"มาตรฐาน 4.1 อ้างโยงถึงการเปิดเผยการไม่ปฏิบัติตาม แต่เอกสารเทียบของ IIA ชี้รหัส 1322 ไปที่มาตรฐานเดียว ลองดูหลักการ 12 ในโดเมน IV","15.1":"มาตรฐาน 15.1 เกี่ยวกับการสื่อสารผลงานตรวจรายงาน ไม่ใช่ปลายทางของรหัส 1322 ลองดูมาตรฐานที่ว่าด้วยการประเมินคุณภาพ"}},
+ {id:"m10",code:"จรรยาบรรณ",t:"จรรยาบรรณ ค.ศ. 2017 หลักการความซื่อตรง (Integrity)",ok:["P1","1.1"],fb:"จรรยาบรรณเดิม 4 หลักการ 12 กฎความประพฤติ รวมอยู่ในโดเมน II ซึ่งมี 5 หลักการ ความซื่อตรงตรงกับหลักการ 1 (มาตรฐาน 1.1 ถึง 1.3) และ GIAS เพิ่มหลักการ 4 ความระมัดระวังเยี่ยงผู้ประกอบวิชาชีพอย่างเหมาะสม"}];
+
+/* ----- E ข้อตรวจพบ ----- */
+const FL=[["c","เกณฑ์","มาตรฐานของโดเมน II ที่ใช้วัด และนโยบายของบริษัท"],["s","สภาพที่พบ","ข้อเท็จจริงของ E-01 ถึง E-05 พร้อมตัวเลขและวันที่"],["r","สาเหตุ","สาเหตุที่แท้จริงอยู่ที่กระบวนการ ไม่ใช่ตัวบุคคล"],["i","ผลกระทบ","ผลต่อความน่าเชื่อถือของงานและการปฏิบัติตามมาตรฐาน"],["a","ข้อเสนอแนะ","มาตรการ ผู้รับผิดชอบ และกำหนดเสร็จ"]];
+
+const HAS_KEY=typeof KEY!=="undefined";
+
+/* ===== สถานะ ===== */
+const SKEY="siam-ethics-compass-ch8-v1-"+ROLE;
+function blank(){return{
+  tab:"intro", seen:false,
+  a:Object.fromEntries(ASC.map(x=>[x.id,{p:0,s:""}])), aFirst:{},
+  b:Object.fromEntries(BSC.map(x=>[x.id,{t:"",sg:[],dc:[]}])), bFirst:{},
+  c:Object.fromEntries(CRQ.map(x=>[x.id,{d:"",s:"",r:""}])), esc:"",
+  d:Object.fromEntries(DMAP.map(x=>[x.id,""])), dFirst:{},
+  f:{c:"",s:"",r:"",i:"",a:""}}}
+let S=blank();
+try{const raw=localStorage.getItem(SKEY);if(raw){const o=JSON.parse(raw);const b=blank();S=Object.assign(b,o);
+  ["a","b","c","d","f"].forEach(k=>{S[k]=Object.assign(blank()[k],o[k]||{})});
+  ASC.forEach(x=>S.a[x.id]=Object.assign({p:0,s:""},S.a[x.id]));BSC.forEach(x=>{S.b[x.id]=Object.assign({t:"",sg:[],dc:[]},S.b[x.id]);if(!Array.isArray(S.b[x.id].sg))S.b[x.id].sg=[];if(!Array.isArray(S.b[x.id].dc))S.b[x.id].dc=[]});
+  CRQ.forEach(x=>S.c[x.id]=Object.assign({d:"",s:"",r:""},S.c[x.id]))}}catch(e){S=blank()}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(S));msg("saveStatus","บันทึกในเบราว์เซอร์นี้แล้ว")}catch(e){msg("saveStatus","เบราว์เซอร์นี้บันทึกไม่ได้ ส่งออกงานก่อนปิดหน้า")}},300)}
+window.addEventListener("pagehide",()=>{clearTimeout(saveT);try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});
+function msg(id,t){const el=document.getElementById(id);if(el)el.textContent=t}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ===== โครงหน้า ===== */
+const TABS=[["intro","0","เริ่มต้น"],["A","A","จัดสถานการณ์เข้าหลักการ"],["B","B","อุปสรรคและมาตรการป้องกัน"],["C","C","ตัดสินคำขอ 4 ข้อ"],["D","D","จับคู่รหัสเดิมกับ GIAS"],["E","E","ข้อตรวจพบ 5 ขั้น"]];
+function buildTabs(){
+  document.getElementById("tabs").innerHTML=TABS.map(([id,k,t])=>`<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="${S.tab===id}" type="button"><b>${k}</b>${t}<span class="dot" id="dot-${id}"></span></button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{S.tab=b.id.slice(4);if(S.tab!=="intro")S.seen=true;save();showTab();dotIntro()}));
+}
+function showTab(){
+  if(!TABS.some(t=>t[0]===S.tab))S.tab="intro";
+  TABS.forEach(([id])=>{document.getElementById("tab-"+id).setAttribute("aria-selected",S.tab===id);document.getElementById("p-"+id).hidden=S.tab!==id});
+  window.scrollTo({top:0});
+}
+function wp(idx,title,meta,body){return `<div class="wp"><div class="wph"><h2><span class="idx">${idx}</span>${title}</h2><span class="meta">${meta||""}</span></div><div class="wpb">${body}</div></div>`}
+function keyBox(html){return HAS_KEY?`<div class="key"><b>แนวตอบสำหรับผู้สอน</b>${html}</div>`:""}
+function buildPanels(){
+  const P=document.getElementById("panels");
+  P.innerHTML=TABS.map(([id])=>`<section role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}" hidden></section>`).join("");
+  document.getElementById("p-intro").innerHTML=introHTML();
+  document.getElementById("p-A").innerHTML=AHTML();
+  document.getElementById("p-B").innerHTML=BHTML();
+  document.getElementById("p-C").innerHTML=CHTML();
+  document.getElementById("p-D").innerHTML=DHTML();
+  document.getElementById("p-E").innerHTML=EHTML();
+  addTreset();
+  bindAll();
+}
+
+/* ----- 0 เริ่มต้น ----- */
+function stdPanel(){return `<div class="stdgrid">${[1,2,3,4,5].map(p=>`<div class="pr"><h3>หลักการ ${p} ${PR[p][0]} <span class="small muted">(${PR[p][1]})</span></h3>${STD.filter(s=>s[1]===p).map(s=>`<div><b>${s[0]}</b>${s[2]} <i>(${s[3]})</i><br>${s[4]}</div>`).join("")}</div>`).join("")}</div>`}
+function introHTML(){return `
+<p class="lead">แอปนี้ฝึกใช้โดเมน II ของมาตรฐานการตรวจสอบภายในสากล (GIAS) เรื่องจริยธรรมและความเป็นมืออาชีพ กับเหตุการณ์ของหน่วยงานตรวจสอบภายใน บมจ. สยามตัวอย่าง ระหว่างสิงหาคม 25X4 ถึงมกราคม 25X5 หลังการสืบสวนเรื่อง V-1187 ในบทที่ 7 ผู้เรียนจัดสถานการณ์เข้าหลักการ ระบุอุปสรรคต่อความเที่ยงธรรมและมาตรการป้องกัน ตัดสินคำขอ 4 ข้อของประธานเจ้าหน้าที่บริหาร จับคู่รหัสมาตรฐานเดิมกับ GIAS และเขียนข้อตรวจพบ E-01 ถึง E-05 แบบ 5 ขั้น ควรอ่านหัวข้อ 8.3 และ 8.5 ก่อนเริ่ม</p>
+${wp("0","เรื่องที่เกิดขึ้น","บทที่ 8 · สิงหาคม 25X4 ถึงมกราคม 25X5",`
+<ol class="tl">${TL.map(e=>`<li><b>${e[0]}</b><span>${esc(e[1])}</span></li>`).join("")}</ol>
+<h3>คำขอ 4 ข้อของประธานเจ้าหน้าที่บริหาร (18 สิงหาคม 25X4)</h3>
+<div class="facts">${REQ4.map(r=>`<div><b>ข้อ ${r[0]}</b>${esc(r[1])}</div>`).join("")}</div>`)}
+${wp("0","ทีมงานตรวจสอบภายใน","อัตรา 9 คน จริง 7 คน · ชั่วโมงการพัฒนาวิชาชีพปี 25X3",`
+<div class="scroll"><table id="tblTeam"><thead><tr><th>ชื่อ</th><th>ภูมิหลัง</th><th>ชั่วโมงปี 25X3</th></tr></thead><tbody>${TEAM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join("")}</tbody></table></div>
+<p class="small muted">ผู้ตรวจสอบอีก 2 คนที่ไม่ระบุชื่อถือ CPIAT และไม่อยู่ในเรื่องของบท ณัฐพลถือ CIA จึงต้องมีชั่วโมงตามข้อกำหนดของ CIA (40 ชั่วโมงต่อปีสำหรับผู้ปฏิบัติงาน) ตามมาตรฐาน 3.2 ไม่มีใครเคยอบรมเรื่องการสืบสวนการทุจริตก่อนเหตุการณ์ในบทที่ 7 และหน่วยงานไม่มีแผนพัฒนารายบุคคลที่ผูกกับแผนการตรวจสอบ</p>`)}
+${wp("0","ลำดับงานในแอป","ใช้เวลารวมประมาณ 70 ถึง 90 นาที",`
+<div class="flow">
+<div>จัดสถานการณ์ 10 บัตรเข้าหลักการ 1 ถึง 5 และเลขมาตรฐาน (A)</div>
+<div>ระบุอุปสรรคต่อความเที่ยงธรรม มาตรการป้องกัน และผู้ที่ควรรับการเปิดเผยใน 6 สถานการณ์ (B)</div>
+<div>ตัดสินคำขอ 4 ข้อ อ้างมาตรฐาน และเขียนเหตุผล (C)</div>
+<div>จับคู่รหัสมาตรฐานเดิม 10 รายการกับ GIAS (D)</div>
+<div>เขียนข้อตรวจพบ E-01 ถึง E-05 แบบ 5 ขั้น (E)</div>
+</div>
+<p class="small muted">ทุกคำตอบมีผลตอบกลับทันที คำตอบแรกที่ไม่ตรงไม่หักคะแนน แต่บันทึกไว้ในไฟล์ส่งออก งานบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เมื่อเสร็จให้กด ส่งออกงาน (CSV) หรือ พิมพ์ เพื่อส่งผู้สอน บริษัทและบุคคลทั้งหมดเป็นชื่อสมมติ ปีในเรื่องของ บมจ. สยามตัวอย่างเป็นปีสัญลักษณ์ (25X1 25X2 ...) ไม่ใช่ปีจริง ส่วนปีของกฎหมาย มาตรฐาน และกรณีจริงเป็นปีจริง</p>
+<p class="small muted">LO ที่ฝึก: LO 8.1 8.3 8.4 8.5 8.7 และ 8.8 · ระดับสูงสุด สร้างสรรค์ · CIA 2025 ส่วนที่ 1 หมวด B จริยธรรมและความเป็นมืออาชีพ</p>
+<div class="btnrow"><button class="btn" id="btnStart" type="button">เริ่มที่โมดูล A</button></div>
+${HAS_KEY?keyBox(esc(KEY.intro)):""}`)}
+${wp("0","หลักการ 1 ถึง 5 และมาตรฐาน 13 ข้อของโดเมน II","ชื่อมาตรฐานตามต้นฉบับ คำอธิบายเป็นถ้อยคำของผู้เขียน",stdPanel())}
+${wp("0","ข้อตรวจพบของบท","รหัส E-01 ถึง E-05 ใช้ตรงกันทุกส่วน",`<div class="facts">${ECODES.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join("")}</div><p class="small muted">ผลการประเมินตนเองของหน่วยงานตรวจสอบภายในตามโดเมน II ใช้มากที่สุดในโมดูล E</p>`)}
+${wp("0","แหล่งจริงที่ใช้เทียบ","ชื่อทางการ ไม่ยกเนื้อหามาตรฐาน",`
+<ul class="links">
+<li>The Institute of Internal Auditors. (ค.ศ. 2024). <i>Global Internal Audit Standards</i> (GIAS) ประกาศ 9 มกราคม ค.ศ. 2024 มีผล 9 มกราคม ค.ศ. 2025 มี 5 โดเมน 15 หลักการ 52 มาตรฐาน แอปนี้ใช้โดเมน II หลักการ 1 ถึง 5 มาตรฐาน 1.1 ถึง 5.2 และอ้างชื่อมาตรฐานบางข้อของโดเมน III ถึง V ในโมดูล D · <a href="https://www.theiia.org/en/standards/2024-standards/global-internal-audit-standards/" target="_blank" rel="noopener">theiia.org</a></li>
+<li>International Ethics Standards Board for Accountants. (ค.ศ. 2024). <i>Handbook of the International Code of Ethics for Professional Accountants</i> ใช้เป็นที่มาของการจัดอุปสรรคต่อความเที่ยงธรรม 5 ประเภทในโมดูล B ซึ่ง GIAS ไม่ได้จัดประเภทไว้</li>
+<li>The Institute of Internal Auditors. (ค.ศ. 2024, 2 พฤษภาคม). <i>Two-Way Mapping: 2017 IPPF Mandatory Elements to 2024 Global Internal Audit Standards (and Back)</i> เอกสารเทียบองค์ประกอบบังคับของ IPPF ค.ศ. 2017 กับ GIAS ทั้งสองทิศทาง ใช้ในโมดูล D · <a href="https://www.theiia.org/en/standards/2024-standards/global-internal-audit-standards/free-documents/two-way-mapping-2017-ippf-mandatory-elements-to-2024-global-internal-audit-standards-and-back/" target="_blank" rel="noopener">theiia.org</a></li>
+</ul>
+<p class="small muted">คำอธิบายมาตรฐานในแอปเป็นถ้อยคำของผู้เขียน ไม่ใช่ถ้อยคำของมาตรฐาน ชื่อภาษาไทยของมาตรฐานเป็นคำแปลของผู้เขียน เมื่ออ้างในงานเขียนให้เปิดต้นฉบับประกอบ</p>`)}`}
+
+/* ----- A ----- */
+function AHTML(){return `<p class="lead">อ่านบัตรสถานการณ์ 10 ใบ (6 ใบจาก บมจ. สยามตัวอย่าง และ 4 ใบเป็นสถานการณ์ทั่วไป) เลือกหลักการของโดเมน II แล้วเลือกมาตรฐานที่ตรงที่สุด บางบัตรมีทางเลือกที่รับได้ ระบบจะบอกว่าคำตอบหลักคืออะไร</p>
+${wp("A","จัดสถานการณ์เข้าหลักการ 1 ถึง 5","10 บัตร",`<div class="score" id="scoreA"></div><div class="cards">${ASC.map(x=>`<div class="card" id="cardA-${x.id}"><div class="top"><span class="fid">${x.id}</span><span class="src${x.src==="สยามตัวอย่าง"?" c5":""}">${x.src}</span></div><p>${esc(x.t)}</p>
+<span class="lbl">หลักการ</span><div class="chips sm" role="group" aria-label="หลักการของ ${x.id}">${[1,2,3,4,5].map(p=>`<button type="button" class="chip" data-ap="${x.id}" data-v="${p}" aria-pressed="${S.a[x.id].p===p}" title="${PR[p][0]}">${p} ${PR[p][0]}</button>`).join("")}</div>
+<label class="f"><span class="lbl">มาตรฐาน</span><select id="as-${x.id}" data-as="${x.id}">${stdOpts(D2,S.a[x.id].s)}</select></label>
+<div class="fb" id="fbA-${x.id}"></div></div>`).join("")}</div>
+${keyBox(HAS_KEY?esc(KEY.A):"")}`)}`}
+function judgeA(x,v){
+  if(!v.p||!v.s)return{lv:"",t:!v.p&&!v.s?"":"เลือกทั้งหลักการและมาตรฐาน"};
+  const pOK=v.p===x.p,sBest=v.s===x.s,sAlt=!!x.alt[v.s];
+  if(pOK&&sBest)return{lv:"ok",t:`ตรง: หลักการ ${x.p} ${PR[x.p][0]} มาตรฐาน ${x.s} ${STDM[x.s][2]} · ${x.why}`};
+  if(sAlt&&(pOK||STDM[v.s][1]===v.p))return{lv:"ok",t:`รับได้: ${x.alt[v.s]} · คำตอบหลักคือหลักการ ${x.p} มาตรฐาน ${x.s}`};
+  if(!pOK&&sBest)return{lv:"wn",t:`มาตรฐาน ${x.s} ตรงแล้ว แต่มาตรฐานนี้อยู่ในหลักการ ${x.p} ${PR[x.p][0]} ให้เลือกหลักการใหม่`};
+  return{lv:"ng",t:`${pOK?"หลักการตรงแล้ว แต่มาตรฐานยังไม่ตรง":"ยังไม่ตรง"} · คำใบ้: ${x.hint}`};
+}
+function checkA(){let ok=0,first=0;
+  ASC.forEach(x=>{const v=S.a[x.id];const j=judgeA(x,v);render("fbA-"+x.id,j.t?[[j.lv||"wn",j.t]]:[]);
+    const c=document.getElementById("cardA-"+x.id);if(c)c.classList.toggle("done",j.lv==="ok");if(j.lv==="ok")ok++;if(S.aFirst[x.id]===true)first++});
+  const sc=document.getElementById("scoreA");if(sc)sc.innerHTML=`<span>ตรงหรือรับได้ <b>${ok}</b> จาก ${ASC.length}</span><span>ตอบตรงในครั้งแรก <b>${first}</b></span>`;
+  dot("A",ok===ASC.length?"ok":ASC.some(x=>S.a[x.id].p||S.a[x.id].s)?"part":"");
+}
+
+/* ----- B ----- */
+function BHTML(){return `<p class="lead">หกสถานการณ์ของ บมจ. สยามตัวอย่าง สำหรับแต่ละสถานการณ์ เลือกประเภทอุปสรรคต่อความเที่ยงธรรมหลัก เลือกมาตรการป้องกันที่เหมาะสมทั้งหมด (มีมากกว่าหนึ่งข้อ) และเลือกผู้ที่ควรรับการเปิดเผยตามมาตรฐาน 2.3 หรือผู้ที่ควรรับรู้แรงกดดัน</p>
+<p class="small muted">อุปสรรค 5 ประเภทในโมดูลนี้เป็นการจัดประเภทของประมวลจรรยาบรรณ IESBA ที่ตำรานี้ใช้ GIAS ไม่ได้จัดประเภทไว้ ส่วนตัวอย่างมาตรการป้องกัน เช่น มอบงานให้ผู้อื่น เลื่อนเวลา ปรับขอบเขต หรือจ้างภายนอก อยู่ในข้อพิจารณาของ GIAS มาตรฐาน 2.3</p>
+${wp("B","อุปสรรคต่อความเที่ยงธรรมและมาตรการป้องกัน","GIAS มาตรฐาน 2.2 และ 2.3 · ประเภทอุปสรรคตาม IESBA",`<div class="score" id="scoreB"></div>${BSC.map(x=>{const v=S.b[x.id];return `<div class="step" id="stepB-${x.id}"><div class="q"><i>${x.id}</i>${esc(x.t)}</div>
+<label class="f"><span class="lbl">อุปสรรคหลัก (ประเภทตาม IESBA)</span><select id="bt-${x.id}" data-bt="${x.id}"><option value="">เลือก</option>${Object.entries(THR).map(([k,t])=>`<option value="${k}"${v.t===k?" selected":""}>${t}</option>`).join("")}</select></label>
+<div class="fb" id="fbBt-${x.id}"></div>
+<span class="lbl">มาตรการป้องกัน (เลือกได้หลายข้อ)</span><div class="mchips" role="group" aria-label="มาตรการป้องกันของ ${x.id}">${x.sg.map(([k,t])=>`<button type="button" class="chip" data-bs="${x.id}" data-v="${k}" aria-pressed="${v.sg.includes(k)}">${esc(t)}</button>`).join("")}</div>
+<div class="fb" id="fbBs-${x.id}"></div>
+<span class="lbl">เปิดเผยหรือรายงานต่อ (เลือกได้หลายข้อ)</span><div class="chips sm" role="group" aria-label="ผู้รับการเปิดเผยของ ${x.id}">${Object.entries(DISC).map(([k,t])=>`<button type="button" class="chip" data-bd="${x.id}" data-v="${k}" aria-pressed="${v.dc.includes(k)}">${t}</button>`).join("")}</div>
+<div class="fb" id="fbBd-${x.id}"></div></div>`}).join("")}
+${keyBox(HAS_KEY?esc(KEY.B):"")}`)}`}
+function judgeB(x){const v=S.b[x.id];const out={t:null,s:null,d:null};
+  if(v.t)out.t=v.t===x.thr?["ok",`ตรง: ${THR[x.thr]}`]:x.alt[v.t]?["ok",`รับได้: ${x.alt[v.t]} · คำตอบหลักคือ${THR[x.thr]}`]:["ng",`ยังไม่ตรง ลองถามว่าใครได้ประโยชน์ ใครตรวจงานของใคร ใครคุ้นเคยกับใคร หรือใครกดดันใคร`];
+  if(v.sg.length){const need=x.sg.filter(s=>s[2]).map(s=>s[0]);const wrong=v.sg.filter(k=>!need.includes(k));const miss=need.filter(k=>!v.sg.includes(k));
+    out.s=!wrong.length&&!miss.length?["ok",`ครบและเหมาะสม · ${x.why}`]:wrong.length?["ng",`มี ${wrong.length} ข้อที่ไม่ลดอุปสรรคหรือสร้างอุปสรรคใหม่ ทบทวนข้อที่เลือก`]:["wn",`เหมาะสมแต่ยังขาดอีก ${miss.length} ข้อ`]}
+  if(v.dc.length){const bad=v.dc.filter(k=>!x.req.includes(k)&&!x.opt.includes(k));const miss=x.req.filter(k=>!v.dc.includes(k));
+    out.d=bad.includes("dc4")?["ng","ประธานเจ้าหน้าที่บริหารอยู่ฝ่ายบริหาร ไม่ใช่ผู้กำกับดูแลหน่วยงานตรวจสอบภายใน และในหลายสถานการณ์เป็นผู้ขอเอง"]:bad.includes("dc5")?["ng","การจัดการภายในไม่ทดแทนการเปิดเผย มาตรฐาน 2.3 ให้แจ้งรายละเอียดทันที"]:bad.length?["ng","ผู้รับที่เลือกบางรายไม่จำเป็นในสถานการณ์นี้"]:miss.length?["wn",`ยังขาด ${miss.map(k=>DISC[k]).join(" และ ")}`]:["ok","ผู้รับการเปิดเผยเหมาะสม"]}
+  return out}
+function bDone(x){const j=judgeB(x);return j.t&&j.t[0]==="ok"&&j.s&&j.s[0]==="ok"&&j.d&&j.d[0]==="ok"}
+function checkB(){let ok=0;
+  BSC.forEach(x=>{const j=judgeB(x);render("fbBt-"+x.id,j.t?[j.t]:[]);render("fbBs-"+x.id,j.s?[j.s]:[]);render("fbBd-"+x.id,j.d?[j.d]:[]);
+    const d=bDone(x);if(d)ok++;const st=document.getElementById("stepB-"+x.id);if(st)st.classList.toggle("done",d)});
+  const sc=document.getElementById("scoreB");if(sc)sc.innerHTML=`<span>ครบทั้งสามส่วน <b>${ok}</b> จาก ${BSC.length}</span>`;
+  dot("B",ok===BSC.length?"ok":BSC.some(x=>{const v=S.b[x.id];return v.t||v.sg.length||v.dc.length})?"part":"");
+}
+
+/* ----- C ----- */
+function CHTML(){return `<p class="lead">ตัดสินคำขอแต่ละข้อของประธานเจ้าหน้าที่บริหารในบทบาทของวรรณา เลือกการตัดสิน อ้างมาตรฐานที่ใช้ตัดสิน และเขียนเหตุผลที่อ้างข้อเท็จจริงของบทอย่างน้อย 40 ตัวอักษร ระบบตรวจเหตุผลทันทีที่พิมพ์</p>
+${wp("C","ตัดสินคำขอ 4 ข้อ","18 สิงหาคม 25X4",`<div class="score" id="scoreC"></div>${CRQ.map(x=>{const v=S.c[x.id];const r=REQ4.find(q=>q[0]===x.n);return `<div class="step" id="stepC-${x.id}"><div class="q"><i>ข้อ ${x.n}</i>${esc(r[1])}</div>
+<div class="sel-row"><div><span class="lbl">การตัดสิน</span><div class="chips sm" role="group" aria-label="การตัดสินข้อ ${x.n}">${Object.entries(DEC).map(([k,t])=>`<button type="button" class="chip" data-cd="${x.id}" data-v="${k}" aria-pressed="${v.d===k}">${t}</button>`).join("")}</div></div>
+<label class="f"><span class="lbl">มาตรฐานที่ใช้ตัดสิน</span><select id="cs-${x.id}" data-cs="${x.id}">${stdOpts(D2,v.s)}</select></label></div>
+<label class="f" for="cr-${x.id}"><span class="lbl">เหตุผล</span><textarea id="cr-${x.id}" data-cr="${x.id}" rows="3">${esc(v.r)}</textarea></label>
+<div class="fb" id="fbC-${x.id}"></div>
+${keyBox(HAS_KEY?esc(KEY.C[x.id]):"")}</div>`}).join("")}
+<div class="step" id="stepC-esc"><div class="q"><i>ต่อ</i>${ESC.q}</div><div class="opt" role="group" aria-label="${esc(ESC.q)}">${ESC.o.map(([k,t])=>`<button type="button" class="chip" data-ce="1" data-v="${k}" aria-pressed="${S.esc===k}">${t}</button>`).join("")}</div><div class="fb" id="fbC-esc"></div></div>
+${keyBox(HAS_KEY?esc(KEY.C.note):"")}`)}`}
+function judgeC(x){const v=S.c[x.id];const out=[];
+  if(v.d)out.push(v.d===x.d?["ok",`การตัดสินสอดคล้อง · ${x.fb[v.d]}`]:["ng",x.fb[v.d]]);else out.push(["wn","ยังไม่เลือกการตัดสิน"]);
+  if(v.s)out.push(v.s===x.s?["ok",`อ้าง${stdLab(x.s)} ตรง`]:x.alt.includes(v.s)?["ok",`รับได้ ${stdLab(v.s)} เกี่ยวข้อง แต่มาตรฐานหลักคือ ${x.s}`]:["ng",`${stdLab(v.s)} ไม่ใช่เกณฑ์หลักของคำขอนี้`]);else out.push(["wn","ยังไม่เลือกมาตรฐาน"]);
+  const t=v.r.trim();
+  if(!t)out.push(["wn","ยังไม่เขียนเหตุผล"]);
+  else{const L=t.replace(/\s/g,"").length;if(L<40)out.push(["ng",`เหตุผลสั้นเกินไป (${L} ตัวอักษร) อธิบายว่าทำไมและอ้างข้อเท็จจริงของบท`]);
+    x.kw.forEach(([re,lab])=>out.push(re.test(t)?["ok",lab]:["wn",`ควร${lab}`]));
+    if(/[1-5]\.[1-3]/.test(t))out.push(["ok","เหตุผลอ้างเลขมาตรฐาน"]);else out.push(["wn","ควรอ้างเลขมาตรฐานในเหตุผลด้วย"])}
+  return out}
+function cDone(x){return judgeC(x).every(r=>r[0]==="ok")}
+function checkC(){let ok=0;CRQ.forEach(x=>{render("fbC-"+x.id,judgeC(x));const d=cDone(x);if(d)ok++;const st=document.getElementById("stepC-"+x.id);if(st)st.classList.toggle("done",d)});
+  render("fbC-esc",S.esc?[[S.esc===ESC.a?"ok":"ng",ESC.fb[S.esc]]]:[]);const se=document.getElementById("stepC-esc");if(se)se.classList.toggle("done",S.esc===ESC.a);
+  const sc=document.getElementById("scoreC");if(sc)sc.innerHTML=`<span>คำขอที่ตัดสินครบ <b>${ok}</b> จาก 4</span><span>การหารือ <b>${S.esc===ESC.a?"ครบ":"ยังไม่ครบ"}</b></span>`;
+  dot("C",ok===4&&S.esc===ESC.a?"ok":(CRQ.some(x=>{const v=S.c[x.id];return v.d||v.s||v.r.trim()})||S.esc)?"part":"");
+}
+
+/* ----- D ----- */
+function DHTML(){return `<p class="lead">มาตรฐานเดิม (IPPF ค.ศ. 2017) ใช้รหัสชุด 1000 และ 2000 และมีจรรยาบรรณแยกต่างหาก ข้อสอบเก่าและเอกสารเก่าในองค์กรยังอ้างรหัสเหล่านี้ เลือกหลักการหรือมาตรฐานของ GIAS ที่รับเนื้อหาของรหัสเดิมแต่ละรายการ บางรหัสแยกไปหลายมาตรฐาน คำตอบใดคำตอบหนึ่งในชุดนั้นรับได้</p>
+${wp("D","จับคู่รหัสเดิมกับ GIAS","เทียบกับเอกสาร Two-Way Mapping ของ IIA",`<div class="score" id="scoreD"></div>${DMAP.map(x=>`<div class="step" id="stepD-${x.id}"><div class="q"><i>${x.code}</i>${esc(x.t)}</div>
+<label class="f"><span class="lbl">หลักการหรือมาตรฐานของ GIAS</span><select id="d-${x.id}" data-d="${x.id}">${stdOpts(DOPT,S.d[x.id])}</select></label><div class="fb" id="fbD-${x.id}"></div></div>`).join("")}
+${keyBox(HAS_KEY?esc(KEY.D):"")}`)}`}
+function judgeD(x){const v=S.d[x.id];if(!v)return null;return x.ok.includes(v)?["ok",`ตรง · ${x.fb}`]:x.nf&&x.nf[v]?["ng",x.nf[v]]:["ng",`${esc(stdLab(v))} ไม่ได้รับเนื้อหาของรหัส ${x.code} ลองดูว่ารหัสเดิมพูดถึงเรื่องใด แล้วหาหลักการที่ชื่อใกล้ที่สุด`]}
+function checkD(){let ok=0,first=0;DMAP.forEach(x=>{const j=judgeD(x);render("fbD-"+x.id,j?[j]:[]);const d=j&&j[0]==="ok";if(d)ok++;if(S.dFirst[x.id]===true)first++;const st=document.getElementById("stepD-"+x.id);if(st)st.classList.toggle("done",!!d)});
+  const sc=document.getElementById("scoreD");if(sc)sc.innerHTML=`<span>ตรง <b>${ok}</b> จาก ${DMAP.length}</span><span>ตอบตรงในครั้งแรก <b>${first}</b></span>`;
+  dot("D",ok===DMAP.length?"ok":DMAP.some(x=>S.d[x.id])?"part":"");
+}
+
+/* ----- E ----- */
+function EHTML(){return `<p class="lead">หน่วยงานตรวจสอบภายในประเมินตนเองตามโดเมน II แล้วพบ E-01 ถึง E-05 เขียนข้อตรวจพบรวมแบบ 5 ขั้นเสนอคณะกรรมการตรวจสอบ ข้อตรวจพบนี้มุ่งกระบวนการของหน่วยงาน ไม่ใช่การตำหนิบุคคล สาเหตุที่แท้จริงซึ่งแก้ได้คือกระบวนการที่ตรวจย้อนได้ ระบบตรวจข้อความทันทีที่พิมพ์</p>
+${wp("E-1","รหัสข้อตรวจพบ","ใช้ตรงกันทุกส่วนของบท",`<div class="facts">${ECODES.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join("")}</div>`)}
+${wp("E-2","ข้อตรวจพบ 5 ขั้น","ตัวช่วยเขียนข้อตรวจพบ",`<div class="fb" id="fbE-all"></div>${FL.map(([k,t,h])=>`<label class="f" for="f-${k}"><span><b style="color:var(--ink)">${t}</b> · ${h}</span><textarea id="f-${k}" data-f="${k}" rows="4">${esc(S.f[k])}</textarea></label><div class="fb" id="fbF-${k}"></div>`).join("")}
+<div class="btnrow"><button class="btn ghost" id="btnPrintE" type="button">พิมพ์ข้อตรวจพบ</button><button class="btn ghost" id="btnExportE" type="button">ส่งออก CSV</button></div>
+${keyBox(HAS_KEY?FL.map(([k,t])=>`<b>${t}</b> ${esc(KEY.finding[k])}`).join("<br>")+"<br>"+esc(KEY.findingNote):"")}`)}`}
+const NAMES="(?:ปวีณา|กิตติ|ธนพล|ณัฐพล|วรรณา)";
+const BLAME=new RegExp(`${NAMES}\\s*(?:ไม่ซื่อสัตย์|ประมาท|ละเลย|ไม่รอบคอบ|ขาดจริยธรรม|ขาดจิตสำนึก|บกพร่องต่อหน้าที่|ทำผิด|มีความผิด|เป็นต้นเหตุ|โลภ|ไร้ความสามารถ|ไม่เอาใจใส่)|สาเหตุ(?:หลัก|ราก|ที่แท้จริง)?\\s*(?:คือ|มาจาก|เกิดจาก)\\s*(?:ตัว|นาย|นางสาว|คุณ)?\\s*${NAMES}|ความผิดของ\\s*${NAMES}|เพราะ\\s*${NAMES}\\s*(?:ไม่|ขาด)`,"g");
+function blameHits(t){BLAME.lastIndex=0;return [...new Set(t.match(BLAME)||[])]}
+const PROC=/(ขั้นตอน|ทะเบียน|แบบรับรอง|คัดกรอง|แผนพัฒนา|กระบวนการ|เกณฑ์|ลายลักษณ์อักษร|ระบบ)/;
+function checkE(){let ok=0;const all=FL.map(([k])=>S.f[k]).join(" ");const bh=blameHits(all);
+  render("fbE-all",bh.length?[["ng",`ข้อความระบุตัวบุคคลเป็นต้นเหตุ (${esc(bh.join(" · "))}) ข้อตรวจพบจากการประเมินตนเองมุ่งกระบวนการของหน่วยงาน ให้เขียนว่ากระบวนการใดขาด แทนการตำหนิผู้ปฏิบัติ`]]:[]);
+  FL.forEach(([k])=>{const t=S.f[k].trim();const out=[];
+    if(!t)out.push(["wn","ยังไม่ได้เขียน"]);
+    else{
+      if(k==="c"){const g5=/5\.[12]/.test(t),g2=/2\.[123]/.test(t),g3=/3\.[12]/.test(t);
+        const n=[g5,g2,g3].filter(Boolean).length;
+        out.push(n===3?["ok","อ้างมาตรฐานครบทั้งการรักษาความลับ ความเที่ยงธรรม และความรู้ความสามารถ"]:["ng",`อ้างมาตรฐานยังไม่ครบ ขาด${g5?"":" หลักการ 5 (5.1 หรือ 5.2) สำหรับ E-01"}${g2?"":" หลักการ 2 (2.2 หรือ 2.3) สำหรับ E-02 ถึง E-04"}${g3?"":" หลักการ 3 (3.2) สำหรับ E-05"}`]);
+        out.push(/2\.3/.test(t)?["ok","อ้างมาตรฐาน 2.3 เรื่องการเปิดเผยการบกพร่อง"]:["wn","ควรอ้างมาตรฐาน 2.3 สำหรับการเปิดเผยกรณีกระเช้าที่ล่าช้า"]);
+        out.push(/3,?000/.test(t)?["ok","อ้างนโยบายของขวัญไม่เกิน 3,000 บาท"]:["wn","ควรอ้างนโยบายต่อต้านคอร์รัปชันที่ห้ามรับของขวัญเกิน 3,000 บาท"]);}
+      if(k==="s"){const codes=ECODES.map(c=>c[0]).filter(c=>t.includes(c));const nums=["19","4,500","3,000","18","20","40"].filter(x=>t.includes(x));
+        out.push(codes.length===5?["ok","ครบทั้ง E-01 ถึง E-05"]:["ng",`อ้างรหัสแล้ว ${codes.length} จาก 5 (${codes.join(" ")||"-"})`]);
+        out.push(nums.length>=4?["ok",`มีตัวเลขที่ตรวจได้ ${nums.length} รายการ`]:["ng","สภาพที่พบควรมีตัวเลข เช่น 4,500 บาทเทียบ 3,000 บาท ล่าช้า 19 วัน ธนพล 18 ชั่วโมง ณัฐพล 20 ชั่วโมงเทียบ 40 ชั่วโมง"]);
+        out.push(/(25[Xx][45])/.test(t)?["ok","มีวันที่ของเหตุการณ์"]:["wn","ควรระบุวันที่ เช่น 18 สิงหาคม 25X4 หรือ 26 ธันวาคม 25X4 ถึง 14 มกราคม 25X5"]);}
+      if(k==="r"){const s=S.f.s.trim();const same=s&&t.length>10&&(s.includes(t.slice(0,25))||t.includes(s.slice(0,25)));
+        const proc=PROC.test(t),rel=/(พึ่ง|ขึ้นกับ(ตัว)?บุคคล|รายกรณี|ความซื่อตรงของ|ดุลยพินิจของ)/.test(t),trait=/(ไม่ซื่อสัตย์|นิสัย|ความโลภ|ประมาท|ละเลย|ไม่รอบคอบ|จิตสำนึก)/.test(t);
+        if(same)out.push(["ng","สาเหตุพูดซ้ำสภาพที่พบ ให้ถามว่าทำไมหน่วยงานจึงไม่มีขั้นตอนและทะเบียนเหล่านี้"]);
+        else if(blameHits(t).length||(trait&&!proc))out.push(["ng","สาเหตุชี้ไปที่ตัวบุคคล สาเหตุที่แท้จริงซึ่งข้อเสนอแนะแก้ได้คือกระบวนการที่ขาด เช่น ขั้นตอน ทะเบียน แบบรับรอง การคัดกรองก่อนมอบหมาย และแผนพัฒนา"]);
+        else if(proc&&rel)out.push(["ok","ชี้ว่าหน่วยงานพึ่งบุคคลแทนกระบวนการที่ตรวจย้อนได้"]);
+        else if(proc)out.push(["wn","ชี้กระบวนการแล้ว ควรอธิบายด้วยว่าหน่วยงานพึ่งความซื่อตรงหรือดุลยพินิจของบุคคลเป็นรายกรณี"]);
+        else out.push(["ng","ระบุให้ชัดว่ากระบวนการใดขาด"]);}
+      if(k==="i"){out.push(/(ความเชื่อมั่น|ความน่าเชื่อถือ|พิสูจน์)/.test(t)?["ok","กล่าวถึงความน่าเชื่อถือหรือการพิสูจน์ความเที่ยงธรรม"]:["ng","ผลกระทบควรกล่าวถึงความน่าเชื่อถือของงาน หรือการพิสูจน์ความเที่ยงธรรมต่อผู้ใช้รายงาน"]);
+        out.push(/(ผู้แจ้งเบาะแส|คณะกรรมการตรวจสอบ|ผู้ประเมินภายนอก|การปฏิบัติตามมาตรฐาน|4\.1)/.test(t)?["ok","ระบุผู้ที่รับผลหรือผลต่อการปฏิบัติตามมาตรฐาน"]:["wn","ควรระบุผู้ที่รับผล เช่น คณะกรรมการตรวจสอบ ผู้แจ้งเบาะแส หรือผู้ประเมินภายนอก"]);}
+      if(k==="a"){const own=/(วรรณา|หัวหน้าหน่วยงานตรวจสอบภายใน|หน่วยงานตรวจสอบภายใน|คณะกรรมการตรวจสอบ)/.test(t),due=/(ภายใน|25\d\d|ไตรมาส|เดือน)/.test(t);
+        out.push(own&&due?["ok","มีผู้รับผิดชอบและกำหนดเสร็จ"]:["ng",`ข้อเสนอแนะยังขาด${own?"":" ผู้รับผิดชอบ"}${due?"":" กำหนดเสร็จ"}`]);
+        const th=[["E-01",/(ผู้แจ้งเบาะแส|ความลับ)/],["E-02",/(ให้คำปรึกษา|ความรับผิดชอบของฝ่ายบริหาร)/],["E-03",/(คัดกรอง|ก่อนมอบหมาย)/],["E-04",/(ทะเบียนของขวัญ|แบบรับรอง)/],["E-05",/(แผนพัฒนา|การพัฒนาวิชาชีพ|ชั่วโมง|อบรม)/]];
+        const miss=th.filter(([c,re])=>!re.test(t)).map(x=>x[0]);
+        out.push(!miss.length?["ok","ครอบคลุม E-01 ถึง E-05"]:["wn",`ยังไม่ครอบคลุม ${miss.join(" ")}`]);
+        out.push(/(ติดตาม|รายงานความคืบหน้า|ทดสอบ)/.test(t)?["ok","ระบุการติดตามผล"]:["wn","ควรระบุการติดตามผล เช่น คณะกรรมการตรวจสอบติดตามความคืบหน้าทุกไตรมาส"]);}
+      if(blameHits(t).length)out.push(["ng","ช่องนี้ระบุตัวบุคคลเป็นต้นเหตุ ให้เขียนถึงกระบวนการแทน"]);
+    }
+    if(out.length&&out.every(x=>x[0]==="ok"))ok++;render("fbF-"+k,out)});
+  dot("E",ok===5&&!bh.length?"ok":FL.some(([k])=>S.f[k].trim())?"part":"");
+}
+
+/* ===== ตัวช่วย ===== */
+function render(id,list){const el=document.getElementById(id);if(el)el.innerHTML=list.map(([c,t])=>`<div class="${c}">${t}</div>`).join("")}
+function dot(id,c){const d=document.getElementById("dot-"+id);if(d)d.className="dot"+(c?" "+c:"")}
+function dotIntro(){dot("intro",S.seen?"ok":"")}
+function checkAll(){checkA();checkB();checkC();checkD();checkE();dotIntro()}
+const tog=(arr,k)=>arr.includes(k)?arr.filter(x=>x!==k):[...arr,k];
+function bindAll(){
+  const bs=document.getElementById("btnStart");if(bs)bs.addEventListener("click",()=>{S.tab="A";S.seen=true;save();showTab();dotIntro()});
+  document.querySelectorAll("[data-ap]").forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.ap;S.a[id].p=+e.dataset.v;document.querySelectorAll(`[data-ap="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",b===e));firstA(id);save();checkA()}));
+  document.querySelectorAll("[data-as]").forEach(e=>e.addEventListener("change",()=>{const id=e.dataset.as;S.a[id].s=e.value;firstA(id);save();checkA()}));
+  document.querySelectorAll("[data-bt]").forEach(e=>e.addEventListener("change",()=>{S.b[e.dataset.bt].t=e.value;save();checkB()}));
+  document.querySelectorAll("[data-bs]").forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.bs;S.b[id].sg=tog(S.b[id].sg,e.dataset.v);e.setAttribute("aria-pressed",S.b[id].sg.includes(e.dataset.v));save();checkB()}));
+  document.querySelectorAll("[data-bd]").forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.bd;S.b[id].dc=tog(S.b[id].dc,e.dataset.v);e.setAttribute("aria-pressed",S.b[id].dc.includes(e.dataset.v));save();checkB()}));
+  document.querySelectorAll("[data-cd]").forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.cd;S.c[id].d=e.dataset.v;document.querySelectorAll(`[data-cd="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",b===e));save();checkC()}));
+  document.querySelectorAll("[data-cs]").forEach(e=>e.addEventListener("change",()=>{S.c[e.dataset.cs].s=e.value;save();checkC()}));
+  document.querySelectorAll("[data-cr]").forEach(e=>e.addEventListener("input",()=>{S.c[e.dataset.cr].r=e.value;save();checkC()}));
+  document.querySelectorAll("[data-ce]").forEach(e=>e.addEventListener("click",()=>{S.esc=e.dataset.v;document.querySelectorAll("[data-ce]").forEach(b=>b.setAttribute("aria-pressed",b===e));save();checkC()}));
+  document.querySelectorAll("[data-d]").forEach(e=>e.addEventListener("change",()=>{const id=e.dataset.d;S.d[id]=e.value;if(S.dFirst[id]===undefined&&e.value){const x=DMAP.find(z=>z.id===id);S.dFirst[id]=x.ok.includes(e.value)}save();checkD()}));
+  document.querySelectorAll("[data-f]").forEach(e=>e.addEventListener("input",()=>{S.f[e.dataset.f]=e.value;save();checkE()}));
+  const pe=document.getElementById("btnPrintE");if(pe)pe.addEventListener("click",doPrint);
+  const xe=document.getElementById("btnExportE");if(xe)xe.addEventListener("click",doExport);
+}
+function firstA(id){const v=S.a[id];if(S.aFirst[id]===undefined&&v.p&&v.s){const x=ASC.find(z=>z.id===id);S.aFirst[id]=judgeA(x,v).lv==="ok"}}
+function findingText(){return "ข้อตรวจพบรวม E-01 ถึง E-05 (บมจ. สยามตัวอย่าง การประเมินตนเองของหน่วยงานตรวจสอบภายในตามโดเมน II ของ GIAS)\n"+FL.map(([k,t])=>`${t}: ${S.f[k].trim()||"-"}`).join("\n")}
+function csv(){
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const L=[];const row=(...a)=>L.push(a.map(q).join(","));
+  const fs=v=>v===true?"ตรง":v===false?"ไม่ตรง":"-";
+  row("ส่วน","รายการ","ค่า");
+  row("0 เริ่มต้น","อ่านเรื่องแล้วเริ่มโมดูล",S.seen?"ใช่":"ยังไม่เริ่ม");
+  ASC.forEach(x=>{const v=S.a[x.id];row("A จัดสถานการณ์",`${x.id} ${x.t}`,`หลักการ ${v.p||"-"} · ${v.s?stdLab(v.s):"-"} · ผล ${judgeA(x,v).lv||"-"} · คำตอบแรก${fs(S.aFirst[x.id])}`)});
+  BSC.forEach(x=>{const v=S.b[x.id];row("B อุปสรรคและมาตรการ",`${x.id} ${x.t}`,`อุปสรรค ${v.t?THR[v.t]:"-"} | มาตรการ ${v.sg.map(k=>x.sg.find(s=>s[0]===k)[1]).join(" ; ")||"-"} | เปิดเผยต่อ ${v.dc.map(k=>DISC[k]).join(" ; ")||"-"} | ${bDone(x)?"ครบ":"ยังไม่ครบ"}`)});
+  CRQ.forEach(x=>{const v=S.c[x.id];row("C คำขอ",`ข้อ ${x.n}`,`${v.d?DEC[v.d]:"-"} · ${v.s?stdLab(v.s):"-"} · เหตุผล: ${v.r}`)});
+  row("C การหารือ",ESC.q,(ESC.o.find(o=>o[0]===S.esc)||[,"-"])[1]);
+  DMAP.forEach(x=>row("D รหัสเดิม",`${x.code} ${x.t}`,`${S.d[x.id]?stdLab(S.d[x.id]):"-"} · คำตอบแรก${fs(S.dFirst[x.id])}`));
+  FL.forEach(([k,t])=>row("E ข้อตรวจพบ",t,S.f[k]));
+  return "﻿"+L.join("\r\n");
+}
+async function doExport(){
+  const blob=new Blob([csv()],{type:"text/csv"});const name="ethics-compass-ch8.csv";
+  let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:blob});toast("บันทึกไฟล์แล้ว");return}catch(e){toast(e&&e.code==="declined"?"ยกเลิกการบันทึกไฟล์":"บันทึกไฟล์ไม่สำเร็จ ลองอีกครั้ง");return}}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast("ดาวน์โหลดไฟล์แล้ว")}
+  catch(e){toast("หน้านี้บันทึกไฟล์ไม่ได้ ใช้ปุ่มพิมพ์หรือคัดลอกข้อตรวจพบแทน")}
+}
+function doPrint(){try{window.print()}catch(e){toast("พิมพ์ไม่ได้ในหน้านี้")}}
+function rebuild(){buildTabs();buildPanels();showTab();checkAll()}
+/* ===== ล้างงานรายแท็บ (ล้างเฉพาะสถานะของแท็บนั้น แท็บอื่นคงเดิม) ===== */
+const TRESET={"A":["a","aFirst"],"B":["b","bFirst"],"C":["c","esc"],"D":["d","dFirst"],"E":["f"]};
+function tresetHTML(id){return `<div class="treset" data-treset="${id}"><button type="button" class="tr-open" id="trOpen-${id}" aria-expanded="false" aria-controls="trc-${id}">ล้างงานแท็บนี้</button><div class="trc" id="trc-${id}" role="group" aria-labelledby="trq-${id}" hidden><span id="trq-${id}">ล้างคำตอบ ผลป้อนกลับ และสถานะของแท็บนี้หรือไม่ งานในแท็บอื่นยังอยู่ครบ</span><div class="btnrow"><button type="button" class="btn" id="trYes-${id}">ยืนยันล้างแท็บนี้</button><button type="button" class="btn ghost" id="trNo-${id}">ยกเลิก</button></div></div></div>`}
+function addTreset(){Object.keys(TRESET).forEach(id=>{const p=document.getElementById("p-"+id);if(p&&!p.querySelector(".treset"))p.insertAdjacentHTML("beforeend",tresetHTML(id))})}
+function resetTab(id){if(!TRESET[id])return;const b=blank();TRESET[id].forEach(k=>{S[k]=b[k]});const t=S.tab;buildPanels();S.tab=t;showTab();checkAll();save();
+  toast("ล้างงานแท็บนี้แล้ว งานในแท็บอื่นยังอยู่ครบ");const o=document.getElementById("trOpen-"+id);if(o)o.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest('[id^="trOpen-"],[id^="trYes-"],[id^="trNo-"]');if(!el)return;
+  const i=el.id.indexOf("-"),kind=el.id.slice(0,i),id=el.id.slice(i+1);const box=document.getElementById("trc-"+id),op=document.getElementById("trOpen-"+id);if(!box||!op)return;
+  if(kind==="trOpen"){const show=box.hidden;box.hidden=!show;op.setAttribute("aria-expanded",String(show));if(show)document.getElementById("trNo-"+id).focus()}
+  else if(kind==="trNo"){box.hidden=true;op.setAttribute("aria-expanded","false");op.focus()}
+  else resetTab(id)});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const box=e.target.closest&&e.target.closest(".trc");if(!box)return;const id=box.id.slice(4);box.hidden=true;const op=document.getElementById("trOpen-"+id);if(op){op.setAttribute("aria-expanded","false");op.focus()}});
+
+function boot(){
+  rebuild();
+  document.getElementById("btnExport").addEventListener("click",doExport);
+  document.getElementById("btnPrint").addEventListener("click",doPrint);
+  document.getElementById("btnCopy").addEventListener("click",()=>{const t=findingText();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("คัดลอกข้อตรวจพบแล้ว")).catch(()=>{S.tab="E";showTab();toast("คัดลอกไม่ได้ เลือกข้อความในโมดูล E แทน")})});
+  document.getElementById("btnReset").addEventListener("click",()=>{document.getElementById("resetConfirm").hidden=false});
+  document.getElementById("btnResetNo").addEventListener("click",()=>{document.getElementById("resetConfirm").hidden=true});
+  document.getElementById("btnResetYes").addEventListener("click",()=>{S=blank();try{localStorage.removeItem(SKEY)}catch(e){}document.getElementById("resetConfirm").hidden=true;rebuild();toast("เริ่มใหม่แล้ว")});
+  const tk=document.getElementById("btnKey");
+  if(tk){tk.addEventListener("click",()=>{const on=!document.body.classList.contains("showkey");document.body.classList.toggle("showkey",on);tk.setAttribute("aria-pressed",on)})}
+  const tf=document.getElementById("btnFill");
+  if(tf&&HAS_KEY){tf.addEventListener("click",()=>{const t=S.tab;fillModel();S.tab=t;rebuild();toast("เติมแนวตอบแล้ว")})}
+}
+function fillModel(){if(!HAS_KEY)return;
+  S.seen=true;
+  ASC.forEach(x=>{S.a[x.id]={p:x.p,s:x.s};S.aFirst[x.id]=true});
+  BSC.forEach(x=>{S.b[x.id]={t:x.thr,sg:x.sg.filter(s=>s[2]).map(s=>s[0]),dc:[...x.req]};S.bFirst[x.id]=true});
+  CRQ.forEach(x=>{S.c[x.id]={d:x.d,s:x.s,r:KEY.C[x.id]}});S.esc=ESC.a;
+  DMAP.forEach(x=>{S.d[x.id]=x.ok[0];S.dFirst[x.id]=true});
+  S.f={...KEY.finding};save();
+}
+boot();
+</script>

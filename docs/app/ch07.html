@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<title>แอป 07 · ห้องสืบสวนสยามตัวอย่าง (ผู้เรียน 131-307)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=Sarabun:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fraud investigation room in the Dr VIT app family — brand band, toolbar, sticky module tabs 0 and A–E, one working column of workpapers */
+:root{
+  --bg:#f1f0ee; --surface:#ffffff; --sunk:#e6e4e1; --ink:#1b2330; --muted:#5d6370; --line:#d9d6d2;
+  --accent:#c4561f; --accent-soft:#fbe6da; --tax:#1f5f8b; --tax-soft:#dcebf5; --brand:#e1713a;
+  --good:#2f7a3c; --good-soft:#dcefd9; --bad:#a23a2a; --bad-soft:#f5dcd5; --warn:#9a6a00; --warn-soft:#f7ecd0;
+  --h-green:#cfe8c9; --h-yellow:#f4e6a8; --h-orange:#f2c79a; --h-red:#eaa596; --h-ink:#1b2330;
+  --f-display:"Anuphan","Sarabun",system-ui,sans-serif;
+  --f-body:"Sarabun",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1a1f28; --sunk:#0c0f14; --ink:#e8eaee; --muted:#9aa1ad; --line:#2c3340;
+  --accent:#f08a55; --accent-soft:#3a2418; --tax:#7db7e0; --tax-soft:#17293a; --brand:#e1713a;
+  --good:#7cc98a; --good-soft:#1c3320; --bad:#e8836f; --bad-soft:#3d211b; --warn:#e3b54a; --warn-soft:#352a12;
+  --h-green:#2a4a2c; --h-yellow:#4f4520; --h-orange:#5a3a1f; --h-red:#5e2a22; --h-ink:#e8eaee; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1a1f28; --sunk:#0c0f14; --ink:#e8eaee; --muted:#9aa1ad; --line:#2c3340;
+  --accent:#f08a55; --accent-soft:#3a2418; --tax:#7db7e0; --tax-soft:#17293a; --brand:#e1713a;
+  --good:#7cc98a; --good-soft:#1c3320; --bad:#e8836f; --bad-soft:#3d211b; --warn:#e3b54a; --warn-soft:#352a12;
+  --h-green:#2a4a2c; --h-yellow:#4f4520; --h-orange:#5a3a1f; --h-red:#5e2a22; --h-ink:#e8eaee; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--surface);border-bottom:1px solid var(--line);border-top:4px solid var(--brand)}
+header .wrap{padding-block:16px 12px;display:grid;gap:10px}
+.brand{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.logo{height:48px;width:auto;background:#fff;border-radius:8px;padding:6px 10px;box-sizing:content-box;flex:none;max-width:100%}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.25rem,3.6vw,1.7rem);margin:0;letter-spacing:-.01em;text-wrap:balance;line-height:1.35}
+h2{font-family:var(--f-display);font-size:1.12rem;margin:0;font-weight:600;text-wrap:balance}
+h3{font-family:var(--f-display);font-size:.98rem;margin:0;font-weight:600}
+p{margin:0}
+.sub{color:var(--muted);font-size:.9rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.88rem}
+.tbtn{font:600 .84rem var(--f-display);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 11px;border-radius:6px;cursor:pointer}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.status{color:var(--muted);font-size:.82rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding-block:8px;overflow-x:auto}
+nav button{font:600 .9rem var(--f-display);border:1px solid transparent;background:none;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav button b{font-family:var(--f-num);font-weight:500;margin-right:5px;color:var(--accent)}
+nav button[aria-selected="true"]{background:var(--ink);color:var(--surface)}
+nav button[aria-selected="true"] b{color:var(--surface)}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-left:6px;vertical-align:1px}
+nav button .dot.ok{background:var(--good)} nav button .dot.part{background:var(--warn)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main .wrap{padding-block:20px 56px}
+section[role=tabpanel]{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.lead{max-width:78ch;color:var(--muted)}
+.wp{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:grid;min-width:0}
+.wph{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.wph .idx{font:600 .82rem var(--f-num);color:var(--surface);background:var(--accent);border-radius:5px;padding:2px 8px;margin-right:8px}
+.wph .meta{font-size:.8rem;color:var(--muted)}
+.wpb{padding:14px 16px;display:grid;gap:14px;min-width:0}
+.obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.obj>div{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:.92rem;min-width:0}
+.obj>div>b{display:block;font:600 .74rem var(--f-display);letter-spacing:.05em;color:var(--muted);margin-bottom:3px}
+.obj ul,.obj ol{margin:0;padding-left:18px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .76rem var(--f-display);color:var(--muted);background:var(--bg);white-space:nowrap}
+td.n{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+tr:last-child td{border-bottom:0}
+select,input[type=text],input[type=number],textarea{font:500 .92rem var(--f-body);width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0}
+input[type=number]{font-family:var(--f-num);font-size:.86rem;text-align:right}
+td input[type=number]{width:4.2em}
+td select{min-width:9em}
+textarea{min-height:60px;resize:vertical}
+label.f{display:grid;gap:4px;font-size:.86rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>label.f{flex:1 1 150px}
+.note{background:var(--bg);border-radius:8px;padding:10px 14px;display:grid;gap:6px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.note.tax{background:var(--tax-soft)}
+.fb{display:grid;gap:6px}
+.fb div{border-radius:8px;padding:7px 12px;font-size:.9rem}
+.fb .ok{background:var(--good-soft);color:var(--good)} .fb .ng{background:var(--bad-soft);color:var(--bad)} .fb .wn{background:var(--warn-soft);color:var(--warn)}
+.pill{display:inline-block;font:600 .74rem var(--f-display);padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.green{background:var(--h-green);color:var(--h-ink)} .pill.yellow{background:var(--h-yellow);color:var(--h-ink)}
+.pill.orange{background:var(--h-orange);color:var(--h-ink)} .pill.red{background:var(--h-red);color:var(--h-ink)}
+.key{border-left:3px solid var(--good);background:var(--good-soft);border-radius:0 8px 8px 0;padding:8px 12px;font-size:.9rem;display:grid;gap:4px}
+.key b{color:var(--good)}
+body:not(.showkey) .key{display:none!important}
+.btn{font:600 .9rem var(--f-display);background:var(--accent);color:var(--surface);border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.muted{color:var(--muted)} .small{font-size:.83rem}
+.svgbox{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:8px}
+.svgbox svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;counter-reset:f}
+.flow div{background:var(--bg);border-radius:8px;padding:9px 11px;font-size:.86rem;counter-increment:f;min-width:0}
+.flow div::before{content:counter(f);font:600 .75rem var(--f-num);color:var(--surface);background:var(--ink);border-radius:50%;width:20px;height:20px;display:inline-grid;place-items:center;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .8rem var(--f-display);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--surface);padding:8px 16px;border-radius:8px;font-size:.88rem;z-index:20}
+@media (prefers-reduced-motion:no-preference){.fb div{transition:background .2s}}
+/* ===== ชุดที่ใช้ร่วมกับบทที่ 6 ===== */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere;align-content:start}
+.card.done{border-color:var(--good)}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.card .src{font:500 .74rem var(--f-num);padding:1px 7px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.card .src.c5{background:var(--tax-soft);color:var(--tax)}
+.card .fid{font:600 .8rem var(--f-num);color:var(--accent)}
+.card p{font-size:.93rem}
+.chips.sm .chip{font-size:.78rem;padding:4px 9px}
+.score{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.score b{font-family:var(--f-num);color:var(--ink);font-weight:500}
+.fnlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.fnlist div{background:var(--bg);border-radius:8px;padding:8px 11px;font-size:.88rem;min-width:0}
+.fnlist div b{display:block;font-family:var(--f-display);color:var(--ink)}
+.fnlist div code{font:500 .76rem var(--f-num);color:var(--tax)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;gap:4px}
+.bar .lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:.86rem}
+.bar .lab b{font-family:var(--f-num);font-weight:500}
+.track{background:var(--sunk);border-radius:6px;height:18px;position:relative;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--tax);border-radius:6px}
+.track .fill.over{background:var(--bad)}
+.track .tgt{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.calc label.f input{max-width:10em}
+.links{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.92rem}
+.links a{color:var(--tax)}
+.ok-t{color:var(--good);font-weight:600} .ng-t{color:var(--bad);font-weight:600} .wn-t{color:var(--warn);font-weight:600}
+.step{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:8px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.step.done{border-color:var(--good)}
+.step .q{font:600 .96rem var(--f-display);line-height:1.5}
+.step .q i{font-style:normal;font:600 .76rem var(--f-num);color:var(--surface);background:var(--ink);border-radius:5px;padding:1px 7px;margin-right:8px}
+.opt{display:grid;gap:8px}
+.opt .chip{text-align:left;border-radius:8px;white-space:normal;line-height:1.5}
+/* ===== เพิ่มสำหรับบทที่ 7 ===== */
+.wpb>*{min-width:0}
+#tblT td:first-child,#tblR td:first-child,#tblS td:first-child{white-space:nowrap}
+.stages{display:flex;flex-wrap:wrap;gap:6px}
+.stages .chip[disabled]{opacity:.45;cursor:not-allowed}
+.tl{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tl li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 12px;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}
+.tl li b{font:600 .84rem var(--f-display);color:var(--accent)}
+.tl li.new{outline:1px solid var(--accent)}
+@media (max-width:560px){.tl li{grid-template-columns:minmax(0,1fr)}}
+.olist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.olist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0;overflow-wrap:anywhere}
+.olist li.done{border-color:var(--good)}
+.olist .pos{font:600 .8rem var(--f-num);color:var(--surface);background:var(--ink);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.olist .mv{display:flex;gap:4px}
+.olist .mv button{font:600 .76rem var(--f-display);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.olist .mv button[disabled]{opacity:.35;cursor:default}
+.olist .who{display:grid;gap:4px;min-width:0}
+.olist .who small{color:var(--muted);font-size:.82rem}
+.olist .who select{max-width:100%}
+.olist .full{grid-column:1 / -1}
+.chart{display:block;width:100%;height:auto}
+.chart .ob{fill:var(--tax)} .chart .ob.hi{fill:var(--bad)}
+.chart .ex{fill:none;stroke:var(--ink);stroke-width:2}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--muted);font:500 12px var(--f-num)}
+.chart text.lb{fill:var(--ink)} .chart text.th{font-family:var(--f-body)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.legend i.ob{background:var(--tax)} .legend i.hi{background:var(--bad)} .legend i.ex{border:2px solid var(--ink);height:4px;border-width:2px 0 0;border-radius:0;vertical-align:3px}
+.pager{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.86rem}
+.pager .info{color:var(--muted)}
+td.hl{background:var(--warn-soft)}
+tr.band td{background:var(--warn-soft)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.kpi div{background:var(--bg);border-radius:8px;padding:8px 12px;min-width:0}
+.kpi div b{display:block;font:500 1.15rem var(--f-num);color:var(--ink)}
+.kpi div span{font-size:.8rem;color:var(--muted)}
+.check{display:flex;gap:8px;align-items:center;font-size:.88rem}
+.check input{width:auto}
+.facts{display:grid;gap:6px;font-size:.92rem}
+.facts div{background:var(--bg);border-radius:8px;padding:7px 12px;min-width:0;overflow-wrap:anywhere}
+.facts div b{font-family:var(--f-num);color:var(--accent);margin-right:6px}
+.tag{font:600 .72rem var(--f-display);padding:1px 8px;border-radius:999px;background:var(--tax-soft);color:var(--tax);white-space:nowrap}
+.tag.sim{background:var(--sunk);color:var(--muted)}
+@media print{
+  nav,.toolbar,.toast,#resetConfirm,.mv,.pager,.btnrow{display:none!important}
+  section[role=tabpanel][hidden]{display:grid!important}
+  body{background:#fff;color:#000}
+  .wp{break-inside:avoid-page}
+}
+/* ล้างงานรายแท็บ */
+.treset{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-end;border-top:1px dashed var(--line);padding-top:12px;min-width:0}
+.treset .tr-open{font:600 .82rem var(--f-display);background:none;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}
+.treset .tr-open:hover,.treset .tr-open[aria-expanded="true"]{color:var(--bad);border-color:var(--bad)}
+.treset .trc{flex:1 1 100%;background:var(--bad-soft,var(--bg));border-radius:8px;padding:10px 14px;display:grid;gap:8px;font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.treset .trc[hidden]{display:none}
+@media print{.treset{display:none!important}}
+</style>
+
+<header><div class="wrap">
+  <div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Dr.VIT &amp; PD Siam edu." width="304" height="48">
+    <div style="display:grid;gap:2px;min-width:0">
+      <h1>แอป 07 · ห้องสืบสวนสยามตัวอย่าง</h1>
+      <p class="sub">แอปประจำบทที่ 7 ความเสี่ยงด้านการทุจริต · วิชา 131-307 · ฉบับผู้เรียน · v1.2</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <span class="status" id="saveStatus">งานบันทึกไว้ในเบราว์เซอร์นี้อัตโนมัติ</span>
+    <button class="tbtn" id="btnExport" type="button">ส่งออกงาน (CSV)</button>
+    <button class="tbtn" id="btnPrint" type="button">พิมพ์</button>
+    <button class="tbtn" id="btnCopy" type="button">คัดลอกข้อตรวจพบ</button>
+    <button class="tbtn" id="btnReset" type="button">เริ่มใหม่ทั้งหมด</button>
+    
+  </div>
+  <div id="resetConfirm" class="note" hidden>ลบงานทุกแท็บในเบราว์เซอร์นี้และเริ่มใหม่หรือไม่ (ถ้าต้องการล้างเฉพาะแท็บเดียว ใช้ปุ่ม "ล้างงานแท็บนี้" ท้ายแท็บนั้น) <div class="btnrow"><button class="btn" id="btnResetYes" type="button">ลบทุกแท็บและเริ่มใหม่</button><button class="btn ghost" id="btnResetNo" type="button">ยกเลิก</button></div></div>
+</div></header>
+
+<nav aria-label="โมดูล"><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main><div class="wrap" id="panels"></div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+const ROLE="student";
+/* ===== ข้อมูลเคส บมจ. สยามตัวอย่าง (ตรงกับ FACTS บทที่ 7) ===== */
+const TH_LIMIT=500000, BAND_LO=450000, BAND_HI=499999, V_TOTAL=38600000, V_N=214, V_BAND=61, V_SUBJ=203;
+const TM=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const mlab=m=>`${TM[(6+m)%12]} 25X${2+Math.floor((6+m)/12)}`;
+/* ขั้นของเรื่อง: แสดงเฉพาะสิ่งที่รู้ในแต่ละขั้น */
+const STAGES=[
+ {id:1,lab:"ขั้นที่ 1 · 11 ถึง 13 ก.พ. 25X4",hint:"ใช้กับโมดูล A",ev:[
+  ["11 ก.พ. 25X4","ผู้สอบบัญชีลงนามรายงานแสดงความเห็นอย่างไม่มีเงื่อนไขต่องบการเงินปี 25X3 ก่อนบริษัทรับเรื่องแจ้ง งานถัดไปของผู้สอบบัญชีคือการสอบทานงบไตรมาส 1 ปี 25X4"],
+  ["12 ก.พ. 25X4 22.14 น.","สายด่วนภายนอกรับเรื่องจากผู้แจ้งไม่ระบุชื่อ ซึ่งแจ้งว่าเป็นพนักงานขับรถของผู้ขาย ข้อความที่จดไว้ตามคำ: \"หัวหน้าจัดซื้อโรงงาน 3 รับเงินจากเจ้าของบริษัทขนส่ง เดือนละครั้ง ที่ร้านกาแฟหน้าโรงงาน\""],
+  ["13 ก.พ. 25X4 เช้า","ผู้ให้บริการสายด่วนส่งรายงานถึงวรรณา หัวหน้าหน่วยงานตรวจสอบภายใน และประภาพร ประธานกรรมการตรวจสอบ พร้อมกัน ตามการตั้งค่าที่แก้เมื่อมีนาคม 25X3 (ปี 25X2 ช่องทางนี้มีเรื่องแจ้ง 2 เรื่อง ปี 25X3 มี 19 เรื่อง)"],
+  ["สิ่งที่วรรณารู้","หัวหน้าจัดซื้อโรงงานแห่งที่ 3 คืออนุชา (ผู้ถูกกล่าวหา) ทำงาน 14 ปี เป็น 1 ใน 5 ผู้ใช้ที่โรงงานแห่งที่ 3 ซึ่งสร้างใบสั่งซื้อและบันทึกรับได้ จนฝ่ายไอทีย้ายสิทธิ์บันทึกรับไปพนักงานคลังเสร็จเมื่อ 15 มิถุนายน 25X3 งานบริการยืนยันการรับด้วยใบรับบริการในระบบ ERP ที่ผู้ขอซื้อบันทึกเอง"]]},
+ {id:2,lab:"ขั้นที่ 2 · 16 ถึง 17 ก.พ. 25X4",hint:"เทียบกับคำตอบในโมดูล A",ev:[
+  ["16 ก.พ. 25X4","คณะกรรมการตรวจสอบประชุมพิเศษ มอบให้วรรณานำการประเมินข้อกล่าวหาเบื้องต้น และว่าจ้างสำนักงานนิติบัญชีภายนอก (ไม่ใช่สำนักงานสอบบัญชีของบริษัท) ร่วมสืบสวนภายใต้การกำกับของที่ปรึกษากฎหมายภายนอก งบประมาณ 2.4 ล้านบาท"],
+  ["16 ก.พ. 25X4","แจ้งประธานเจ้าหน้าที่บริหาร แต่ไม่แจ้ง COO จนกว่าจะตรวจความเชื่อมโยงของ COO เสร็จ เพราะ COO อนุมัติการขึ้นทะเบียนผู้ขายรายที่ข้อกล่าวหาชี้"],
+  ["16 ก.พ. 25X4","วรรณาตัดสินใจไม่ให้ธนพลร่วมทีมสืบสวน เพราะธนพลเคยทำงานฝ่ายจัดซื้อจนถึงกุมภาพันธ์ 25X2 และเคยทำงานร่วมกับผู้ถูกกล่าวหา คณะกรรมการตรวจสอบรับทราบและเห็นชอบในการประชุมพิเศษวันเดียวกัน"],
+  ["17 ก.พ. 25X4","ประภาพรแจ้งผู้สอบบัญชีถึงข้อกล่าวหา และจะแจ้งความคืบหน้าระหว่างการสอบทานงบไตรมาส 1 ปี 25X4 ผู้สอบบัญชีขอหนังสือรับรองจากฝ่ายบริหารเพิ่มเรื่องข้อกล่าวหาการทุจริต"]]},
+ {id:3,lab:"ขั้นที่ 3 · 16 ถึง 27 ก.พ. 25X4",hint:"ใช้กับโมดูล B และ C",ev:[
+  ["16 ถึง 20 ก.พ. 25X4","กิตติเก็บสำเนาข้อมูล ERP และอีเมลตามขั้นตอนห่วงโซ่การครอบครองหลักฐาน ก่อนแจ้งผู้ถูกกล่าวหา แล้วดึงข้อมูลการจ่ายเงินกรกฎาคม 25X2 ถึงมกราคม 25X4 รวม 19 เดือน"],
+  ["ผู้ขาย","บริษัท สายธารขนส่ง จำกัด (ชื่อสมมติ รหัสผู้ขาย V-1187) ขนส่งวัตถุดิบและสินค้าระหว่างโรงงานแห่งที่ 3 กับคลังสินค้า ขึ้นทะเบียนผู้ขายกรกฎาคม 25X2 โดยผู้ถูกกล่าวหาเป็นผู้เสนอ จดทะเบียนนิติบุคคล พ.ศ. 25X1 ทุนจดทะเบียน 1 ล้านบาท ที่อยู่ตามทะเบียนห่างจากโรงงานแห่งที่ 3 ประมาณ 2 กิโลเมตร"],
+  ["ข้อมูลภายนอก","ข้อมูลนิติบุคคลที่เปิดเผยต่อสาธารณะแสดงว่ากรรมการผู้มีอำนาจของ V-1187 เป็นพี่ชายของภรรยาผู้ถูกกล่าวหา ขณะที่แบบเปิดเผยความขัดแย้งทางผลประโยชน์ที่ผู้ถูกกล่าวหายื่นปี 25X2 และ 25X3 ตอบว่า \"ไม่มี\""],
+  ["ตัวเลขชุดแรก","จ่าย V-1187 รวม 38.6 ล้านบาท จากใบแจ้งหนี้ 214 ใบ · 61 ใบมีมูลค่าระหว่าง 450,000 ถึง 499,999 บาท (ต่ำกว่าวงเงินอนุมัติใบสั่งซื้อ 500,000 บาท ซึ่งใบสั่งซื้อที่เกินวงเงินนี้ต้องผ่านการอนุมัติของ COO งานขนส่งของ V-1187 เปิดใบสั่งซื้อแยกต่อเที่ยวงานหรือรอบงาน และใบแจ้งหนี้ออกตามใบสั่งซื้อฉบับละใบ วงเงินจึงมีผลต่อใบแจ้งหนี้แต่ละใบ) ผู้ขนส่งอีก 2 รายมีใบในช่วงนี้รวม 4 ใบ · อัตราต่อเที่ยวเส้นทางเดียวกันสูงกว่าผู้ขนส่งอีก 2 รายโดยเฉลี่ยร้อยละ 18 · ใบรับบริการ 203 จาก 214 ใบบันทึกโดยผู้ถูกกล่าวหา · ส่วนแบ่งค่าขนส่งของโรงงานแห่งที่ 3 ที่จ่าย V-1187 เพิ่มจากร้อยละ 22 (ไตรมาส 3 ปี 25X2) เป็นร้อยละ 81 (ไตรมาส 4 ปี 25X3)"],
+  ["การควบคุมที่มีอยู่","ค่าขนส่งเป็นงานบริการ จึงไม่อยู่ในการวิเคราะห์ผลต่างราคาซื้อรายวัตถุดิบ (การควบคุมชดเชยของบทที่ 5 เกณฑ์ 0.5 ล้านบาทต่อวัตถุดิบ) และการกระทบยอดกับใบแจ้งยอดผู้ขายรายใหญ่ 50 รายจับราคาที่เรียกเกินไม่ได้"],
+  ["23 ก.พ. 25X4","ธนกร (CFO) เริ่มจำกัดความเสียหายระหว่างสืบสวน ใบแจ้งหนี้ของ V-1187 ทุกใบต้องผ่านการเทียบบันทึกรถเข้าออกที่ป้อมยามและการอนุมัติของ CFO ก่อนจ่าย โดยไม่แจ้งเหตุผลแก่ผู้ขาย"],
+  ["27 ก.พ. 25X4","วรรณาเสนอผลการประเมินข้อกล่าวหาเบื้องต้นต่อคณะกรรมการตรวจสอบ และการสืบสวนเต็มรูปแบบเริ่มต่อจากนี้"]]},
+ {id:4,lab:"ขั้นที่ 4 · มี.ค. ถึง 15 มิ.ย. 25X4",hint:"ใช้กับโมดูล D และ E",ev:[
+  ["มี.ค. 25X4","ทีมตรวจเอกสารและอีเมลแล้วไม่พบความเชื่อมโยงของ COO จึงแจ้ง COO ให้ทราบเรื่อง"],
+  ["เม.ย. ถึง พ.ค. 25X4","ทีมสัมภาษณ์ 9 คน ได้แก่ ผู้ขนส่งอีก 2 ราย พนักงานคลัง 3 คน ผู้จัดการโรงงานแห่งที่ 3 COO ฝ่ายบัญชีเจ้าหนี้ และอนุชาเป็นคนสุดท้าย ในการสัมภาษณ์ครั้งแรก อนุชายอมรับว่าไม่เปิดเผยความสัมพันธ์ แต่ปฏิเสธการรับเงิน"],
+  ["หลักฐานจากป้อมยาม","ใบรับบริการ 37 ใบไม่มีบันทึกรถเข้าออกที่ป้อมยามในวันที่ระบุ มูลค่า 6.8 ล้านบาท"],
+  ["8 พ.ค. 25X4","หลังการสัมภาษณ์อนุชาครั้งแรก ภรรยาอนุชาส่งเอกสารการโอนเงินให้โดยสมัครใจผ่านทนายความ พบโอนเงินจากบัญชีกรรมการของ V-1187 เข้าบัญชีภรรยาอนุชา 14 ครั้ง รวม 1.12 ล้านบาท"],
+  ["19 พ.ค. 25X4","สัมภาษณ์อนุชาครั้งที่สองต่อหน้าที่ปรึกษากฎหมาย ทีมนำเอกสารการโอน 14 ครั้งและใบรับบริการ 37 ใบให้ชี้แจง อนุชายืนยันว่าเงินโอนเป็นเงินยืมระหว่างญาติแต่ไม่มีเอกสาร และชี้แจงใบรับบริการ 37 ใบไม่ได้"],
+  ["21 พ.ค. 25X4","บริษัทแจ้งความร้องทุกข์ดำเนินคดีอาญาตามคำแนะนำของที่ปรึกษากฎหมาย เพื่อไม่ให้เกินกำหนด 3 เดือนตามประมวลกฎหมายอาญา มาตรา 96 สำหรับความผิดอันยอมความได้ ที่ปรึกษากฎหมายนับอย่างระมัดระวังจากวันที่ 27 กุมภาพันธ์ 25X4 ที่บริษัทรู้ข้อเท็จจริงและตัวผู้ถูกกล่าวหาเพียงพอ แล้วยื่นหลักฐานเพิ่มหลังสรุปผล"],
+  ["30 พ.ค. 25X4 สรุปผล","ค่าขนส่งจ่ายเกินจากอัตราตลาดประมาณ 5.9 ล้านบาท และบริการที่ไม่มีหลักฐานการให้บริการ 6.8 ล้านบาท ส่วนที่ซ้อนกันคือราคาส่วนเกินร้อยละ 18 ที่อยู่ใน 6.8 ล้านบาท ประมาณ 1.0 ล้านบาท (6.8 คูณ 0.18 หาร 1.18) ผู้สืบสวนประมาณความเสียหายรวมไม่ซ้ำ 11.7 ล้านบาท (5.9 บวก 6.8 ลบ 1.0) ครอบคลุมเฉพาะกรกฎาคม 25X2 ถึงมกราคม 25X4 เพราะยอดจ่ายกุมภาพันธ์ถึงพฤษภาคม 25X4 จ่ายเฉพาะเที่ยวที่มีหลักฐาน ยอดจ่าย 38.6 ล้านบาทเป็นยอดจ่ายรวม ไม่ใช่ความเสียหาย"],
+  ["15 มิ.ย. 25X4","บริษัทเลิกจ้างอนุชา ผลต่อการควบคุมและแผนงานหลังจากนี้อยู่ในหัวข้อ 7.4"]]}];
+/* ข้อตรวจพบหลักของบท (ถ้อยคำปรับเลี่ยงคำต้องห้ามของเล่ม โดยคงความหมายเดิม) */
+const FCODES=[
+ ["F-01","การจัดซื้องานบริการไม่เปรียบเทียบราคาหรืออัตรากลาง และไม่อยู่ในการวิเคราะห์ผลต่างราคา"],
+ ["F-02","ผู้ขอซื้อบันทึกใบรับบริการเอง ไม่มีหลักฐานอิสระยืนยันการให้บริการ (บันทึกรถเข้าออกไม่เชื่อมกับ ERP)"],
+ ["F-03","แบบเปิดเผยความขัดแย้งทางผลประโยชน์ไม่ได้เทียบกับข้อมูลภายนอก (ข้อมูลนิติบุคคล บัญชีธนาคารผู้ขาย ที่อยู่)"],
+ ["F-04","การแบ่งใบแจ้งหนี้ให้ต่ำกว่าวงเงินอนุมัติไม่อยู่ในการวิเคราะห์ติดตาม (รูปแบบเดียวกับการแบ่งซื้อ 3 ฉบับ ฉบับละ 480,000 บาทในบทที่ 2)"],
+ ["F-05","ทะเบียนความเสี่ยงองค์กรมีความเสี่ยงทุจริตแบบภาพรวมรายการเดียว ยังไม่ประเมินความเสี่ยงการทุจริตรายกระบวนการ"]];
+
+/* ----- A ประเมินข้อกล่าวหาเบื้องต้น ----- */
+const PRED={q:"ข้อกล่าวหาจากสายด่วนมีมูลเหตุอันควรสงสัย (predication) พอจะเริ่มการประเมินและการสืบสวนหรือไม่",a:"p2",o:[
+ ["p1","ยังไม่พอ เพราะผู้แจ้งไม่ระบุชื่อ ควรรอให้ผู้แจ้งติดต่อกลับพร้อมหลักฐาน","ผู้แจ้งไม่ระบุชื่อไม่ทำให้ข้อกล่าวหาไร้น้ำหนัก ข้อกล่าวหานี้เจาะจงตำแหน่ง ความถี่ และสถานที่ และตรวจกับข้อมูลในระบบได้ การรอทำให้หลักฐานอาจสูญหาย และขัดกับเจตนาของระบบแจ้งเบาะแสที่คุ้มครองผู้แจ้ง"],
+ ["p2","พอสำหรับเริ่มการประเมินเบื้องต้น เพราะข้อกล่าวหาเจาะจง (ตำแหน่ง ความถี่ สถานที่) และผู้ถูกกล่าวหามีโอกาส คือสร้างใบสั่งซื้อและบันทึกรับได้ จึงควรตรวจกับข้อมูล ERP และข้อมูลภายนอกโดยไม่ให้ผู้ถูกกล่าวหารู้ตัว","ใช่ มูลเหตุอันควรสงสัยคือข้อเท็จจริงรวมกันที่ทำให้ผู้มีวิชาชีพเชื่ออย่างมีเหตุผลว่าการทุจริตอาจเกิดขึ้น ข้อกล่าวหาที่เจาะจงกับโอกาสที่ปรากฏในระบบพอสำหรับเริ่ม แต่ยังไม่ใช่ข้อสรุปว่าผิด"],
+ ["p3","พอที่จะสรุปว่าหัวหน้าจัดซื้อรับสินบน และเสนอเลิกจ้างได้ทันที","มูลเหตุอันควรสงสัยใช้ตัดสินว่าจะเริ่มสืบสวนหรือไม่ ไม่ใช่หลักฐานความผิด ผู้ถูกกล่าวหายังมีสิทธิชี้แจง และการเลิกจ้างโดยไม่มีหลักฐานเสี่ยงต่อข้อพิพาทแรงงาน"]]};
+const ACT=[
+ {id:"a1",t:"รายงานและหารือกับประธานกรรมการตรวจสอบ ให้คณะกรรมการตรวจสอบเป็นผู้กำกับการประเมินและการสืบสวน",ok:"do",why:"เรื่องที่เกี่ยวกับหัวหน้าระดับโรงงานและอาจเกี่ยวกับผู้บริหารที่อนุมัติผู้ขาย ควรอยู่ใต้การกำกับของคณะกรรมการตรวจสอบซึ่งเป็นอิสระจากฝ่ายบริหาร รายงานจากสายด่วนส่งถึงประภาพรแล้ว ขั้นแรกจึงเป็นการหารือว่าใครเป็นเจ้าของการสืบสวน"},
+ {id:"a2",t:"ว่าจ้างที่ปรึกษากฎหมายภายนอก และสำนักงานนิติบัญชีภายนอกที่ไม่ใช่สำนักงานสอบบัญชีของบริษัท",ok:"do",why:"ที่ปรึกษากฎหมายช่วยรักษาเอกสิทธิ์ทางกฎหมายและสิทธิของผู้ถูกกล่าวหา สำนักงานนิติบัญชีมีความเชี่ยวชาญด้านการสืบสวน การใช้สำนักงานสอบบัญชีของบริษัทกระทบความเป็นอิสระของผู้สอบบัญชี ซึ่งแสดงความเห็นต่องบการเงินที่มีรายการเหล่านี้อยู่แล้ว"},
+ {id:"a3",t:"ไม่ให้ธนพลร่วมทีมสืบสวน",ok:"do",why:"ธนพลเคยทำงานฝ่ายจัดซื้อจนถึงกุมภาพันธ์ 25X2 และเคยทำงานร่วมกับผู้ถูกกล่าวหา ความสัมพันธ์นี้เป็นภัยต่อความเที่ยงธรรม แม้ธนพลรู้กระบวนการดีก็ตาม ในเรื่องนี้วรรณาเป็นผู้ตัดสินใจ และคณะกรรมการตรวจสอบรับทราบและเห็นชอบในการประชุมพิเศษ 16 กุมภาพันธ์ 25X4"},
+ {id:"a4",t:"แจ้งประธานเจ้าหน้าที่บริหาร แต่ยังไม่แจ้ง COO จนกว่าจะตรวจความเชื่อมโยงของ COO เสร็จ",ok:"do",why:"COO อนุมัติการขึ้นทะเบียนผู้ขายรายนี้ และยังไม่มีใครตรวจความเชื่อมโยงของ COO การแจ้งเฉพาะผู้ที่จำเป็นต้องรู้ลดโอกาสที่หลักฐานจะสูญหายหรือข้อมูลรั่ว"},
+ {id:"a7",t:"ให้ประธานกรรมการตรวจสอบแจ้งผู้สอบบัญชีภายนอกถึงข้อกล่าวหาโดยเร็ว",ok:"do",why:"ผู้สอบบัญชีลงนามรายงานต่องบการเงินปี 25X3 เมื่อ 11 กุมภาพันธ์ 25X4 ก่อนบริษัทรับเรื่อง แต่ยังต้องประเมินผลต่องานสอบทานงบไตรมาส 1 ปี 25X4 มาตรฐานการสอบบัญชี รหัส 240 ให้ผู้สอบบัญชีพิจารณาการทุจริตที่เกี่ยวกับพนักงานที่มีบทบาทในการควบคุมภายใน และผู้สอบบัญชีอาจขอหนังสือรับรองจากฝ่ายบริหารเพิ่ม การแจ้งให้ทราบต่างจากการว่าจ้างผู้สอบบัญชีเป็นผู้สืบสวน ในเรื่องนี้ประภาพรแจ้งผู้สอบบัญชีเมื่อ 17 กุมภาพันธ์ 25X4 หลังการประชุมพิเศษ"},
+ {id:"a5",t:"เก็บสำเนาข้อมูล ERP และอีเมลตามขั้นตอนห่วงโซ่การครอบครองหลักฐาน ก่อนผู้ถูกกล่าวหารู้ตัว",ok:"do",why:"หลักฐานดิจิทัลแก้หรือลบได้ง่าย การเก็บสำเนาพร้อมบันทึกผู้เก็บ เวลา และค่าแฮช ก่อนผู้ถูกกล่าวหารู้ตัว ทำให้หลักฐานใช้ได้ทั้งในกระบวนการวินัยและทางศาล"},
+ {id:"a6",t:"ดึงข้อมูลการจ่ายเงินและใบแจ้งหนี้ย้อนหลัง 19 เดือนเพื่อวิเคราะห์",ok:"do",why:"การวิเคราะห์ข้อมูลทดสอบข้อกล่าวหาได้โดยไม่ต้องสัมภาษณ์ใคร และให้ข้อเท็จจริงสำหรับวางแผนการสัมภาษณ์ ควรทำหลังเก็บสำเนาหลักฐานแล้ว เพื่อให้ผลวิเคราะห์อ้างกลับไปยังชุดข้อมูลที่เก็บรักษาไว้"},
+ {id:"a8",t:"ให้ใบแจ้งหนี้ของ V-1187 ทุกใบผ่านการเทียบบันทึกรถเข้าออกที่ป้อมยามและการอนุมัติของ CFO ก่อนจ่าย โดยไม่แจ้งเหตุผลแก่ผู้ขาย",ok:"do",why:"ถ้าข้อกล่าวหาเป็นจริง บริษัทจะเสียหายต่อทุกครั้งที่จ่าย การจำกัดความเสียหายระหว่างสืบสวนให้จ่ายเฉพาะเที่ยวที่มีหลักฐาน และไม่ลงโทษผู้ขายก่อนมีข้อสรุป การไม่แจ้งเหตุผลรักษาความลับ ผู้ขายและผู้ถูกกล่าวหาจึงไม่รู้ตัวและไม่มีเหตุให้ทำลายหลักฐาน ควรเริ่มหลังเก็บสำเนาหลักฐานแล้ว ในเรื่องนี้ธนกร (CFO) เริ่มเมื่อ 23 กุมภาพันธ์ 25X4"},
+ {id:"x1",t:"เรียกผู้ถูกกล่าวหามาถามตรง ๆ ทันที เพื่อให้ชี้แจงก่อนเรื่องบานปลาย",ok:"no",why:"การเผชิญหน้าก่อนเก็บหลักฐานและก่อนรู้ข้อเท็จจริงเปิดโอกาสให้ทำลายหลักฐานหรือประสานคำให้การ ผู้ถูกกล่าวหาควรเป็นคนสุดท้ายที่สัมภาษณ์ หลังทีมมีหลักฐานจากแหล่งอื่นแล้ว"},
+ {id:"x2",t:"มอบให้ผู้บังคับบัญชาสายตรงของผู้ถูกกล่าวหาตรวจสอบเรื่องนี้เอง",ok:"no",why:"ผู้บังคับบัญชามีส่วนได้เสีย เพราะความบกพร่องในการกำกับอาจเป็นส่วนหนึ่งของเรื่อง และอาจแจ้งผู้ถูกกล่าวหาโดยตั้งใจหรือไม่ตั้งใจ การสืบสวนควรเป็นอิสระจากสายบังคับบัญชา"},
+ {id:"x3",t:"แจ้ง COO ทันที เพราะเป็นผู้บริหารสายงานจัดซื้อและควรรู้เรื่อง",ok:"no",why:"COO อนุมัติการขึ้นทะเบียน V-1187 จึงยังเป็นผู้ที่อาจเกี่ยวข้อง ควรแจ้งหลังตรวจหลักฐานแล้วไม่พบความเชื่อมโยงของ COO"},
+ {id:"x4",t:"ให้สำนักงานสอบบัญชีของบริษัทเป็นผู้สืบสวน เพราะรู้จักระบบและข้อมูลดีที่สุด",ok:"no",why:"ผู้สอบบัญชีลงนามรายงานต่องบการเงินปี 25X3 แล้ว และยังสอบทานงบไตรมาสต่อไป การรับงานสืบสวนรายการในงบที่ตนตรวจกระทบความเป็นอิสระ บริษัทควรแจ้งผู้สอบบัญชีให้ทราบโดยเร็ว แต่ผู้สืบสวนควรเป็นสำนักงานอื่น"},
+ {id:"x5",t:"ปิดเรื่อง เพราะผู้แจ้งไม่ระบุชื่อและไม่มีหลักฐานแนบ",ok:"no",why:"ข้อกล่าวหาเจาะจงและตรวจได้ การปิดเรื่องโดยไม่ประเมินทำให้ช่องทางแจ้งเบาะแสไร้ความหมาย และขัดกับหลักการที่ 14 ของ COSO ที่บทที่ 3 ใช้ประเมิน"},
+ {id:"x6",t:"ระงับการจ่ายเงินให้ V-1187 ทั้งหมด และแจ้งผู้ขายว่าบริษัทกำลังสืบสวนข้อกล่าวหา",ok:"no",why:"การแจ้งผู้ขายเปิดเผยการสืบสวนก่อนเก็บหลักฐานครบ ผู้ขายอาจแจ้งผู้ถูกกล่าวหา ทำลายเอกสาร หรือประสานคำให้การ และการระงับทั้งหมดโดยยังไม่มีข้อสรุปเสี่ยงต่อข้อพิพาทตามสัญญาและกระทบการขนส่ง ทางที่เหมาะกว่าคือตรวจเพิ่มก่อนจ่ายและจ่ายเฉพาะเที่ยวที่มีหลักฐาน โดยไม่แจ้งเหตุผล"},
+ {id:"x7",t:"รอแจ้งผู้สอบบัญชีหลังสรุปผลการสืบสวน เพราะผู้สอบบัญชีลงนามรายงานปี 25X3 ไปแล้ว",ok:"no",why:"การสืบสวนใช้เวลาหลายเดือน ระหว่างนั้นผู้สอบบัญชีสอบทานงบไตรมาส 1 ปี 25X4 และต้องประเมินผลของข้อกล่าวหาต่องานของตน การปิดบังจนสรุปผลทำลายความไว้วางใจ และผู้สอบบัญชีอาจต้องขอหนังสือรับรองจากฝ่ายบริหารเพิ่ม การแจ้งโดยเร็วจึงเป็นแนวทางที่ดีกว่า"}];
+const ACT_DO=ACT.filter(a=>a.ok==="do").map(a=>a.id), ACT_ORDER=["a1","a2","a3","a4","a7","a5","a6","a8"];
+
+/* ----- B ต้นไม้การทุจริต ----- */
+const CAT={am:"การยักยอกทรัพย์สิน",co:"การคอร์รัปชัน",fs:"การรายงานทางการเงินที่เป็นการทุจริต"};
+const BR=[
+ ["co_coi","co","ความขัดแย้งทางผลประโยชน์: โครงการจัดซื้อ (purchasing scheme)"],
+ ["co_kb","co","การให้สินบน: เงินตอบแทนลับจากใบแจ้งหนี้ (invoice kickback)"],
+ ["co_bid","co","การให้สินบน: การสมยอมราคา (bid rigging)"],
+ ["co_gra","co","ค่าตอบแทนที่ผิดกฎหมาย (illegal gratuity)"],
+ ["am_bill","am","การจ่ายเงินโดยทุจริต: โครงการเรียกเก็บเงินเท็จ (billing scheme)"],
+ ["am_shell","am","โครงการเรียกเก็บเงินเท็จ: บริษัทเปลือกหรือผู้ขายปลอม (shell company)"],
+ ["am_pay","am","การจ่ายเงินโดยทุจริต: เงินเดือน พนักงานผี (ghost employee)"],
+ ["am_exp","am","การจ่ายเงินโดยทุจริต: การเบิกค่าใช้จ่ายเกินจริงหรือปลอม (expense reimbursement)"],
+ ["am_skim","am","การรับเงิน: การลักเงินก่อนบันทึก (skimming)"],
+ ["am_inv","am","สินค้าคงเหลือและทรัพย์สินอื่น: การลักขโมยหรือใช้ในทางมิชอบ"],
+ ["fs_time","fs","รายได้หรือสินทรัพย์แสดงสูงไป: การบันทึกผิดงวด (timing differences)"],
+ ["fs_fict","fs","รายได้หรือสินทรัพย์แสดงสูงไป: รายได้ปลอม (fictitious revenues)"],
+ ["fs_hide","fs","หนี้สินและค่าใช้จ่ายที่ปกปิด (concealed liabilities and expenses)"]];
+const BRT=Object.fromEntries(BR.map(b=>[b[0],b]));
+/* ans: คู่กลุ่มและสาขาที่ยอมรับ lv ok = แนวตอบหลัก alt = ยอมรับเมื่อมีเหตุผล */
+const SC=[
+ {id:"B1",cs:1,t:"ผู้ถูกกล่าวหาเสนอให้ขึ้นทะเบียน V-1187 และสั่งซื้อบริการจากผู้ขายรายนี้ต่อเนื่อง กรรมการผู้มีอำนาจของ V-1187 เป็นพี่ชายของภรรยาผู้ถูกกล่าวหา แต่แบบเปิดเผยความขัดแย้งทางผลประโยชน์ปี 25X2 และ 25X3 ตอบว่า \"ไม่มี\"",
+  ans:[{cat:"co",br:"co_coi",lv:"ok",why:"ความสัมพันธ์ทางครอบครัวกับผู้ขายที่ตนเสนอและสั่งซื้อ โดยไม่เปิดเผย เป็นความขัดแย้งทางผลประโยชน์ในโครงการจัดซื้อ การไม่เปิดเผยเป็นการไม่ปฏิบัติตามนโยบายแล้ว แม้ยังไม่พิสูจน์ว่ามีเงินตอบแทน"}]},
+ {id:"B2",cs:1,t:"ข้อกล่าวหาจากสายด่วน: หัวหน้าจัดซื้อโรงงาน 3 รับเงินจากเจ้าของบริษัทขนส่ง เดือนละครั้ง ที่ร้านกาแฟหน้าโรงงาน (จัดประเภทในกรณีที่ข้อกล่าวหาเป็นจริง)",
+  ans:[{cat:"co",br:"co_kb",lv:"ok",why:"เงินที่ผู้ขายจ่ายให้พนักงานจัดซื้อเป็นประจำเพื่อแลกกับการได้งานหรือการจ่ายตามใบแจ้งหนี้ จัดเป็นการให้สินบนแบบเงินตอบแทนลับ ขณะนี้ยังเป็นข้อกล่าวหา การจัดประเภทช่วยวางสมมติฐานและแผนหาหลักฐาน ไม่ใช่ข้อสรุป"}]},
+ {id:"B3",cs:1,t:"V-1187 ซึ่งกรรมการผู้มีอำนาจเป็นพี่ชายของภรรยาผู้ถูกกล่าวหา เรียกเก็บค่าขนส่งต่อเที่ยวสูงกว่าผู้ขนส่งรายอื่นในเส้นทางเดียวกันโดยเฉลี่ยร้อยละ 18 บริษัทจ่ายตามใบแจ้งหนี้ทุกใบ และใบรับบริการส่วนใหญ่บันทึกโดยผู้ขอซื้อเอง (จัดประเภทในกรณีที่ผู้ขายร่วมรู้เห็นกับผู้ถูกกล่าวหา)",
+  ans:[{cat:"co",br:"co_kb",lv:"ok",why:"ผู้ขายออกใบแจ้งหนี้ราคาเกินโดยร่วมรู้เห็นกับพนักงานจัดซื้อที่อนุมัติงานและบันทึกรับ ต้นไม้การทุจริตของ ACFE จัดการเรียกเก็บเกินที่ผู้ขายร่วมกระทำเป็นการให้สินบนในรูปเงินตอบแทนลับจากใบแจ้งหนี้ (invoice kickbacks) ในกลุ่มการคอร์รัปชัน ซึ่งรวมทั้งราคาเรียกเกินและใบรับบริการ 37 ใบที่พบภายหลัง การจัดประเภทนี้ใช้วางสมมติฐานและแผนหาหลักฐาน ไม่ใช่ข้อสรุปว่าผิด"},
+       {cat:"am",br:"am_bill",lv:"alt",why:"ยอมรับได้เมื่ออธิบายเหตุผล เพราะเงินออกจากบริษัทผ่านใบแจ้งหนี้ที่เรียกเกินเหมือนโครงการเรียกเก็บเงินเท็จ แต่ ACFE จัดการเรียกเก็บเกินที่ผู้ขายร่วมรู้เห็นเป็นเงินตอบแทนลับจากใบแจ้งหนี้ในกลุ่มการคอร์รัปชัน โครงการเรียกเก็บเงินเท็จของการยักยอกทรัพย์สินใช้กับกรณีที่ผู้ขายไม่ได้ร่วมรู้เห็น เช่น บริษัทเปลือก ใบแจ้งหนี้ที่พนักงานปลอมในนามผู้ขายจริง หรือการซื้อของส่วนตัว"},
+       {cat:"co",br:"co_coi",lv:"ok",why:"ความขัดแย้งทางผลประโยชน์ในโครงการจัดซื้อครอบคลุมกรณีที่พนักงานมีส่วนได้เสียที่ไม่เปิดเผยกับผู้ขาย แล้วทำให้บริษัทจ่ายเกิน คำตอบนี้สอดคล้องกับแนวตอบ ส่วนแนวตอบหลักเน้นการให้สินบนในรูปเงินตอบแทนลับจากใบแจ้งหนี้ เพราะผู้ขายร่วมกระทำ"}]},
+ {id:"B4",cs:0,t:"พนักงานฝ่ายบุคคลของกิจการสมมติแห่งหนึ่งคงชื่อพนักงานที่ลาออกแล้วไว้ในระบบเงินเดือน และเปลี่ยนบัญชีรับเงินของชื่อนั้นเป็นบัญชีที่ตนควบคุม",
+  ans:[{cat:"am",br:"am_pay",lv:"ok",why:"ชื่อในระบบเงินเดือนที่ไม่มีคนทำงานจริงคือพนักงานผี เป็นการจ่ายเงินโดยทุจริตผ่านระบบเงินเดือน"}]},
+ {id:"B5",cs:0,t:"ฝ่ายขายของกิจการสมมติแห่งหนึ่งบันทึกรายได้จากสินค้าที่ส่งมอบวันที่ 3 มกราคมเป็นรายได้เดือนธันวาคม เพื่อให้ยอดขายถึงเป้าประจำปีที่ผูกกับโบนัส",
+  ans:[{cat:"fs",br:"fs_time",lv:"ok",why:"รายได้มีอยู่จริงแต่บันทึกก่อนงวดที่ควรรับรู้ เป็นการบันทึกผิดงวดในกลุ่มการรายงานทางการเงินที่เป็นการทุจริต แรงจูงใจคือเป้าที่ผูกกับโบนัส"}]},
+ {id:"B6",cs:0,t:"พนักงานขายหน้าร้านของกิจการสมมติแห่งหนึ่งรับเงินสดค่าสินค้าจากลูกค้า แต่ไม่ออกใบเสร็จและไม่บันทึกขายในระบบ",
+  ans:[{cat:"am",br:"am_skim",lv:"ok",why:"พนักงานนำเงินไปก่อนบันทึกเข้าระบบ จึงเป็นการลักเงินก่อนบันทึก ซึ่งตรวจพบยากเพราะไม่มีร่องรอยในบัญชี"}]},
+ {id:"B7",cs:0,t:"พนักงานบัญชีเจ้าหนี้ของกิจการสมมติแห่งหนึ่งสร้างผู้ขายที่ไม่มีตัวตน ตั้งหนี้ค่าบริการที่ปรึกษา และจ่ายเงินเข้าบัญชีที่ตนควบคุม",
+  ans:[{cat:"am",br:"am_shell",lv:"ok",why:"ผู้ขายที่ไม่มีตัวตนซึ่งพนักงานควบคุมบัญชีรับเงินคือบริษัทเปลือกหรือผู้ขายปลอม เป็นสาขาย่อยของโครงการเรียกเก็บเงินเท็จ"},
+       {cat:"am",br:"am_bill",lv:"alt",why:"กลุ่มและสาขาหลักสอดคล้องแล้ว คือโครงการเรียกเก็บเงินเท็จ แต่ระบุสาขาย่อยได้เจาะจงกว่า คือบริษัทเปลือกหรือผู้ขายปลอม"}]},
+ {id:"B8",cs:0,t:"ผู้จัดการฝ่ายขายของกิจการสมมติแห่งหนึ่งแนบใบเสร็จค่าอาหารของครอบครัวเป็นค่ารับรองลูกค้า และแก้ยอดในใบเสร็จค่าน้ำมันให้สูงขึ้น",
+  ans:[{cat:"am",br:"am_exp",lv:"ok",why:"การเบิกค่าใช้จ่ายส่วนตัวเป็นค่าใช้จ่ายของงาน และการแก้ยอดให้สูงเกินจริง เป็นการเบิกค่าใช้จ่ายโดยทุจริต"}]}];
+
+/* ----- C ชุดข้อมูลสังเคราะห์ (ค่าเริ่มต้นคงที่ ผลเหมือนกันทุกครั้ง) ----- */
+const ROUTES=[{id:"R1",t:"โรงงานแห่งที่ 3 ไปคลังสินค้า รถ 6 ล้อ",base:6500,p:0.17},{id:"R2",t:"โรงงานแห่งที่ 3 ไปคลังสินค้า รถ 10 ล้อ",base:11000,p:0.18},{id:"R3",t:"คลังสินค้าไปโรงงานแห่งที่ 3 รถพ่วง (วัตถุดิบ)",base:16000,p:0.19}];
+const QLAB=["ไตรมาส 3 ปี 25X2","ไตรมาส 4 ปี 25X2","ไตรมาส 1 ปี 25X3","ไตรมาส 2 ปี 25X3","ไตรมาส 3 ปี 25X3","ไตรมาส 4 ปี 25X3","มกราคม 25X4"];
+function genData(){
+  let s=0x7a11d2;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+  const MCNT=[3,4,5,6,7,8,9,10,11,12,12,13,14,14,15,16,17,18,20];
+  const SHARE=[22,34,47,59,70,81,81];
+  const LO=BAND_LO,HI=BAND_HI,TH=TH_LIMIT;
+  const V=[];
+  MCNT.forEach((n,m)=>{for(let k=0;k<n;k++)V.push({m,band:false})});
+  const cand=V.map((x,i)=>i).filter(i=>V[i].m>=2);
+  for(let c=0;c<V_BAND;){const i=cand[Math.floor(R()*cand.length)];if(!V[i].band&&R()<(V[i].m+4)/24){V[i].band=true;c++}}
+  V.forEach(x=>{const r=ROUTES[Math.floor(R()*3)];x.r=r.id;const vr=r.base*(1+r.p);x.vr=vr;
+    if(x.band){const t0=Math.ceil(LO*1.01/vr),t1=Math.floor(HI*0.99/vr);x.t=ri(t0,t1)}
+    else{const amt=Math.exp(Math.log(9000)+R()*(Math.log(160000)-Math.log(9000)));x.t=Math.max(1,Math.round(amt/vr))}
+    x.e=(R()-0.5)*0.02;x.a=Math.round(x.t*vr*(1+x.e)/10)*10;
+    if(x.band)x.a=Math.min(HI,Math.max(LO,x.a));});
+  const nb=V.filter(x=>!x.band);
+  let D=V_TOTAL-V.reduce((a,x)=>a+x.a,0),guard=0;
+  while(Math.abs(D)>20000&&guard++<100000){const x=nb[Math.floor(R()*nb.length)];const step=Math.round(x.vr*(1+x.e)/10)*10;
+    if(D>0&&x.a+step<LO*0.95){x.t++;x.a+=step;D-=step}else if(D<0&&x.t>1){x.t--;x.a-=step;D+=step}}
+  let i=0;while(D!==0){const x=nb[i%nb.length];const d=Math.sign(D)*Math.min(Math.abs(D),200);x.a+=d;D-=d;i++}
+  V.forEach(x=>{x.d=ri(1,28)});V.sort((a,b)=>a.m-b.m||a.d-b.d);
+  const idx=V.map((x,i)=>i);for(let k=idx.length-1;k>0;k--){const j=Math.floor(R()*(k+1));[idx[k],idx[j]]=[idx[j],idx[k]]}
+  const oth=new Set(idx.slice(0,V_N-V_SUBJ));const OU=["WH-01","WH-03","PU-04"];
+  V.forEach((x,i)=>{x.v="V-1187";x.no="SK-"+String(i+1).padStart(4,"0");x.u=oth.has(i)?OU[i%3]:"อนุชา"});
+  const vavg={};ROUTES.forEach(r=>{const xs=V.filter(x=>x.r===r.id);vavg[r.id]=xs.reduce((a,x)=>a+x.a,0)/xs.reduce((a,x)=>a+x.t,0)});
+  const CR={};ROUTES.forEach(r=>{const b=vavg[r.id]/(1+r.p);CR[r.id]={A:Math.round(b*0.97),B:Math.round(b*1.03)}});
+  const O=[];const qOf=m=>Math.floor(m/3);
+  for(let q=0;q<7;q++){const ms=[0,1,2].map(k=>q*3+k).filter(m=>m<19);
+    const vq=V.filter(x=>qOf(x.m)===q).reduce((a,x)=>a+x.a,0);const sh=SHARE[q]/100;let need=Math.round(vq*(1-sh)/sh);
+    const list=[];
+    while(need>0){const m=ms[Math.floor(R()*ms.length)];const c=R()<0.5?"A":"B";const r=ROUTES[Math.floor(R()*3)];const rate=CR[r.id][c];
+      let t=Math.max(1,Math.round((R()<0.12?ri(520000,900000):Math.exp(Math.log(30000)+R()*(Math.log(420000)-Math.log(30000))))/rate));
+      let a=t*rate;if(a>=LO-rate&&a<TH){t=Math.floor((LO-1)/rate)-1;a=t*rate}
+      if(a>need+rate&&list.length){t=Math.max(1,Math.round(need/rate));a=t*rate;if(a>=LO&&a<TH){t=Math.floor((LO-1)/rate);a=t*rate}}
+      list.push({m,c,r:r.id,t,a,rate});need-=a}
+    if([1,2,4,5].includes(q)){const pl=list.filter(x=>x.a<LO&&x.a>150000);const x=pl[Math.floor(R()*pl.length)];x.t=Math.ceil(LO/x.rate);x.a=x.t*x.rate}
+    let g2=0;const sm=()=>list.reduce((a,x)=>a+x.a,0);
+    while(Math.abs(vq/(vq+sm())*100-SHARE[q])>0.2&&g2++<5000){const x=list[Math.floor(R()*list.length)];if(x.a>=LO)continue;
+      if(vq/(vq+sm())*100<SHARE[q]){if(x.t>1){x.t--;x.a-=x.rate}}else if(x.a+x.rate<LO-x.rate){x.t++;x.a+=x.rate}}
+    O.push(...list)}
+  O.forEach(x=>{x.d=ri(1,28)});O.sort((a,b)=>a.m-b.m||a.d-b.d);
+  const OUa=["PU-02","PU-05","WH-01","WH-02","อนุชา"];
+  O.forEach((x,i)=>{x.v=x.c==="A"?"ผู้ขนส่งรายอื่น ก":"ผู้ขนส่งรายอื่น ข";x.no=(x.c==="A"?"OA-":"OB-")+String(i+1).padStart(4,"0");x.u=OUa[Math.floor(R()*5)]});
+  const ALL=[...V,...O].sort((a,b)=>a.m-b.m||a.d-b.d||a.no.localeCompare(b.no));
+  return{V,O,ALL,CR,vavg};
+}
+const DATA=genData();
+const inBand=(x,lo,hi)=>x.a>=lo&&x.a<=hi;
+function routeStats(){return ROUTES.map(r=>{const vs=DATA.V.filter(x=>x.r===r.id),os=DATA.O.filter(x=>x.r===r.id);
+  const vT=vs.reduce((a,x)=>a+x.t,0),vA=vs.reduce((a,x)=>a+x.a,0);const oA=(DATA.CR[r.id].A+DATA.CR[r.id].B)/2;
+  return{r,vN:vs.length,vT,vA,vRate:vA/vT,oN:os.length,rA:DATA.CR[r.id].A,rB:DATA.CR[r.id].B,oRate:oA,prem:vA/vT/oA-1,over:vA-vT*oA}})}
+const RS=routeStats();
+const AVG_PREM=RS.reduce((a,x)=>a+x.prem,0)/RS.length;
+const OVER=RS.reduce((a,x)=>a+x.over,0);
+function shareQ(){const out=[];for(let q=0;q<7;q++){const v=DATA.V.filter(x=>Math.floor(x.m/3)===q).reduce((a,x)=>a+x.a,0),o=DATA.O.filter(x=>Math.floor(x.m/3)===q).reduce((a,x)=>a+x.a,0);out.push({q,v,o,s:v/(v+o)})}return out}
+const BEN=[1,2,3,4,5,6,7,8,9].map(d=>Math.log10(1+1/d));
+function benford(){const c=Array(10).fill(0);DATA.V.forEach(x=>c[+String(Math.round(x.a))[0]]++);const n=DATA.V.length;
+  let chi=0;const rows=[1,2,3,4,5,6,7,8,9].map(d=>{const e=BEN[d-1]*n;chi+=(c[d]-e)**2/e;return{d,c:c[d],p:c[d]/n,ep:BEN[d-1],e}});return{rows,chi,n}}
+const BF=benford();
+
+const CQ=[
+ {id:"q1",run:"t",q:"ผลการทดสอบช่วงวงเงินบอกอะไร",a:"t2",o:[
+  ["t1","พิสูจน์แล้วว่าผู้ถูกกล่าวหาแบ่งใบแจ้งหนี้เพื่อเลี่ยงการอนุมัติของ COO","ผลวิเคราะห์ข้อมูลเป็นสัญญาณเตือน ไม่ใช่หลักฐานว่าใครแบ่งใบแจ้งหนี้หรือด้วยเจตนาใด ใบแจ้งหนี้ออกโดยผู้ขาย ขั้นต่อไปคือดูว่าใบในช่วงนี้มาจากงานเดียวกันหรือวันใกล้กันหรือไม่"],
+  ["t2","เป็นสัญญาณเตือนของการแบ่งใบแจ้งหนี้ให้ต่ำกว่าวงเงินอนุมัติใบสั่งซื้อ 500,000 บาท (ใบแจ้งหนี้ออกตามใบสั่งซื้อฉบับละใบ) ควรตรวจว่าใบในช่วงนี้มาจากงานเดียวกันหรือวันใกล้กันหรือไม่ และใครอนุมัติ","ใช่ สัดส่วนใบในช่วง 450,000 ถึง 499,999 บาทของ V-1187 สูงกว่าผู้ขนส่งรายอื่นมาก รูปแบบนี้ตรงกับการแบ่งซื้อ 3 ฉบับ ฉบับละ 480,000 บาทในบทที่ 2 และเป็นที่มาของ F-04"],
+  ["t3","ไม่มีนัยสำคัญ เพราะ 61 ใบเป็นส่วนน้อยของ 214 ใบ","ให้เทียบสัดส่วนกับกลุ่มอ้างอิง ไม่ใช่ดูจำนวนอย่างเดียว ร้อยละของใบในช่วงนี้ของ V-1187 สูงกว่าผู้ขนส่งรายอื่นหลายเท่า ทั้งที่ทำงานเส้นทางเดียวกัน"]]},
+ {id:"q2",run:"b",q:"ผลเทียบกับกฎของเบนฟอร์ดควรตีความอย่างไร",a:"b1",o:[
+  ["b1","ตัวเลขหลักแรก 4 สูงกว่าที่คาดมาก สอดคล้องกับผลทดสอบช่วงวงเงิน จึงเป็นสัญญาณให้เจาะดูใบแจ้งหนี้กลุ่มนี้ ไม่ใช่หลักฐานการทุจริต","ใช่ ความเบี่ยงเบนกระจุกที่หลัก 4 ซึ่งอธิบายได้ด้วยใบแจ้งหนี้ที่อยู่ใต้วงเงิน 500,000 บาท กฎของเบนฟอร์ดใช้ชี้ว่าควรดูตรงไหน แล้วยืนยันด้วยเอกสารและหลักฐานอื่น"],
+  ["b2","ข้อมูลไม่เป็นไปตามกฎของเบนฟอร์ด จึงสรุปได้ว่าใบแจ้งหนี้ของ V-1187 ปลอม","ข้อมูลจริงหลายชุดไม่เป็นไปตามกฎของเบนฟอร์ดทั้งที่ไม่มีใครทุจริต เช่น ยอดที่มีเพดานหรือราคาคงที่ และ 214 รายการถือว่าน้อย ผลนี้ชี้จุดที่ควรเจาะ แต่ไม่พิสูจน์ว่าเอกสารปลอม"],
+  ["b3","กฎของเบนฟอร์ดใช้กับข้อมูลชุดนี้ไม่ได้เลย จึงไม่ควรดูผล","ข้อจำกัดมีจริง (ตัวอย่างน้อย ยอดเท่ากับจำนวนเที่ยวคูณอัตราต่อเที่ยว) แต่ความเบี่ยงเบนที่หลัก 4 สอดคล้องกับผลทดสอบช่วงวงเงิน จึงยังมีประโยชน์เป็นหลักฐานประกอบในการเลือกรายการที่จะเจาะ"]]},
+ {id:"q3",run:"r",q:"ผลเทียบอัตราต่อเที่ยวและส่วนแบ่งค่าขนส่งบอกอะไร",a:"r1",o:[
+  ["r1","V-1187 เรียกเก็บสูงกว่าผู้ขนส่งรายอื่นทุกเส้นทาง เฉลี่ยร้อยละ 18 แต่ส่วนแบ่งกลับเพิ่มจากร้อยละ 22 เป็นร้อยละ 81 ต่างจากการแข่งขันปกติ ควรตรวจว่าใครเลือกผู้ขนส่งและเปรียบเทียบราคาหรือไม่","ใช่ ผู้ขายที่แพงกว่าแต่ได้งานเพิ่มเป็นสัญญาณเตือนเชิงธุรกรรมของความขัดแย้งทางผลประโยชน์ และเชื่อมกับ F-01 ที่การจัดซื้องานบริการไม่เปรียบเทียบราคาหรืออัตรากลาง"],
+  ["r2","อัตราสูงกว่าเพราะบริการดีกว่า จึงไม่ใช่ประเด็น","ข้อสรุปนี้ยังไม่มีหลักฐานรองรับ ควรขอเหตุผลการเลือกผู้ขนส่งและหลักฐานคุณภาพบริการ ถ้าไม่มี ส่วนต่างราคาคือส่วนที่บริษัทอาจจ่ายเกิน"],
+  ["r3","ร้อยละ 18 ของยอดจ่าย 38.6 ล้านบาทคือความเสียหายที่พิสูจน์แล้ว","ร้อยละ 18 วัดเทียบกับอัตราของผู้ขนส่งรายอื่น ส่วนที่จ่ายเกินจึงคำนวณจากจำนวนเที่ยวและอัตราอ้างอิง ไม่ใช่คูณยอดจ่ายรวม และยังเป็นประมาณการที่ต้องยืนยัน"]]}];
+
+/* ----- D แผนการสัมภาษณ์ ----- */
+const PPL=[
+ {id:"carA",n:"ผู้ขนส่งรายอื่น ก",g:"ext",note:"บุคคลภายนอกที่ไม่มีส่วนได้เสียกับผู้ถูกกล่าวหา ให้ข้อมูลอัตราตลาดต่อเที่ยวและวิธีที่บริษัทจัดสรรงาน"},
+ {id:"carB",n:"ผู้ขนส่งรายอื่น ข",g:"ext",note:"ยืนยันอัตราตลาดซ้ำกับรายแรก และเล่าว่าส่วนแบ่งงานลดลงเมื่อใดและได้รับคำอธิบายอย่างไร"},
+ {id:"wh1",n:"พนักงานคลังสินค้า คนที่ 1",g:"wh",note:"เห็นการรับส่งสินค้าจริง ยืนยันได้ว่ารถของ V-1187 มาในวันที่ระบุหรือไม่"},
+ {id:"wh2",n:"พนักงานคลังสินค้า คนที่ 2",g:"wh",note:"เทียบคำให้การกับคนที่ 1 และบันทึกรถเข้าออกที่ป้อมยาม"},
+ {id:"wh3",n:"พนักงานคลังสินค้า คนที่ 3",g:"wh",note:"รู้วิธีบันทึกใบรับบริการ และใครเป็นผู้บันทึกในทางปฏิบัติ"},
+ {id:"ap",n:"พนักงานฝ่ายบัญชีเจ้าหนี้",g:"ap",note:"อธิบายเส้นทางเอกสาร การตั้งหนี้ และการส่งอนุมัติ ข้อมูลส่วนใหญ่มีในระบบแล้ว จึงสัมภาษณ์ได้ทุกช่วงก่อนผู้ถูกกล่าวหา"},
+ {id:"fm",n:"ผู้จัดการโรงงานแห่งที่ 3",g:"fm",note:"ผู้บริหารในสายงานที่ใกล้ผู้ถูกกล่าวหา อธิบายการกำกับ การเลือกผู้ขนส่ง และการอนุมัติ"},
+ {id:"coo",n:"ประธานเจ้าหน้าที่ฝ่ายปฏิบัติการ (COO)",g:"coo",note:"อนุมัติการขึ้นทะเบียน V-1187 ทีมตรวจเอกสารและอีเมลแล้วไม่พบความเชื่อมโยงของ COO จึงแจ้ง COO เมื่อมีนาคม 25X4 ก่อนเริ่มสัมภาษณ์ ให้ข้อมูลเหตุผลการอนุมัติผู้ขายและการกำกับสายงาน"},
+ {id:"subj",n:"ผู้ถูกกล่าวหา (หัวหน้าจัดซื้อโรงงานแห่งที่ 3)",g:"subj",note:"สัมภาษณ์ครั้งแรกเป็นคนสุดท้าย เมื่อทีมมีหลักฐานพอจะถามเรื่องความสัมพันธ์ อัตรา ใบแจ้งหนี้ และใบรับบริการ เมื่อได้หลักฐานใหม่ภายหลัง ทีมสัมภาษณ์ครั้งที่สองเพื่อให้ชี้แจงต่อหลักฐานนั้น"}];
+const PPLT=Object.fromEntries(PPL.map(p=>[p.id,p]));
+const D_INIT=["subj","coo","wh2","carA","fm","ap","wh1","carB","wh3"];
+const D_MODEL=["carA","carB","wh1","wh2","wh3","ap","fm","coo","subj"];
+const ITYPE={info:"การสัมภาษณ์เพื่อขอข้อมูล (information-gathering)",adm:"การสัมภาษณ์เพื่อให้รับข้อเท็จจริง (admission-seeking)"};
+const typeOK=id=>id==="subj"?"adm":"info";
+
+/* ----- E ข้อตรวจพบ ----- */
+const FL=[["c","เกณฑ์","วงเงินอนุมัติ นโยบายความขัดแย้งทางผลประโยชน์ หลักการที่ 8 ของ COSO และ Fraud Risk Management Guide"],["s","สภาพที่พบ","ข้อเท็จจริงของ F-01 ถึง F-05 พร้อมตัวเลข ไม่ตัดสินว่าใครผิด"],["r","สาเหตุ","สาเหตุที่แท้จริงอยู่ที่การออกแบบการควบคุมและการประเมินความเสี่ยง ไม่ใช่นิสัยของบุคคล"],["i","ผลกระทบ","ความเสียหายที่ประมาณได้และผลเชิงคุณภาพ ยอดจ่ายรวมไม่ใช่ความเสียหาย"],["a","ข้อเสนอแนะ","แก้ที่สาเหตุ ครอบคลุม F-01 ถึง F-05 ระบุผู้รับผิดชอบ กำหนดเวลา และการติดตามผล"]];
+
+const HAS_KEY=typeof KEY!=="undefined";
+
+/* ===== สถานะ ===== */
+const SKEY="siam-fraudlab-ch7-v1-"+ROLE;
+function blank(){return{
+  tab:"intro", stage:1,
+  a:{pred:"",ch:{},order:[]}, aFirst:{},
+  b:Object.fromEntries(SC.map(x=>[x.id,{cat:"",br:""}])), bFirst:{},
+  c:{ran:{t:false,b:false,r:false},lo:String(BAND_LO),q1:"",q2:"",q3:"",est:"",flt:"all",fband:false,page:0},
+  d:{order:[...D_INIT],type:{}},
+  f:{c:"",s:"",r:"",i:"",a:""}}}
+let S=blank();
+try{const raw=localStorage.getItem(SKEY);if(raw){const o=JSON.parse(raw);const b=blank();S=Object.assign(b,o);
+  S.a=Object.assign(blank().a,o.a||{});S.b=Object.assign(blank().b,o.b||{});S.c=Object.assign(blank().c,o.c||{});S.c.ran=Object.assign(blank().c.ran,(o.c||{}).ran||{});
+  S.d=Object.assign(blank().d,o.d||{});if(!Array.isArray(S.d.order)||S.d.order.length!==PPL.length)S.d.order=[...D_INIT];S.f=Object.assign(blank().f,o.f||{})}}catch(e){}
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SKEY,JSON.stringify(S));msg("saveStatus","บันทึกในเบราว์เซอร์นี้แล้ว")}catch(e){msg("saveStatus","เบราว์เซอร์นี้บันทึกไม่ได้ ส่งออกงานก่อนปิดหน้า")}},300)}
+window.addEventListener("pagehide",()=>{clearTimeout(saveT);try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}});
+function msg(id,t){const el=document.getElementById(id);if(el)el.textContent=t}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,2600)}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,""));return isFinite(n)?n:null};
+const pct=(x,d=1)=>(x*100).toFixed(d);
+
+/* ===== โครงหน้า ===== */
+const TABS=[["intro","0","เริ่มต้น"],["A","A","ประเมินข้อกล่าวหาเบื้องต้น"],["B","B","ต้นไม้การทุจริต"],["C","C","วิเคราะห์ใบแจ้งหนี้"],["D","D","แผนการสัมภาษณ์"],["E","E","ข้อตรวจพบ 5 ขั้น"]];
+function buildTabs(){
+  document.getElementById("tabs").innerHTML=TABS.map(([id,k,t])=>`<button role="tab" id="tab-${id}" aria-controls="p-${id}" aria-selected="${S.tab===id}" type="button"><b>${k}</b>${t}<span class="dot" id="dot-${id}"></span></button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{S.tab=b.id.slice(4);save();showTab()}));
+}
+function showTab(){
+  if(!TABS.some(t=>t[0]===S.tab))S.tab="intro";
+  TABS.forEach(([id])=>{document.getElementById("tab-"+id).setAttribute("aria-selected",S.tab===id);document.getElementById("p-"+id).hidden=S.tab!==id});
+  if(S.tab==="C"&&document.getElementById("outB"))outB();
+  window.scrollTo({top:0});
+}
+function wp(idx,title,meta,body){return `<div class="wp"><div class="wph"><h2><span class="idx">${idx}</span>${title}</h2><span class="meta">${meta||""}</span></div><div class="wpb">${body}</div></div>`}
+function keyBox(html){return HAS_KEY?`<div class="key"><b>แนวตอบสำหรับผู้สอน</b>${html}</div>`:""}
+function buildPanels(){
+  const P=document.getElementById("panels");
+  P.innerHTML=TABS.map(([id])=>`<section role="tabpanel" id="p-${id}" aria-labelledby="tab-${id}" hidden></section>`).join("");
+  document.getElementById("p-intro").innerHTML=introHTML();
+  document.getElementById("p-A").innerHTML=AHTML();
+  document.getElementById("p-B").innerHTML=BHTML();
+  document.getElementById("p-C").innerHTML=CHTML();
+  document.getElementById("p-D").innerHTML=DHTML();
+  document.getElementById("p-E").innerHTML=EHTML();
+  addTreset();
+  bindAll();
+}
+
+/* ----- 0 เริ่มต้น ----- */
+function stageHTML(){
+  const st=Math.min(4,Math.max(1,S.stage|0));
+  const btns=STAGES.map(s=>`<span class="chip" aria-disabled="${s.id>st}" style="cursor:default${s.id>st?";opacity:.45":""}">${s.lab}</span>`).join("");
+  const list=STAGES.filter(s=>s.id<=st).map(s=>`<li class="${s.id===st&&st>1?"new":""}"><b>${s.lab}</b><span class="small muted">${s.hint}</span></li>`+s.ev.map(e=>`<li class="${s.id===st&&st>1?"new":""}"><b>${e[0]}</b><span>${esc(e[1])}</span></li>`).join("")).join("");
+  const next=STAGES.find(s=>s.id===st+1);
+  return `<div class="stages" aria-label="ขั้นของเรื่อง">${btns}</div>
+<ol class="tl" id="timeline">${list}</ol>
+${next?`<div class="btnrow"><button class="btn ghost" id="btnStage" type="button">เปิดข้อมูล${next.lab}</button></div><p class="small muted">ข้อมูลเปิดทีละขั้นตามที่หน่วยงานตรวจสอบภายในรู้ในเวลานั้น ควรทำโมดูลที่ใช้กับขั้นปัจจุบันก่อนเปิดขั้นถัดไป</p>`:`<p class="small muted">เปิดครบทุกขั้นแล้ว</p>`}`}
+function introHTML(){return `
+<p class="lead">แอปนี้ฝึกสืบสวนข้อกล่าวหาจากสายด่วนของ บมจ. สยามตัวอย่าง เดือนกุมภาพันธ์ถึงพฤษภาคม 25X4 ตั้งแต่ประเมินมูลเหตุอันควรสงสัยและเลือกขั้นตอนแรก จัดข้อเท็จจริงเข้าต้นไม้การทุจริตของ ACFE วิเคราะห์ใบแจ้งหนี้ด้วยการทดสอบช่วงวงเงิน กฎของเบนฟอร์ด (Benford's Law) และการเทียบอัตรา วางลำดับการสัมภาษณ์ จนถึงเขียนข้อตรวจพบรวม F-01 ถึง F-05 แบบ 5 ขั้น ตัวเลขและรหัสตรงกับบทที่ 7 ผู้เรียนควรอ่านหัวข้อ 7.3 และ 7.4 ก่อนเริ่ม และใช้คำว่า ผู้ถูกกล่าวหา จนถึงข้อสรุปของการสืบสวน</p>
+<p class="small muted">ปีในเรื่องของ บมจ. สยามตัวอย่างและกิจการสมมติอื่นในแอปนี้เป็นปีสัญลักษณ์ (25X1 25X2 ...) ไม่ใช่ปีจริง ส่วนปีของกฎหมาย มาตรฐาน และกรณีจริงเป็นปีจริง</p>
+${wp("0","เรื่องที่เกิดขึ้น","บทที่ 7 · 11 กุมภาพันธ์ ถึง 15 มิถุนายน 25X4",`<div id="stageBox">${stageHTML()}</div>`)}
+${wp("0","ลำดับงานในแอป","ใช้เวลารวมประมาณ 75 ถึง 90 นาที",`
+<div class="flow">
+<div>ตัดสินมูลเหตุอันควรสงสัย เลือกและเรียงขั้นตอนแรกของการสืบสวน (A)</div>
+<div>จัดสถานการณ์ 8 ข้อเข้ากลุ่มและสาขาของต้นไม้การทุจริต (B)</div>
+<div>รันการทดสอบ 3 ชุดกับใบแจ้งหนี้สังเคราะห์ แล้วประมาณส่วนที่จ่ายเกิน (C)</div>
+<div>เรียงผู้ให้สัมภาษณ์ 9 คนและเลือกประเภทการสัมภาษณ์ (D)</div>
+<div>เขียนข้อตรวจพบรวม F-01 ถึง F-05 แบบ 5 ขั้น (E)</div>
+</div>
+<p class="small muted">งานบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น เมื่อเสร็จให้กด "ส่งออกงาน (CSV)" หรือ "พิมพ์" เพื่อส่งผู้สอน บริษัท บุคคล และผู้ขายทั้งหมดเป็นชื่อสมมติ ชุดใบแจ้งหนี้ในโมดูล C เป็นข้อมูลสังเคราะห์ที่ตั้งให้ตรงกับตัวเลขในบท</p>
+<p class="small muted">LO ที่ฝึก: LO 7.1 7.4 7.5 7.6 และ 7.8 · ระดับสูงสุด สร้างสรรค์ · CIA 2025 ส่วนที่ 1 หมวด D ความเสี่ยงการทุจริต</p>`)}
+${wp("0","ข้อตรวจพบหลักของบท","รหัส F-01 ถึง F-05 ใช้ตรงกันทุกส่วน",`<div class="facts">${FCODES.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join("")}</div><p class="small muted">ข้อตรวจพบชุดนี้เป็นผลของการสืบสวนที่สรุปเมื่อ 30 พฤษภาคม 25X4 ใช้มากที่สุดในโมดูล E</p>`)}
+${wp("0","แหล่งจริงที่ใช้เทียบ","ชื่อทางการ ไม่ยกเนื้อหามาตรฐาน",`
+<ul class="links">
+<li>Association of Certified Fraud Examiners. (ค.ศ. 2026). <i>Occupational Fraud 2026: A Report to the Nations</i> (ฉบับที่ 14) รายงานการทุจริตจากการประกอบอาชีพฉบับล่าสุดของ ACFE ซึ่งออกทุก 2 ปี (ฉบับก่อนหน้า ค.ศ. 2024) ใช้ต้นไม้การทุจริตจำแนกกรณี ตัวเลขสถิติให้ดูจากรายงานฉบับจริงและหัวข้อ 7.1 · <a href="https://www.acfe.com/rttn" target="_blank" rel="noopener">acfe.com/rttn</a></li>
+<li>Committee of Sponsoring Organizations of the Treadway Commission และ Association of Certified Fraud Examiners. (ค.ศ. 2023). <i>Fraud Risk Management Guide</i> (2nd ed.) แนวทางการบริหารความเสี่ยงการทุจริตที่มีหลักการ 5 ข้อ ใช้ในหัวข้อ 7.2 · <a href="https://www.coso.org" target="_blank" rel="noopener">coso.org</a></li>
+<li>International Organization for Standardization. (ค.ศ. 2021). <i>ISO 37002:2021 Whistleblowing management systems — Guidelines</i> แนวทางระบบแจ้งเบาะแส ใช้ในหัวข้อ 7.4 · <a href="https://www.iso.org" target="_blank" rel="noopener">iso.org</a></li>
+<li>สภาวิชาชีพบัญชี ในพระบรมราชูปถัมภ์. มาตรฐานการสอบบัญชี รหัส 240 ความรับผิดชอบของผู้สอบบัญชีเกี่ยวกับการทุจริตในการตรวจสอบงบการเงิน ใช้แยกบทบาทผู้สอบบัญชีกับผู้ตรวจสอบภายใน · <a href="https://www.tfac.or.th" target="_blank" rel="noopener">tfac.or.th</a></li>
+<li>The Institute of Internal Auditors. (ค.ศ. 2024). <i>Global Internal Audit Standards</i> (GIAS) ประกาศ 9 มกราคม ค.ศ. 2024 มีผล 9 มกราคม ค.ศ. 2025 ใช้ในหัวข้อ 7.7 · <a href="https://www.theiia.org" target="_blank" rel="noopener">theiia.org</a></li>
+</ul>`)}`}
+
+/* ----- A ----- */
+function AHTML(){
+  const a=S.a;
+  const pred=`<div class="step" id="aPred"><div class="q"><i>1</i>${PRED.q}</div><div class="opt" role="group" aria-label="มูลเหตุอันควรสงสัย">${PRED.o.map(([v,t])=>`<button type="button" class="chip" data-pred="${v}" aria-pressed="${a.pred===v}">${t}</button>`).join("")}</div><div class="fb" id="fbA-pred"></div></div>`;
+  const cards=ACT.map(x=>`<div class="card" id="cardA-${x.id}"><p>${esc(x.t)}</p>
+<div class="chips sm" role="group" aria-label="ทำหรือไม่ทำ"><button type="button" class="chip" data-act="${x.id}" data-v="do" aria-pressed="${a.ch[x.id]==="do"}">ทำ</button><button type="button" class="chip" data-act="${x.id}" data-v="no" aria-pressed="${a.ch[x.id]==="no"}">ไม่ทำ</button></div>
+<div class="fb" id="fbA-${x.id}"></div></div>`).join("");
+  return `<p class="lead">เช้าวันที่ 13 กุมภาพันธ์ 25X4 วรรณาและประภาพรได้รายงานจากสายด่วน (ขั้นที่ 1 ในหน้าเริ่มต้น) โมดูลนี้ให้ตัดสินว่าข้อกล่าวหามีมูลเหตุอันควรสงสัยหรือไม่ เลือกว่าขั้นตอนใดควรทำหรือไม่ควรทำ แล้วเรียงขั้นตอนที่เลือกทำ (หัวข้อ 7.4) คำตอบแรกของแต่ละข้อนับเป็นคะแนน</p>
+${wp("A-1","มูลเหตุอันควรสงสัย","เลือกหนึ่งข้อ",pred)}
+${wp("A-2","ขั้นตอนแรกของการสืบสวน",`${ACT.length} ข้อ · ทำหรือไม่ทำ`,`<div class="score" id="scoreA"></div><div class="cards">${cards}</div>`)}
+${wp("A-3","เรียงขั้นตอนที่เลือกทำ","กดขึ้นหรือลงเพื่อย้ายลำดับ",`<ol class="olist" id="aOrder"></ol><div class="fb" id="fbA-order"></div>${keyBox(HAS_KEY?esc(KEY.A):"")}`)}`}
+function syncOrderA(){const a=S.a;a.order=a.order.filter(id=>a.ch[id]==="do");ACT.forEach(x=>{if(a.ch[x.id]==="do"&&!a.order.includes(x.id))a.order.push(x.id)})}
+function renderOrderA(){const el=document.getElementById("aOrder");if(!el)return;const o=S.a.order;
+  el.innerHTML=o.length?o.map((id,i)=>{const x=ACT.find(z=>z.id===id);return `<li><span class="pos">${i+1}</span><span>${esc(x.t)}</span><span class="mv"><button type="button" data-aup="${id}" ${i===0?"disabled":""} aria-label="เลื่อนขึ้น ${i+1}">ขึ้น</button><button type="button" data-adn="${id}" ${i===o.length-1?"disabled":""} aria-label="เลื่อนลง ${i+1}">ลง</button></span></li>`}).join(""):`<li><span class="muted small full">ยังไม่มีขั้นตอนที่เลือกทำ</span></li>`;
+  el.querySelectorAll("[data-aup],[data-adn]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.aup||b.dataset.adn;const i=o.indexOf(id);const j=b.dataset.aup?i-1:i+1;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];save();renderOrderA();checkA();const nb=document.querySelector(`[data-${b.dataset.aup?"aup":"adn"}="${id}"]`);if(nb&&!nb.disabled)nb.focus()}))}
+function orderA(){const o=S.a.order;const pos=id=>o.indexOf(id);
+  const allDo=ACT_DO.every(id=>o.includes(id)),wrong=o.filter(id=>!ACT_DO.includes(id));
+  const r1=o[0]==="a1",r2=pos("a5")>=0&&pos("a6")>=0&&pos("a5")<pos("a6"),r3=["a2","a3","a4"].every(id=>pos(id)>=0&&pos(id)<pos("a5"));
+  const r4=pos("a5")>=0&&pos("a8")>pos("a5");
+  return{allDo,wrong,r1,r2,r3,r4}}
+function checkA(){const a=S.a;
+  const pr=PRED.o.find(o=>o[0]===a.pred);
+  render("fbA-pred",!pr?[["wn","เลือกหนึ่งข้อ"]]:[[a.pred===PRED.a?"ok":"ng",pr[2]]]);
+  const el=document.getElementById("aPred");if(el)el.classList.toggle("done",a.pred===PRED.a);
+  let done=0,good=0,first=0;
+  ACT.forEach(x=>{const v=a.ch[x.id];const out=[];
+    if(!v)out.push(["wn","เลือกทำหรือไม่ทำ"]);
+    else if(v===x.ok){out.push(["ok",(x.ok==="do"?"ควรทำ: ":"ไม่ควรทำ: ")+esc(x.why)]);good++}
+    else out.push(["ng",(x.ok==="do"?"ข้อนี้ควรทำ: ":"ข้อนี้ไม่ควรทำ: ")+esc(x.why)]);
+    if(v)done++;if(a.aFirst&&0){}if(S.aFirst[x.id]===true)first++;
+    render("fbA-"+x.id,out);const c=document.getElementById("cardA-"+x.id);if(c)c.classList.toggle("done",v===x.ok)});
+  const sc=document.getElementById("scoreA");if(sc)sc.innerHTML=`<span>ทำแล้ว <b>${done}</b> จาก ${ACT.length}</span><span>สอดคล้อง <b>${good}</b></span><span>คำตอบแรกตรงแนวตอบ <b>${first}</b></span>`;
+  const r=orderA();const o=[];
+  if(!a.order.length)o.push(["wn","เลือกขั้นตอนที่ควรทำใน A-2 ก่อน แล้วจึงเรียงลำดับ"]);
+  else{
+    if(r.wrong.length)o.push(["ng",`ในลำดับมีขั้นตอนที่ไม่ควรทำ ${r.wrong.length} ข้อ กลับไปแก้ใน A-2`]);
+    if(!r.allDo)o.push(["wn",`ยังเลือกทำไม่ครบ ขั้นตอนที่ควรทำมี ${ACT_DO.length} ข้อ`]);
+    o.push(r.r1?["ok","เริ่มจากหารือประธานกรรมการตรวจสอบ ให้ผู้กำกับที่เป็นอิสระตัดสินว่าใครเป็นเจ้าของการสืบสวน"]:["ng","ขั้นแรกควรเป็นการหารือประธานกรรมการตรวจสอบ เพราะทุกการตัดสินใจหลังจากนี้ (ทีม ที่ปรึกษา ผู้ที่ควรรู้) ควรอยู่ใต้การกำกับที่เป็นอิสระ"]);
+    if(o.length&&(a.order.includes("a5")||a.order.includes("a6")))o.push(r.r2?["ok","เก็บสำเนาหลักฐานก่อนดึงข้อมูลวิเคราะห์ ผลวิเคราะห์จึงอ้างกลับไปยังชุดข้อมูลที่เก็บรักษาไว้ได้ และผู้ถูกกล่าวหายังไม่รู้ตัว"]:["ng","ควรเก็บสำเนาข้อมูล ERP และอีเมลตามห่วงโซ่การครอบครองหลักฐานก่อนดึงข้อมูลวิเคราะห์ และก่อนขั้นตอนใดที่อาจทำให้ผู้ถูกกล่าวหารู้ตัว"]);
+    if(r.allDo)o.push(r.r3?["ok","ตั้งทีม ที่ปรึกษากฎหมาย และขอบเขตผู้ที่ควรรู้ก่อนเก็บหลักฐาน งานเก็บหลักฐานจึงอยู่ใต้การกำกับของที่ปรึกษากฎหมายและไม่มีผู้มีส่วนได้เสียในทีม"]:["wn","ยอมรับได้ถ้าเหตุเร่งด่วน แต่โดยทั่วไปควรตั้งทีม ที่ปรึกษากฎหมาย และขอบเขตผู้ที่ควรรู้ก่อนเก็บหลักฐาน เพื่อรักษาเอกสิทธิ์ทางกฎหมายและกันผู้มีส่วนได้เสียออก"]);
+    if(a.order.includes("a7"))o.push(["ok","แจ้งผู้สอบบัญชีภายนอกโดยเร็วหลังคณะกรรมการตรวจสอบรับเรื่อง ผู้สอบบัญชีจึงประเมินผลต่องานสอบทานงบไตรมาส 1 ปี 25X4 ได้ทันเวลา โดยไม่ต้องรอผลการสืบสวน"]);
+    if(a.order.includes("a8"))o.push(r.r4?["ok","เริ่มตรวจเพิ่มก่อนจ่าย V-1187 หลังเก็บสำเนาหลักฐานแล้ว การเปลี่ยนขั้นตอนการจ่ายจึงไม่กระทบหลักฐานที่เก็บไว้ และไม่แจ้งเหตุผลแก่ผู้ขาย"]:["wn","ควรเก็บสำเนาหลักฐานก่อนเปลี่ยนขั้นตอนการจ่ายให้ V-1187 เพราะการเปลี่ยนแปลงอาจทำให้ผู้เกี่ยวข้องสังเกตได้แม้ไม่แจ้งเหตุผล"]);
+  }
+  render("fbA-order",o);
+  const all=a.pred===PRED.a&&good===ACT.length&&r.allDo&&!r.wrong.length&&r.r1&&r.r2;
+  dot("A",all?"ok":(a.pred||done)?"part":"");
+}
+
+/* ----- B ----- */
+function BHTML(){
+  const cards=SC.map(x=>{const v=S.b[x.id];return `<div class="card" id="cardB-${x.id}"><div class="top"><span class="fid">${x.id}</span>${x.cs?`<span class="tag">เรื่องเปิดบท</span>`:`<span class="tag sim">สถานการณ์สมมติประกอบ</span>`}</div><p>${esc(x.t)}</p>
+<div class="row"><label class="f" for="cat-${x.id}">กลุ่มหลัก<select id="cat-${x.id}" data-cat="${x.id}"><option value="">เลือก</option>${Object.keys(CAT).map(k=>`<option value="${k}" ${v.cat===k?"selected":""}>${CAT[k]}</option>`).join("")}</select></label>
+<label class="f" for="br-${x.id}">สาขา<select id="br-${x.id}" data-br="${x.id}"><option value="">เลือก</option>${Object.keys(CAT).map(k=>`<optgroup label="${CAT[k]}">${BR.filter(b=>b[1]===k).map(b=>`<option value="${b[0]}" ${v.br===b[0]?"selected":""}>${b[2]}</option>`).join("")}</optgroup>`).join("")}</select></label></div>
+<div class="fb" id="fbB-${x.id}"></div></div>`}).join("");
+  return `<p class="lead">ต้นไม้การทุจริตของ ACFE แบ่งการทุจริตจากการประกอบอาชีพเป็น 3 กลุ่ม คือ การยักยอกทรัพย์สิน การคอร์รัปชัน และการรายงานทางการเงินที่เป็นการทุจริต แต่ละกลุ่มแตกเป็นสาขา (หัวข้อ 7.1 และ 7.6) เลือกกลุ่มและสาขาของสถานการณ์ 8 ข้อ 3 ข้อแรกมาจากเรื่องเปิดบท ข้อที่เหลือเป็นสถานการณ์สมมติเพื่อฝึกแยกสาขา บางข้อยอมรับคำตอบได้มากกว่าหนึ่งแบบเมื่อมีเหตุผล</p>
+${wp("B-1","จัดสถานการณ์เข้าต้นไม้การทุจริต","8 ข้อ",`<div class="score" id="scoreB"></div><div class="cards">${cards}</div>`)}
+${wp("B-2","สรุปตามกลุ่ม","นับจากคำตอบที่สอดคล้อง",`<div class="scroll"><table><thead><tr><th>กลุ่ม</th><th>สถานการณ์</th></tr></thead><tbody id="sumB"></tbody></table></div><div class="fb" id="fbB"></div>${keyBox(HAS_KEY?esc(KEY.B):"")}`)}`}
+function judgeB(x,v){const m=x.ans.find(a=>a.cat===v.cat&&a.br===v.br);return m?m.lv:"ng"}
+function checkB(){let done=0,good=0,first=0;const by={am:[],co:[],fs:[]};
+  SC.forEach(x=>{const v=S.b[x.id];const out=[];const main=x.ans.find(a=>a.lv==="ok");
+    if(!v.cat||!v.br){out.push(["wn",!v.cat&&!v.br?"เลือกกลุ่มหลักและสาขา":!v.cat?"เลือกกลุ่มหลัก":"เลือกสาขา"])}
+    else{done++;const j=judgeB(x,v);const m=x.ans.find(a=>a.cat===v.cat&&a.br===v.br);
+      if(j==="ok"){out.push(["ok",`${CAT[v.cat]} · ${BRT[v.br][2]}: ${esc(m.why)}`]);good++;by[v.cat].push(x.id)}
+      else if(j==="alt"){out.push(["wn",`ยอมรับได้เมื่อมีเหตุผล: ${esc(m.why)} แนวตอบหลักคือ ${CAT[main.cat]} · ${BRT[main.br][2]}`]);good++;by[v.cat].push(x.id)}
+      else{const parent=BRT[v.br][1];
+        if(parent!==v.cat)out.push(["ng",`สาขาที่เลือกอยู่ในกลุ่ม${CAT[parent]} ไม่ใช่กลุ่ม${CAT[v.cat]} เลือกกลุ่มและสาขาให้สอดคล้องกันก่อน`]);
+        else if(!x.ans.some(a=>a.cat===v.cat))out.push(["ng",`สถานการณ์นี้ไม่อยู่ในกลุ่ม${CAT[v.cat]} ลองถามว่าใครได้ประโยชน์ และบริษัทเสียหายผ่านช่องทางใด (ทรัพย์สินออกไป อำนาจในการตัดสินใจ หรือตัวเลขในงบ)`]);
+        else out.push(["ng",`กลุ่มสอดคล้องแล้ว แต่สาขายังไม่ตรง ${BRT[v.br][2]} ไม่ตรงกับลักษณะของสถานการณ์นี้ อ่านอีกครั้งว่าเงินหรือประโยชน์ไหลอย่างไร`]);}}
+    if(S.bFirst[x.id]===true)first++;
+    render("fbB-"+x.id,out);const c=document.getElementById("cardB-"+x.id);if(c)c.classList.toggle("done",v.cat&&v.br&&judgeB(x,v)!=="ng")});
+  const sc=document.getElementById("scoreB");if(sc)sc.innerHTML=`<span>ทำแล้ว <b>${done}</b> จาก ${SC.length}</span><span>สอดคล้อง <b>${good}</b></span><span>คำตอบแรกตรงแนวตอบหลัก <b>${first}</b></span>`;
+  const sb=document.getElementById("sumB");if(sb)sb.innerHTML=Object.keys(CAT).map(k=>`<tr><td><b>${CAT[k]}</b></td><td class="small">${by[k].join(" ")||'<span class="muted">-</span>'}</td></tr>`).join("");
+  render("fbB",good<SC.length?[["wn",`สอดคล้องแล้ว ${good} จาก ${SC.length} ข้อ`]]:[["ok","ครบทั้ง 8 ข้อ ข้อกล่าวหาของเรื่องเปิดบทอยู่ในกลุ่มการคอร์รัปชัน คือความขัดแย้งทางผลประโยชน์ในโครงการจัดซื้อ และการให้สินบนในรูปเงินตอบแทนลับจากใบแจ้งหนี้ ซึ่งรวมทั้งราคาเรียกเกินและใบรับบริการ 37 ใบที่ผู้ขายร่วมรู้เห็น โครงการเรียกเก็บเงินเท็จของการยักยอกทรัพย์สินใช้ได้เป็นคำตอบทางเลือกเมื่ออธิบายว่า ACFE จัดการเรียกเก็บเกินที่ผู้ขายร่วมรู้เห็นเป็นเงินตอบแทนลับ การจัดประเภทช่วยเลือกเทคนิคหาหลักฐาน ไม่ใช่ข้อสรุปว่าผิด"]]);
+  dot("B",good===SC.length?"ok":done||SC.some(x=>S.b[x.id].cat||S.b[x.id].br)?"part":"");
+}
+
+/* ----- C ----- */
+function CHTML(){const c=S.c;const nO=DATA.O.length;
+  return `<p class="lead">ระหว่างวันที่ 16 ถึง 20 กุมภาพันธ์ 25X4 กิตติดึงข้อมูลการจ่ายเงิน 19 เดือน (ขั้นที่ 3) โมดูลนี้ใช้ชุดใบแจ้งหนี้สังเคราะห์ที่สร้างด้วยค่าเริ่มต้นคงที่ ให้ผลตรงกับตัวเลขในบททุกครั้ง รันการทดสอบ 3 ชุด ตอบคำถามตีความ แล้วประมาณส่วนที่จ่ายเกิน (หัวข้อ 7.3) ผลการวิเคราะห์ข้อมูลเป็นสัญญาณเตือน ไม่ใช่หลักฐานความผิด</p>
+${wp("C-1","ชุดข้อมูล","กรกฎาคม 25X2 ถึงมกราคม 25X4 · ข้อมูลสังเคราะห์",`
+<div class="kpi" id="cKpi"><div><b id="kN">${DATA.V.length}</b><span>ใบแจ้งหนี้ V-1187</span></div><div><b id="kSum">${fmt(DATA.V.reduce((a,x)=>a+x.a,0))}</b><span>ยอดจ่าย V-1187 (บาท)</span></div><div><b>${nO}</b><span>ใบแจ้งหนี้ผู้ขนส่งรายอื่น 2 ราย</span></div><div><b>${fmt(DATA.O.reduce((a,x)=>a+x.a,0))}</b><span>ยอดจ่ายผู้ขนส่งรายอื่น (บาท)</span></div></div>
+<p class="small muted">จำนวนเงินในใบแจ้งหนี้เท่ากับจำนวนเที่ยวคูณอัตราต่อเที่ยว การแบ่งเส้นทาง อัตรา และผู้ขนส่งรายอื่นเป็นค่าสมมติของแอป ตัวเลขรวมที่ตรงกับบท คือ 214 ใบ 38,600,000 บาท 61 ใบในช่วง 450,000 ถึง 499,999 บาท 4 ใบของผู้ขนส่งรายอื่นในช่วงเดียวกัน และใบรับบริการ 203 ใบที่ผู้ถูกกล่าวหาบันทึก</p>`)}
+${wp("C-2","การทดสอบที่ 1 ช่วงใต้วงเงินอนุมัติ","วงเงินอนุมัติใบสั่งซื้อ 500,000 บาท",`
+<p class="small muted">ใบสั่งซื้อที่เกิน 500,000 บาทต้องผ่านการอนุมัติของ COO งานขนส่งของ V-1187 เปิดใบสั่งซื้อแยกต่อเที่ยวงานหรือรอบงาน และใบแจ้งหนี้ออกตามใบสั่งซื้อฉบับละใบ วงเงินอนุมัติจึงมีผลต่อใบแจ้งหนี้แต่ละใบ</p>
+<div class="row"><label class="f" for="cLo">ขอบล่างของช่วงที่ทดสอบ (บาท)<input type="number" step="10000" inputmode="numeric" id="cLo" data-c="lo" value="${esc(c.lo)}"></label>
+<label class="f">ขอบบน (บาท)<input type="text" value="499,999" readonly aria-readonly="true"></label></div>
+<div class="btnrow"><button class="btn" id="runT" type="button">รันการทดสอบช่วงวงเงิน</button></div>
+<div id="outT"></div>
+${qHTML(CQ[0])}`)}
+${wp("C-3","การทดสอบที่ 2 กฎของเบนฟอร์ด ตัวเลขหลักแรก","ใบแจ้งหนี้ V-1187 ทั้ง 214 ใบ",`
+<p class="small">กฎของเบนฟอร์ดคาดว่าสัดส่วนของตัวเลขหลักแรก d ในข้อมูลธรรมชาติหลายชุดเท่ากับ log10(1 ส่วน d บวก 1) คือ หลัก 1 ประมาณร้อยละ 30.1 ลดลงจนถึงหลัก 9 ประมาณร้อยละ 4.6</p>
+<div class="btnrow"><button class="btn" id="runB" type="button">รันการเทียบกับกฎของเบนฟอร์ด</button></div>
+<div id="outB"></div>
+${qHTML(CQ[1])}`)}
+${wp("C-4","การทดสอบที่ 3 อัตราต่อเที่ยวรายเส้นทาง","เทียบกับอัตราเฉลี่ยของผู้ขนส่งรายอื่น 2 ราย",`
+<div class="btnrow"><button class="btn" id="runR" type="button">รันการเทียบอัตรา</button></div>
+<div id="outR"></div>
+${qHTML(CQ[2])}`)}
+${wp("C-5","ประมาณส่วนที่จ่ายเกิน","ใช้ตารางในการทดสอบที่ 3",`
+<p class="small">ใช้จำนวนเที่ยวและยอดของ V-1187 กับอัตราเฉลี่ยของผู้ขนส่งรายอื่นในแต่ละเส้นทาง ประมาณว่าบริษัทจ่ายเกินอัตราตลาดเท่าใด ตอบเป็นล้านบาท ทศนิยม 1 ตำแหน่ง</p>
+<label class="f" for="cEst">ประมาณการส่วนที่จ่ายเกิน (ล้านบาท)<input type="number" step="0.1" inputmode="decimal" id="cEst" data-c="est" value="${esc(c.est)}" style="max-width:10em"></label>
+<div class="fb" id="fbC-est"></div>`)}
+${wp("C-6","ตารางใบแจ้งหนี้","กรองและเปิดดูทีละหน้า",`
+<div class="row"><label class="f" for="cFlt">ผู้ขาย<select id="cFlt"><option value="all" ${c.flt==="all"?"selected":""}>ทั้งหมด</option><option value="v" ${c.flt==="v"?"selected":""}>V-1187</option><option value="o" ${c.flt==="o"?"selected":""}>ผู้ขนส่งรายอื่น</option></select></label>
+<label class="check"><input type="checkbox" id="cFband" ${c.fband?"checked":""}> เฉพาะช่วงที่ทดสอบในการทดสอบที่ 1</label></div>
+<div class="scroll"><table id="dataTbl"><thead><tr><th>เลขที่</th><th>วันที่</th><th>ผู้ขาย</th><th>เส้นทาง</th><th>เที่ยว</th><th>จำนวนเงิน (บาท)</th><th>ผู้บันทึกใบรับบริการ</th></tr></thead><tbody id="dataBody"></tbody></table></div>
+<div class="pager"><button class="tbtn" id="pgPrev" type="button">หน้าก่อน</button><span class="info" id="pgInfo"></span><button class="tbtn" id="pgNext" type="button">หน้าถัดไป</button></div>
+${keyBox(HAS_KEY?esc(KEY.C.note):"")}`)}`}
+function qHTML(q){return `<div class="step" id="cq-${q.id}"><div class="q">${q.q}</div><div class="opt" role="group" aria-label="${esc(q.q)}">${q.o.map(([v,t])=>`<button type="button" class="chip" data-cq="${q.id}" data-v="${v}" aria-pressed="${S.c[q.id]===v}">${t}</button>`).join("")}</div><div class="fb" id="fbC-${q.id}"></div></div>`}
+function loBound(){const v=num(S.c.lo);return v!==null&&v>=0&&v<=BAND_HI?v:BAND_LO}
+function outT(){const el=document.getElementById("outT");if(!el)return;if(!S.c.ran.t){el.innerHTML=`<p class="small muted">ยังไม่ได้รัน</p>`;return}
+  const lo=loBound();const g=[["V-1187",DATA.V],["ผู้ขนส่งรายอื่น ก",DATA.O.filter(x=>x.c==="A")],["ผู้ขนส่งรายอื่น ข",DATA.O.filter(x=>x.c==="B")],["ผู้ขนส่งรายอื่นรวม",DATA.O]];
+  el.innerHTML=`<div class="scroll"><table id="tblT"><thead><tr><th>ผู้ขาย</th><th>ใบแจ้งหนี้</th><th>ในช่วง ${fmt(lo)} ถึง 499,999</th><th>ร้อยละของใบ</th><th>เกิน 500,000</th></tr></thead><tbody>${g.map(([n,xs])=>{const b=xs.filter(x=>inBand(x,lo,BAND_HI)).length;return `<tr><td>${n}</td><td class="n">${xs.length}</td><td class="n ${n==="V-1187"?"hl":""}" data-band="${n}">${b}</td><td class="n">${pct(b/xs.length)}</td><td class="n">${xs.filter(x=>x.a>TH_LIMIT).length}</td></tr>`}).join("")}</tbody></table></div>
+<p class="small muted">${lo===BAND_LO?"ช่วงมาตรฐานของบท 450,000 ถึง 499,999 บาท ":"ขอบล่างต่างจากบท ผลจึงต่างจาก 61 ใบ ลองเปรียบเทียบว่ารูปแบบยังชี้ทางเดียวกันหรือไม่ "}V-1187 ไม่มีใบเกิน 500,000 บาท ขณะที่ผู้ขนส่งรายอื่นมีใบที่ผ่านการอนุมัติของ COO</p>`}
+function outB(){const el=document.getElementById("outB");if(!el)return;if(!S.c.ran.b){el.innerHTML=`<p class="small muted">ยังไม่ได้รัน</p>`;return}
+  /* วาดตามความกว้างจริงของกรอบ (1:1) ตัวอักษรบนแกนจึงไม่ย่อเล็กกว่า 12 พิกเซลบนจอ 390 พิกเซล */
+  let aw=el.clientWidth?el.clientWidth-18:0;if(!aw){const pn=document.getElementById("panels");let pw=window.innerWidth-32;if(pn&&pn.clientWidth){const cs=getComputedStyle(pn);pw=pn.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)}aw=pw-2-32-18}
+  const W=Math.max(280,Math.min(560,Math.floor(aw))),H=250,L=40,B=H-46,T=22,cw=(W-L-8)/9,mx=0.35;const y=v=>B-(v/mx)*(B-T);
+  const hi=BF.rows.reduce((a,r)=>Math.abs(r.p-r.ep)>Math.abs(a.p-a.ep)?r:a);
+  const bars=BF.rows.map((r,i)=>{const x=L+i*cw+cw*0.18,w=cw*0.64;return `<rect class="ob${r.d===hi.d?" hi":""}" x="${x.toFixed(1)}" y="${y(r.p).toFixed(1)}" width="${w.toFixed(1)}" height="${(B-y(r.p)).toFixed(1)}"></rect><line class="ex" x1="${(x-3).toFixed(1)}" x2="${(x+w+3).toFixed(1)}" y1="${y(r.ep).toFixed(1)}" y2="${y(r.ep).toFixed(1)}"></line><text class="lb" x="${(x+w/2).toFixed(1)}" y="${B+15}" text-anchor="middle">${r.d}</text>`}).join("")+`<text class="th" x="2" y="15">ร้อยละ</text><text class="lb th" x="${(L+(W-L-8)/2).toFixed(1)}" y="${B+36}" text-anchor="middle">ตัวเลขหลักแรก</text>`;
+  const ticks=[0,0.1,0.2,0.3].map(v=>`<line class="ax" x1="${L}" x2="${W-4}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"></line><text x="${L-5}" y="${(y(v)+4).toFixed(1)}" text-anchor="end">${v*100}</text>`).join("");
+  const desc=BF.rows.map(r=>`หลัก ${r.d} พบร้อยละ ${pct(r.p)} คาดร้อยละ ${pct(r.ep)}`).join(" ");
+  el.innerHTML=`<div class="svgbox"><svg id="benSvg" class="chart" viewBox="0 0 ${W} ${H}" width="${W}" style="width:${W}px;max-width:100%;margin:0 auto" role="img" aria-labelledby="benT benD"><title id="benT">สัดส่วนตัวเลขหลักแรกของใบแจ้งหนี้ V-1187 เทียบกับกฎของเบนฟอร์ด (ร้อยละ)</title><desc id="benD">${desc}</desc>${ticks}${bars}</svg></div>
+<div class="legend"><span><i class="ob"></i>สัดส่วนที่พบ</span><span><i class="hi"></i>หลักที่เบี่ยงมากที่สุด (${hi.d})</span><span><i class="ex"></i>สัดส่วนที่คาดตามกฎของเบนฟอร์ด</span></div>
+<div class="scroll"><table id="tblB"><thead><tr><th>หลักแรก</th><th>จำนวนที่พบ</th><th>ร้อยละที่พบ</th><th>ร้อยละที่คาด</th><th>ผลต่าง (จุดร้อยละ)</th></tr></thead><tbody>${BF.rows.map(r=>`<tr><td class="n">${r.d}</td><td class="n">${r.c}</td><td class="n ${r.d===hi.d?"hl":""}">${pct(r.p)}</td><td class="n">${pct(r.ep)}</td><td class="n">${((r.p-r.ep)*100).toFixed(1)}</td></tr>`).join("")}</tbody></table></div>
+<p class="small">ค่าไคกำลังสอง <b id="chiV">${BF.chi.toFixed(1)}</b> (องศาอิสระ 8 ค่าวิกฤตที่ระดับนัยสำคัญ 0.05 เท่ากับ 15.51)</p>
+<div class="note small">ข้อควรระวัง: 214 รายการถือว่าน้อยสำหรับกฎของเบนฟอร์ด ผลจึงแกว่งได้มาก และจำนวนเงินที่เท่ากับจำนวนเที่ยวคูณอัตราคงที่ไม่ใช่ข้อมูลธรรมชาติเต็มรูปแบบ ความเบี่ยงเบนเป็นสัญญาณให้เลือกรายการมาเจาะดู ไม่ใช่หลักฐานการทุจริต ข้อมูลจริงที่ไม่มีใครทุจริตก็เบี่ยงจากกฎได้</div>`}
+function outR(){const el=document.getElementById("outR");if(!el)return;if(!S.c.ran.r){el.innerHTML=`<p class="small muted">ยังไม่ได้รัน</p>`;return}
+  const sq=shareQ();
+  el.innerHTML=`<div class="scroll"><table id="tblR"><thead><tr><th>เส้นทาง</th><th>เที่ยวของ V-1187</th><th>ยอดของ V-1187 (บาท)</th><th>อัตราเฉลี่ย V-1187 (บาทต่อเที่ยว)</th><th>อัตราผู้ขนส่ง ก</th><th>อัตราผู้ขนส่ง ข</th><th>อัตราเฉลี่ยผู้ขนส่งรายอื่น</th><th>V-1187 สูงกว่า (ร้อยละ)</th></tr></thead><tbody>${RS.map(x=>`<tr><td>${x.r.id} ${x.r.t}</td><td class="n">${fmt(x.vT)}</td><td class="n">${fmt(x.vA)}</td><td class="n">${fmt(x.vRate)}</td><td class="n">${fmt(x.rA)}</td><td class="n">${fmt(x.rB)}</td><td class="n">${fmt(x.oRate)}</td><td class="n">${pct(x.prem)}</td></tr>`).join("")}<tr><td><b>เฉลี่ยทุกเส้นทาง</b></td><td class="n">${fmt(RS.reduce((a,x)=>a+x.vT,0))}</td><td class="n">${fmt(RS.reduce((a,x)=>a+x.vA,0))}</td><td></td><td></td><td></td><td></td><td class="n hl" id="avgPrem">${pct(AVG_PREM)}</td></tr></tbody></table></div>
+<p class="small">ส่วนแบ่งค่าขนส่งของโรงงานแห่งที่ 3 ที่จ่าย V-1187 รายไตรมาส</p>
+<div class="scroll"><table id="tblS"><thead><tr><th>ช่วง</th><th>V-1187 (บาท)</th><th>ผู้ขนส่งรายอื่น (บาท)</th><th>ส่วนแบ่ง V-1187 (ร้อยละ)</th></tr></thead><tbody>${sq.map(x=>`<tr><td>${QLAB[x.q]}</td><td class="n">${fmt(x.v)}</td><td class="n">${fmt(x.o)}</td><td class="n ${x.q===0||x.q===5?"hl":""}">${Math.round(x.s*100)}</td></tr>`).join("")}</tbody></table></div>
+<p class="small muted">ส่วนแบ่งไตรมาส 3 ปี 25X2 และไตรมาส 4 ปี 25X3 ตรงกับบท ไตรมาสระหว่างนั้นเป็นค่าสังเคราะห์</p>`}
+function checkC(){const c=S.c;
+  let qOK=0;
+  CQ.forEach(q=>{const v=c[q.id];const out=[];const ran=c.ran[q.run];
+    if(!ran)out.push(["wn","รันการทดสอบก่อนตอบ"]);
+    if(!v)out.push(["wn","เลือกหนึ่งข้อ"]);
+    else{const o=q.o.find(x=>x[0]===v);out.push([v===q.a?"ok":"ng",o[2]]);if(v===q.a&&ran)qOK++}
+    render("fbC-"+q.id,out);const el=document.getElementById("cq-"+q.id);if(el)el.classList.toggle("done",v===q.a&&ran)});
+  const e=num(c.est);const o=[];let eOK=false;
+  if(e===null)o.push(["wn","ใส่ประมาณการเป็นล้านบาท"]);
+  else if(e>=37&&e<=40)o.push(["ng","38.6 ล้านบาทคือยอดจ่ายรวม ไม่ใช่ความเสียหาย บริษัทได้รับบริการขนส่งในเที่ยวส่วนใหญ่ ส่วนที่อาจเป็นความเสียหายคือส่วนที่จ่ายเกินอัตราตลาด และบริการที่ไม่มีหลักฐานว่าให้จริง"]);
+  else if(e>=6.7&&e<=7.1)o.push(["wn","ตัวเลขนี้ได้จากการคูณยอดจ่ายรวมด้วยร้อยละ 18 แต่ร้อยละ 18 วัดเทียบกับอัตราของผู้ขนส่งรายอื่น ส่วนเกินจึงอยู่ในยอดของ V-1187 แล้ว คิดเร็วได้ประมาณ 18 ส่วนใน 118 ส่วนของยอดจ่าย หรือคำนวณรายเส้นทางจากจำนวนเที่ยว"]);
+  else if(e>=5.7&&e<=6.1){o.push(["ok",`ประมาณ ${e.toFixed(1)} ล้านบาท ผลคำนวณรายเส้นทางจากชุดข้อมูลนี้ ${(OVER/1e6).toFixed(2)} ล้านบาท ตรงกับประมาณการค่าขนส่งที่จ่ายเกินอัตราตลาดประมาณ 5.9 ล้านบาทในบท ยอดจ่ายรวม 38.6 ล้านบาทไม่ใช่ความเสียหาย และตัวเลขนี้ยังเป็นประมาณการที่ควรยืนยันด้วยหลักฐานอื่น`]);eOK=true}
+  else if(e<1)o.push(["ng","หน่วยเป็นล้านบาท ตรวจว่าใส่หน่วยตรงหรือไม่"]);
+  else o.push(["ng","ยังไม่ตรง สำหรับแต่ละเส้นทาง นำยอดของ V-1187 ลบด้วยจำนวนเที่ยวคูณอัตราเฉลี่ยของผู้ขนส่งรายอื่น แล้วรวมทุกเส้นทาง"]);
+  if(e!==null&&!c.ran.r)o.push(["wn","รันการทดสอบที่ 3 เพื่อดูจำนวนเที่ยวและอัตราที่ใช้คำนวณ"]);
+  render("fbC-est",o);
+  const all=c.ran.t&&c.ran.b&&c.ran.r&&qOK===3&&eOK;
+  dot("C",all?"ok":(c.ran.t||c.ran.b||c.ran.r||c.est||CQ.some(q=>c[q.id]))?"part":"");
+}
+const PG=20;
+function rowsC(){const c=S.c;let xs=c.flt==="v"?DATA.V:c.flt==="o"?DATA.O:DATA.ALL;if(c.fband){const lo=loBound();xs=xs.filter(x=>inBand(x,lo,BAND_HI))}
+  if(c.flt==="v"||c.flt==="o")xs=[...xs].sort((a,b)=>a.m-b.m||a.d-b.d);return xs}
+function renderData(){const body=document.getElementById("dataBody");if(!body)return;const xs=rowsC();const pages=Math.max(1,Math.ceil(xs.length/PG));
+  S.c.page=Math.min(Math.max(0,S.c.page|0),pages-1);const lo=loBound();
+  body.innerHTML=xs.slice(S.c.page*PG,S.c.page*PG+PG).map(x=>`<tr class="${inBand(x,lo,BAND_HI)?"band":""}"><td style="white-space:nowrap">${x.no}</td><td style="white-space:nowrap">${x.d} ${mlab(x.m)}</td><td style="white-space:nowrap">${x.v}</td><td>${x.r}</td><td class="n">${x.t}</td><td class="n">${fmt(x.a)}</td><td>${x.u}</td></tr>`).join("")||`<tr><td colspan="7" class="muted">ไม่มีรายการ</td></tr>`;
+  msg("pgInfo",`หน้า ${S.c.page+1} จาก ${pages} · ${xs.length} รายการ · แถวสีเหลืองอยู่ในช่วงที่ทดสอบ`);
+  const p=document.getElementById("pgPrev"),n=document.getElementById("pgNext");if(p)p.disabled=S.c.page<=0;if(n)n.disabled=S.c.page>=pages-1}
+
+/* ----- D ----- */
+function DHTML(){
+  return `<p class="lead">ทีมวางแผนสัมภาษณ์ 9 คนในเดือนเมษายนถึงพฤษภาคม 25X4 หลักทั่วไปคือเริ่มจากรอบนอกที่ไม่มีส่วนได้เสีย แล้วขยับเข้าหาผู้ที่ใกล้ข้อกล่าวหา ผู้ถูกกล่าวหาเป็นคนสุดท้าย เพื่อให้ทีมมีหลักฐานพอและไม่เปิดเผยทิศทางของการสืบสวนเร็วเกินไป เรียงลำดับและเลือกประเภทการสัมภาษณ์ของแต่ละคน (หัวข้อ 7.4)</p>
+${wp("D-1","ลำดับและประเภทการสัมภาษณ์","9 คน · กดขึ้นหรือลงเพื่อย้ายลำดับ",`<ol class="olist" id="dOrder"></ol><div class="fb" id="fbD"></div>`)}
+${wp("D-2","สรุปแผน","ใช้ตอนเขียนแผนการสืบสวน",`<div class="note small">การสัมภาษณ์เพื่อขอข้อมูลใช้กับพยานและผู้ที่ยังไม่มีหลักฐานชี้ความเกี่ยวข้อง ถามเปิดและไม่กล่าวหา การสัมภาษณ์เพื่อให้รับข้อเท็จจริงใช้เมื่อทีมเชื่ออย่างมีเหตุผลว่าผู้ให้สัมภาษณ์เกี่ยวข้อง และมีหลักฐานพอ ควรมีผู้สัมภาษณ์สองคน ไม่ข่มขู่หรือให้สัญญา และบันทึกการสัมภาษณ์ตามคำแนะนำของที่ปรึกษากฎหมาย</div><div class="note small">ลำดับนี้เป็นแผนการสัมภาษณ์รอบแรก เมื่อได้หลักฐานใหม่หลังสัมภาษณ์ผู้ถูกกล่าวหาแล้ว ทีมนัดสัมภาษณ์ผู้ถูกกล่าวหาอีกครั้งเพื่อให้ชี้แจงต่อหลักฐานนั้น ในเรื่องนี้ภรรยาอนุชาส่งเอกสารการโอนเงินผ่านทนายความเมื่อ 8 พฤษภาคม 25X4 และทีมสัมภาษณ์อนุชาครั้งที่สองเมื่อ 19 พฤษภาคม 25X4 ต่อหน้าที่ปรึกษากฎหมาย โดยนำเอกสารการโอน 14 ครั้งและใบรับบริการ 37 ใบที่ไม่มีบันทึกรถเข้าออกให้ชี้แจง</div><div class="fb" id="fbD2"></div>${keyBox(HAS_KEY?esc(KEY.D):"")}`)}`}
+function renderOrderD(){const el=document.getElementById("dOrder");if(!el)return;const o=S.d.order;
+  el.innerHTML=o.map((id,i)=>{const p=PPLT[id];const t=S.d.type[id]||"";return `<li id="dli-${id}"><span class="pos">${i+1}</span><span class="who"><b>${p.n}</b><small>${p.note}</small><label class="f" for="dt-${id}">ประเภทการสัมภาษณ์<select id="dt-${id}" data-dt="${id}"><option value="">เลือก</option>${Object.keys(ITYPE).map(k=>`<option value="${k}" ${t===k?"selected":""}>${ITYPE[k]}</option>`).join("")}</select></label></span><span class="mv"><button type="button" data-dup="${id}" ${i===0?"disabled":""} aria-label="เลื่อนขึ้น ${p.n}">ขึ้น</button><button type="button" data-ddn="${id}" ${i===o.length-1?"disabled":""} aria-label="เลื่อนลง ${p.n}">ลง</button></span><div class="fb full" id="fbD-${id}"></div></li>`}).join("");
+  el.querySelectorAll("[data-dup],[data-ddn]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.dup||b.dataset.ddn;const i=o.indexOf(id);const j=b.dataset.dup?i-1:i+1;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];save();renderOrderD();checkD();const nb=document.querySelector(`[data-${b.dataset.dup?"dup":"ddn"}="${id}"]`);if(nb&&!nb.disabled)nb.focus()}));
+  el.querySelectorAll("[data-dt]").forEach(s=>s.addEventListener("change",()=>{S.d.type[s.dataset.dt]=s.value;save();checkD()}))}
+function orderD(){const o=S.d.order;const pos=id=>o.indexOf(id);const per=["carA","carB","wh1","wh2","wh3"];
+  return{last:o[o.length-1]==="subj",cooAfter:per.every(id=>pos(id)<pos("coo")),cooAfterFm:pos("fm")<pos("coo"),perFirst:per.every(id=>pos(id)<pos("fm")&&pos(id)<pos("coo"))}}
+function checkD(){const r=orderD();let tOK=0,tDone=0;
+  PPL.forEach(p=>{const t=S.d.type[p.id];const out=[];
+    if(!t)out.push(["wn","เลือกประเภทการสัมภาษณ์"]);
+    else{tDone++;const ok=t===typeOK(p.id);if(ok)tOK++;
+      if(p.id==="subj")out.push(ok?["ok","ผู้ถูกกล่าวหาเป็นคนเดียวที่ใช้การสัมภาษณ์เพื่อให้รับข้อเท็จจริง เมื่อทีมมีหลักฐานจากผู้ขนส่ง คลัง เอกสาร และข้อมูลภายนอกแล้ว โดยมักเริ่มด้วยคำถามขอข้อมูลก่อน"]:["ng","ผู้ถูกกล่าวหาเป็นคนสุดท้ายและเป็นคนเดียวที่ทีมมีหลักฐานพอจะใช้การสัมภาษณ์เพื่อให้รับข้อเท็จจริง การถามเพื่อขอข้อมูลอย่างเดียวพลาดโอกาสให้ชี้แจงต่อหลักฐาน"]);
+      else if(p.id==="coo")out.push(ok?["ok","การตรวจเอกสารและอีเมลเมื่อมีนาคม 25X4 ไม่พบความเชื่อมโยงของ COO จึงเป็นการสัมภาษณ์เพื่อขอข้อมูล เช่น เหตุผลที่อนุมัติการขึ้นทะเบียน V-1187 และเอกสารที่ใช้ประกอบ"]:["ng","COO ไม่ใช่ผู้ถูกกล่าวหา และการตรวจเอกสารไม่พบความเชื่อมโยงของ COO การสัมภาษณ์เพื่อให้รับข้อเท็จจริงกับผู้ที่ไม่มีหลักฐานชี้ความเกี่ยวข้องเสี่ยงต่อการกล่าวหาโดยไม่มีมูล และทำให้ผู้ให้ข้อมูลสำคัญไม่ร่วมมือ"]);
+      else out.push(ok?["ok","พยานที่ไม่มีหลักฐานชี้ความเกี่ยวข้อง ใช้การสัมภาษณ์เพื่อขอข้อมูล ถามเปิดและไม่กล่าวหา"]:["ng","บุคคลนี้เป็นพยาน ไม่ใช่ผู้ถูกกล่าวหา การสัมภาษณ์เพื่อให้รับข้อเท็จจริงไม่เหมาะ และอาจทำให้พยานไม่ร่วมมือ"]);}
+    render("fbD-"+p.id,out);const li=document.getElementById("dli-"+p.id);if(li)li.classList.toggle("done",t===typeOK(p.id))});
+  const o=[];
+  o.push(r.last?["ok","ผู้ถูกกล่าวหาเป็นคนสุดท้ายของการสัมภาษณ์รอบแรก ทีมจึงถามได้ครบทุกประเด็นที่หลักฐานชี้ และผู้ถูกกล่าวหาไม่รู้ทิศทางของการสืบสวนก่อนเวลา หลักฐานที่ได้ภายหลังใช้ในการสัมภาษณ์ครั้งที่สอง"]:["ng","ผู้ถูกกล่าวหาควรเป็นคนสุดท้าย ถ้าสัมภาษณ์ก่อน ผู้ถูกกล่าวหาอาจทำลายหลักฐานหรือประสานคำให้การกับผู้อื่น"]);
+  o.push(r.cooAfter?["ok","COO อยู่หลังผู้ขนส่งและพนักงานคลังทั้ง 5 คน ทีมจึงมีข้อเท็จจริงจากรอบนอกไว้ถามเหตุผลที่ COO อนุมัติการขึ้นทะเบียน V-1187 และตรวจคำตอบกับหลักฐานได้ แม้การตรวจเอกสารไม่พบความเชื่อมโยงของ COO"]:["ng","COO อนุมัติการขึ้นทะเบียน V-1187 และเป็นผู้บริหารสายงาน ควรสัมภาษณ์หลังผู้ขนส่งรายอื่นและพนักงานคลัง เพื่อให้ทีมมีข้อเท็จจริงพอจะถามเหตุผลการอนุมัติและตรวจคำตอบกับหลักฐาน"]);
+  o.push(r.perFirst?["ok","เริ่มจากผู้ขนส่งรายอื่นและพนักงานคลัง ซึ่งไม่มีส่วนได้เสียกับผู้ถูกกล่าวหาและให้ข้อเท็จจริงที่ตรวจกับเอกสารได้"]:["wn","ควรเริ่มจากผู้ขนส่งรายอื่นและพนักงานคลังก่อนผู้จัดการโรงงานและ COO เพราะเป็นรอบนอกที่ไม่มีส่วนได้เสีย และข้อมูลของคนกลุ่มนี้ใช้ตั้งคำถามกับผู้บริหาร"]);
+  if(!r.cooAfterFm)o.push(["wn","ผู้จัดการโรงงานแห่งที่ 3 ใกล้ข้อเท็จจริงในพื้นที่มากกว่า และไม่ได้อนุมัติผู้ขาย จึงควรอยู่ก่อน COO"]);
+  render("fbD",o);
+  render("fbD2",tDone<PPL.length?[["wn",`เลือกประเภทการสัมภาษณ์แล้ว ${tDone} จาก ${PPL.length} คน`]]:tOK===PPL.length?[["ok","ประเภทการสัมภาษณ์ครบและสอดคล้องทั้ง 9 คน"]]:[["ng",`ประเภทการสัมภาษณ์สอดคล้อง ${tOK} จาก ${PPL.length} คน`]]);
+  const moved=S.d.order.some((id,i)=>id!==D_INIT[i]);
+  dot("D",r.last&&r.cooAfter&&tOK===PPL.length?"ok":(moved||tDone)?"part":"");
+}
+
+/* ----- E ----- */
+function EHTML(){
+  return `<p class="lead">หลังสรุปผลการสืบสวนเมื่อ 30 พฤษภาคม 25X4 (ขั้นที่ 4) หน่วยงานตรวจสอบภายในเขียนข้อตรวจพบรวม F-01 ถึง F-05 เสนอคณะกรรมการตรวจสอบ ข้อตรวจพบนี้มุ่งการควบคุม ไม่ใช่การตัดสินความผิดของบุคคล ผู้ตรวจสอบภายในไม่เขียนว่าใครทุจริตหรือมีเจตนา และไม่ใช้ยอดจ่ายรวมเป็นความเสียหาย (หัวข้อ 7.4 และ 7.8) ระบบตรวจข้อความทันทีที่พิมพ์</p>
+${wp("E-1","รหัสข้อตรวจพบ","ใช้ตรงกันทุกส่วนของบท",`<div class="facts">${FCODES.map(c=>`<div><b>${c[0]}</b>${c[1]}</div>`).join("")}</div>`)}
+${wp("E-2","ข้อตรวจพบ 5 ขั้น","Finding Builder",`<div class="fb" id="fbE-all"></div>${FL.map(([k,t,h])=>`<label class="f" for="f-${k}"><span><b style="color:var(--ink)">${t}</b> · ${h}</span><textarea id="f-${k}" data-f="${k}" rows="4">${esc(S.f[k])}</textarea></label><div class="fb" id="fbF-${k}"></div>`).join("")}
+<div class="btnrow"><button class="btn ghost" id="btnPrintE" type="button">พิมพ์ข้อตรวจพบ</button><button class="btn ghost" id="btnExportE" type="button">ส่งออก CSV</button></div>
+${keyBox(HAS_KEY?FL.map(([k,t])=>`<b>${t}</b> ${esc(KEY.finding[k])}`).join("<br>")+"<br>"+esc(KEY.findingNote):"")}`)}`}
+const GUILT=/(อนุชา|ผู้ถูกกล่าวหา|หัวหน้าจัดซื้อ)\s*(ได้)?\s*(ทุจริต|รับสินบน|รับเงินใต้โต๊ะ|รับเงิน|ยักยอก|โกง|จงใจ|เจตนา|กระทำความผิด|สมคบ)|เจตนาทุจริต|มีเจตนา|ผู้กระทำผิด|ผู้กระทำความผิด|พิสูจน์แล้วว่า|มีความผิด/g;
+function guiltHits(t){const out=[];let m;GUILT.lastIndex=0;while((m=GUILT.exec(t))){const pre=t.slice(Math.max(0,m.index-4),m.index);if(!/ว่า\s*$/.test(pre))out.push(m[0])}return out}
+function lossMisuse(t){const re=/38[.,]6\s*ล้าน|38,600,000/g;let m;while((m=re.exec(t))){const w=t.slice(Math.max(0,m.index-45),m.index+60);if(/(เสียหาย|สูญเสีย)/.test(w)&&!/(ไม่ใช่|ยอดจ่าย)/.test(w))return true}return false}
+function checkE(){let ok=0;const allTxt=FL.map(([k])=>S.f[k]).join(" ");
+  const g=guiltHits(allTxt),lm=lossMisuse(allTxt);const ga=[];
+  if(g.length)ga.push(["ng",`ข้อความระบุความผิดหรือเจตนาเป็นข้อเท็จจริง (${esc([...new Set(g)].join(" · "))}) ผู้ตรวจสอบภายในรายงานข้อเท็จจริงและข้อบกพร่องของการควบคุม การตัดสินความผิดเป็นของกระบวนการวินัยและกระบวนการยุติธรรม ใช้ถ้อยคำเช่น ข้อกล่าวหาว่า หรือ พบหลักฐานว่า แทน`]);
+  if(lm)ga.push(["ng","ข้อความใช้ 38.6 ล้านบาทเป็นความเสียหาย ตัวเลขนี้คือยอดจ่ายรวม ความเสียหายที่ผู้สืบสวนประมาณคือ 11.7 ล้านบาทแบบไม่ซ้ำ"]);
+  if(/งบ(การเงิน)?\s*(จึง|ยัง)?\s*ไม่ผิด|ไม่ผิดเลย/.test(allTxt))ga.push(["wn","หลีกเลี่ยงคำว่า งบการเงินไม่ผิด ให้ใช้ว่า งบการเงินไม่แสดงข้อมูลที่ขัดต่อข้อเท็จจริงอันเป็นสาระสำคัญ เพราะความเห็นของผู้สอบบัญชีให้ความเชื่อมั่นอย่างสมเหตุสมผล ไม่ได้รับรองว่าไม่มีข้อผิดพลาดเลย"]);
+  render("fbE-all",ga);
+  FL.forEach(([k])=>{const t=S.f[k].trim();const out=[];
+    if(!t)out.push(["wn","ยังไม่ได้เขียน"]);
+    else{
+      if(k==="c"){out.push(/500,?000|5 แสน/.test(t)?["ok","อ้างวงเงินอนุมัติใบสั่งซื้อ 500,000 บาท ซึ่งมีผลต่อใบแจ้งหนี้แต่ละใบเพราะใบแจ้งหนี้ออกตามใบสั่งซื้อฉบับละใบ"]:["ng","เกณฑ์ควรอ้างวงเงินอนุมัติใบสั่งซื้อ 500,000 บาท (ใบสั่งซื้อที่เกินวงเงินนี้ต้องผ่านการอนุมัติของ COO) งานขนส่งเปิดใบสั่งซื้อแยกต่อเที่ยวงานหรือรอบงาน และใบแจ้งหนี้ออกตามใบสั่งซื้อฉบับละใบ วงเงินจึงเป็นเกณฑ์ของการแบ่งใบแจ้งหนี้ (F-04)"]);
+        out.push(/ขัดแย้งทางผลประโยชน์/.test(t)?["ok","อ้างนโยบายเปิดเผยความขัดแย้งทางผลประโยชน์"]:["wn","ควรอ้างนโยบายที่ให้พนักงานจัดซื้อยื่นแบบเปิดเผยความขัดแย้งทางผลประโยชน์ทุกปี"]);
+        out.push(/(หลักการที่ 8|COSO|Fraud Risk Management|ประเมินความเสี่ยงการทุจริต)/i.test(t)?["ok","อ้างกรอบการประเมินความเสี่ยงการทุจริต"]:["wn","ควรอ้างหลักการที่ 8 ของ COSO หรือ Fraud Risk Management Guide เป็นเกณฑ์ของ F-05"]);}
+      if(k==="s"){const codes=FCODES.map(c=>c[0]).filter(x=>t.includes(x));const hits=["214","38.6","61","18","203","22","81","37","6.8"].filter(x=>t.includes(x));
+        out.push(codes.length===5?["ok","ครบทั้ง F-01 ถึง F-05"]:["wn",`อ้างรหัสแล้ว ${codes.length} จาก 5 (${codes.join(" ")||"-"}) ข้อตรวจพบรวมควรครบทั้งห้า`]);
+        out.push(hits.length>=4?["ok",`มีตัวเลขที่ตรวจสอบได้ ${hits.length} รายการ`]:["ng","สภาพที่พบควรมีตัวเลข เช่น 214 ใบ 61 ใบในช่วงใต้วงเงิน ร้อยละ 18 ใบรับบริการ 203 ใบ 37 ใบไม่มีบันทึกรถเข้าออก"]);
+        out.push(/ใบรับบริการ/.test(t)?["ok","กล่าวถึงใบรับบริการที่ผู้ขอซื้อบันทึกเอง"]:["wn","ควรกล่าวถึงใบรับบริการที่ผู้ขอซื้อบันทึกเอง (F-02)"]);
+        out.push(/(ข้อมูลภายนอก|ข้อมูลนิติบุคคล|พี่ชาย|แบบเปิดเผย)/.test(t)?["ok","กล่าวถึงแบบเปิดเผยเทียบกับข้อมูลภายนอก"]:["wn","ควรกล่าวถึงแบบเปิดเผยความขัดแย้งทางผลประโยชน์ที่ไม่ได้เทียบกับข้อมูลภายนอก (F-03)"]);}
+      if(k==="r"){const s=S.f.s.trim();const same=s&&t.length>10&&(s.includes(t.slice(0,25))||t.includes(s.slice(0,25)));
+        const ds=/(งบการเงิน|ผลต่างราคา|วัตถุดิบ|ICFR|กระทบยอด)/.test(t),fr=/(รายกระบวนการ|F-05|ภาพรวม|ประเมินความเสี่ยงการทุจริต)/.test(t);
+        if(same)out.push(["ng","สาเหตุพูดซ้ำสภาพที่พบ ให้ถามว่าทำไมการควบคุมที่ผ่านการทดสอบจึงมองไม่เห็นรูปแบบนี้"]);
+        else if(ds&&fr)out.push(["ok","ชี้ทั้งการออกแบบการควบคุมที่มุ่งงบการเงินและการไม่ประเมินความเสี่ยงการทุจริตรายกระบวนการ"]);
+        else if(/(ไม่ซื่อสัตย์|นิสัย|โลภ|ความโลภ|จริยธรรมของ)/.test(t)&&!ds&&!fr)out.push(["ng","เป็นคำอธิบายระดับบุคคล สาเหตุที่แท้จริงซึ่งข้อเสนอแนะแก้ได้อยู่ที่การออกแบบการควบคุมและการประเมินความเสี่ยง"]);
+        else if(ds)out.push(["wn","ชี้การออกแบบการควบคุมแล้ว ควรกล่าวถึงการไม่ประเมินความเสี่ยงการทุจริตรายกระบวนการ (F-05) ด้วย"]);
+        else if(fr)out.push(["wn","ชี้การประเมินความเสี่ยงแล้ว ควรอธิบายว่าการควบคุมเดิมมุ่งงบการเงิน เช่น การวิเคราะห์ผลต่างราคาเฉพาะวัตถุดิบ จึงจับราคาที่เรียกเกินในงานบริการไม่ได้"]);
+        else out.push(["ng","ระบุให้ชัดว่าการออกแบบการควบคุมหรือการประเมินความเสี่ยงขาดที่ใด"]);}
+      if(k==="i"){out.push(/11\.7/.test(t)?["ok","ใช้ประมาณการความเสียหายรวมไม่ซ้ำ 11.7 ล้านบาท"]:/(5\.9|6\.8)/.test(t)?["wn","ใช้ประมาณการบางส่วนแล้ว ความเสียหายรวมไม่ซ้ำคือ 11.7 ล้านบาท (5.9 บวก 6.8 ลบส่วนที่ซ้อนกันประมาณ 1.0)"]:["ng","ผลกระทบควรใช้ประมาณการความเสียหาย คือความเสียหายรวมไม่ซ้ำ 11.7 ล้านบาท"]);
+        if(/9\.7/.test(t))out.push(["ng","ตัวเลข 9.7 ไม่ใช่ตัวเลขของบท ความเสียหายรวมไม่ซ้ำคือ 11.7 ล้านบาท"]);
+        if(lossMisuse(t))out.push(["ng","38.6 ล้านบาทคือยอดจ่ายรวม ไม่ใช่ความเสียหาย"]);
+        out.push(/(คุณภาพ|ซื่อตรง|ชื่อเสียง|โรงงานอื่น|อาจ)/.test(t)?["ok","กล่าวถึงผลเชิงคุณภาพหรือผลที่อาจเกิด"]:["wn","ควรกล่าวถึงผลเชิงคุณภาพ เช่น ความซื่อตรงของพนักงานระดับหัวหน้า หรือโรงงานอื่นที่อาจมีจุดอ่อนแบบเดียวกัน"]);}
+      if(k==="a"){const own=/(ฝ่าย|หน่วยงาน|คณะกรรมการ|ผู้อำนวยการ|ศิริพร|มาลินี|ผู้จัดการ)/.test(t),due=/(ภายใน|ไตรมาส|เดือน|25\d\d|กันยายน)/.test(t);
+        out.push(own&&due?["ok","มีผู้รับผิดชอบและกำหนดเวลา"]:["ng",`ข้อเสนอแนะยังขาด${own?"":" ผู้รับผิดชอบ"}${due?"":" กำหนดเวลา"}`]);
+        const th=[["F-01",/(อัตรากลาง|เปรียบเทียบราคา)/],["F-02",/(รถเข้าออก|ป้อมยาม|หลักฐานอิสระ|ใบรับบริการ)/],["F-03",/(ข้อมูลภายนอก|ข้อมูลนิติบุคคล|บัญชีธนาคาร)/],["F-04",/(แบ่งใบแจ้งหนี้|วงเงิน|วิเคราะห์ข้อมูล)/],["F-05",/(รายกระบวนการ|ประเมินความเสี่ยงการทุจริต)/]];
+        const miss=th.filter(([c,re])=>!re.test(t)).map(x=>x[0]);
+        out.push(!miss.length?["ok","ครอบคลุม F-01 ถึง F-05"]:["wn",`ยังไม่ครอบคลุม ${miss.join(" ")} ข้อเสนอแนะควรแก้ทุกข้อบกพร่อง โดยเฉพาะการประเมินความเสี่ยงการทุจริตรายกระบวนการ (F-05)`]);
+        if(/(ข้อมูลภายนอก|ข้อมูลนิติบุคคล|บัญชีธนาคาร|แบบเปิดเผย|F-03)/.test(t))out.push(/ทรัพยากรบุคคล/.test(t)?["ok","ให้ฝ่ายทรัพยากรบุคคลเป็นเจ้าของการเทียบแบบเปิดเผยความขัดแย้งทางผลประโยชน์ (F-03)"]:["wn","เจ้าของกระบวนการเปิดเผยความขัดแย้งทางผลประโยชน์ (F-03) คือฝ่ายทรัพยากรบุคคล ฝ่ายกฎหมายให้คำปรึกษา ฝ่ายจัดซื้อและฝ่ายบัญชีเจ้าหนี้ส่งข้อมูลผู้ขายเพื่อเทียบ ควรระบุผู้รับผิดชอบให้ตรง"]);
+        if(/ฝ่ายกำกับ/.test(t))out.push(["wn","บริษัทไม่มีฝ่ายกำกับการปฏิบัติตามกฎระเบียบแยกต่างหาก ผู้รับผิดชอบ F-03 คือฝ่ายทรัพยากรบุคคล โดยฝ่ายกฎหมายให้คำปรึกษา"]);
+        out.push(/(ติดตาม|ทดสอบ|แผนปี)/.test(t)?["ok","ระบุการติดตามผล"]:["wn","ควรระบุการติดตามผล เช่น งานตรวจสอบการจัดซื้องานบริการทุกโรงงานในแผนปี 25X5"]);}
+      const gh=guiltHits(t);if(gh.length)out.push(["ng","ช่องนี้ระบุความผิดหรือเจตนาเป็นข้อเท็จจริง ให้ใช้ถ้อยคำที่รายงานข้อเท็จจริงและหลักฐาน"]);
+    }
+    if(out.length&&out.every(x=>x[0]==="ok"))ok++;render("fbF-"+k,out)});
+  dot("E",ok===5&&!g.length&&!lm?"ok":(ok||FL.some(([k])=>S.f[k].trim()))?"part":"");
+}
+
+/* ===== ตัวช่วย ===== */
+function render(id,list){const el=document.getElementById(id);if(el)el.innerHTML=list.map(([c,t])=>`<div class="${c}">${t}</div>`).join("")}
+function dot(id,c){const d=document.getElementById("dot-"+id);if(d)d.className="dot"+(c?" "+c:"")}
+function dotIntro(){dot("intro",S.stage>=4?"ok":S.stage>1?"part":"")}
+function checkAll(){syncOrderA();renderOrderA();checkA();checkB();outT();outB();outR();checkC();renderData();renderOrderD();checkD();checkE();dotIntro()}
+function bindAll(){
+  const bs=document.getElementById("btnStage");if(bs)bs.addEventListener("click",()=>{S.stage=Math.min(4,(S.stage|0)+1);save();document.getElementById("stageBox").innerHTML=stageHTML();bindAll2();dotIntro();toast("เปิดข้อมูลขั้นที่ "+S.stage+" แล้ว")});
+  document.querySelectorAll("[data-pred]").forEach(e=>e.addEventListener("click",()=>{S.a.pred=e.dataset.pred;if(S.aFirst.pred===undefined)S.aFirst.pred=(S.a.pred===PRED.a);document.querySelectorAll("[data-pred]").forEach(b=>b.setAttribute("aria-pressed",b===e));save();checkA()}));
+  document.querySelectorAll("[data-act]").forEach(e=>e.addEventListener("click",()=>{const id=e.dataset.act,v=e.dataset.v;const x=ACT.find(z=>z.id===id);
+    if(S.aFirst[id]===undefined)S.aFirst[id]=(v===x.ok);S.a.ch[id]=v;
+    document.querySelectorAll(`[data-act="${id}"]`).forEach(b=>b.setAttribute("aria-pressed",b===e));syncOrderA();save();renderOrderA();checkA()}));
+  const pairB=(id)=>{const x=SC.find(z=>z.id===id);const v=S.b[id];if(S.bFirst[id]===undefined&&v.cat&&v.br)S.bFirst[id]=judgeB(x,v)==="ok"};
+  document.querySelectorAll("[data-cat]").forEach(e=>e.addEventListener("change",()=>{S.b[e.dataset.cat].cat=e.value;pairB(e.dataset.cat);save();checkB()}));
+  document.querySelectorAll("[data-br]").forEach(e=>e.addEventListener("change",()=>{const id=e.dataset.br;S.b[id].br=e.value;if(e.value&&!S.b[id].cat){S.b[id].cat=BRT[e.value][1];const cs=document.getElementById("cat-"+id);if(cs)cs.value=S.b[id].cat}pairB(id);save();checkB()}));
+  const run=(k,f)=>{const b=document.getElementById("run"+k.toUpperCase());if(b)b.addEventListener("click",()=>{S.c.ran[k]=true;save();f();checkC();toast("รันการทดสอบแล้ว")})};
+  run("t",()=>{outT();renderData()});run("b",outB);run("r",outR);
+  const lo=document.getElementById("cLo");if(lo)lo.addEventListener("input",()=>{S.c.lo=lo.value;save();outT();renderData()});
+  const est=document.getElementById("cEst");if(est)est.addEventListener("input",()=>{S.c.est=est.value;save();checkC()});
+  document.querySelectorAll("[data-cq]").forEach(e=>e.addEventListener("click",()=>{const q=e.dataset.cq;S.c[q]=e.dataset.v;document.querySelectorAll(`[data-cq="${q}"]`).forEach(b=>b.setAttribute("aria-pressed",b===e));save();checkC()}));
+  const flt=document.getElementById("cFlt");if(flt)flt.addEventListener("change",()=>{S.c.flt=flt.value;S.c.page=0;save();renderData()});
+  const fb=document.getElementById("cFband");if(fb)fb.addEventListener("change",()=>{S.c.fband=fb.checked;S.c.page=0;save();renderData()});
+  const pp=document.getElementById("pgPrev"),pn=document.getElementById("pgNext");
+  if(pp)pp.addEventListener("click",()=>{S.c.page--;save();renderData()});if(pn)pn.addEventListener("click",()=>{S.c.page++;save();renderData()});
+  document.querySelectorAll("[data-f]").forEach(e=>e.addEventListener("input",()=>{S.f[e.dataset.f]=e.value;save();checkE()}));
+  const pe=document.getElementById("btnPrintE");if(pe)pe.addEventListener("click",doPrint);
+  const xe=document.getElementById("btnExportE");if(xe)xe.addEventListener("click",doExport);
+}
+function bindAll2(){const bs=document.getElementById("btnStage");if(bs)bs.addEventListener("click",()=>{S.stage=Math.min(4,(S.stage|0)+1);save();document.getElementById("stageBox").innerHTML=stageHTML();bindAll2();dotIntro();toast("เปิดข้อมูลขั้นที่ "+S.stage+" แล้ว")})}
+function findingText(){return "ข้อตรวจพบรวม F-01 ถึง F-05 (บมจ. สยามตัวอย่าง การจัดซื้องานบริการขนส่ง โรงงานแห่งที่ 3)\n"+FL.map(([k,t])=>`${t}: ${S.f[k].trim()||"-"}`).join("\n")}
+function csv(){
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const L=[];const row=(...a)=>L.push(a.map(q).join(","));
+  row("ส่วน","รายการ","ค่า");
+  row("0 เริ่มต้น","ขั้นของเรื่องที่เปิดแล้ว",S.stage);
+  row("A มูลเหตุอันควรสงสัย",PRED.q,(PRED.o.find(o=>o[0]===S.a.pred)||[,"-"])[1]);
+  ACT.forEach(x=>row("A ขั้นตอนแรก",x.t,`${S.a.ch[x.id]==="do"?"ทำ":S.a.ch[x.id]==="no"?"ไม่ทำ":"-"} · คำตอบแรก${S.aFirst[x.id]===true?"ตรง":S.aFirst[x.id]===false?"ไม่ตรง":" -"}`));
+  row("A ลำดับ","ขั้นตอนที่เลือกทำตามลำดับ",S.a.order.map((id,i)=>`${i+1}. ${ACT.find(z=>z.id===id).t}`).join(" | "));
+  SC.forEach(x=>{const v=S.b[x.id];row("B ต้นไม้การทุจริต",`${x.id} ${x.t}`,`${v.cat?CAT[v.cat]:"-"} · ${v.br?BRT[v.br][2]:"-"}`)});
+  const c=S.c;row("C วิเคราะห์ใบแจ้งหนี้","ขอบล่างของช่วงที่ทดสอบ",c.lo);
+  CQ.forEach(x=>row("C วิเคราะห์ใบแจ้งหนี้",x.q,(x.o.find(o=>o[0]===c[x.id])||[,"-"])[1]));
+  row("C วิเคราะห์ใบแจ้งหนี้","ประมาณการส่วนที่จ่ายเกิน (ล้านบาท)",c.est);
+  row("C ชุดข้อมูล","V-1187 จำนวนใบ ยอดรวม ใบในช่วง ใบรับบริการของผู้ถูกกล่าวหา",`${DATA.V.length} · ${fmt(DATA.V.reduce((a,x)=>a+x.a,0))} · ${DATA.V.filter(x=>inBand(x,BAND_LO,BAND_HI)).length} · ${DATA.V.filter(x=>x.u==="อนุชา").length}`);
+  S.d.order.forEach((id,i)=>row("D แผนการสัมภาษณ์",`${i+1}. ${PPLT[id].n}`,S.d.type[id]?ITYPE[S.d.type[id]]:"-"));
+  FL.forEach(([k,t])=>row("E ข้อตรวจพบ",t,S.f[k]));
+  return "﻿"+L.join("\r\n");
+}
+async function doExport(){
+  const blob=new Blob([csv()],{type:"text/csv"});const name="สืบสวน-บทที่7.csv";
+  let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){}
+  if(dl){try{await dl.save({filename:name,data:blob});toast("บันทึกไฟล์แล้ว");return}catch(e){toast(e&&e.code==="declined"?"ยกเลิกการบันทึกไฟล์":"บันทึกไฟล์ไม่สำเร็จ ลองอีกครั้ง");return}}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast("ดาวน์โหลดไฟล์แล้ว")}
+  catch(e){toast("หน้านี้บันทึกไฟล์ไม่ได้ ใช้ปุ่มพิมพ์หรือคัดลอกข้อตรวจพบแทน")}
+}
+function doPrint(){try{window.print()}catch(e){toast("พิมพ์ไม่ได้ในหน้านี้")}}
+function rebuild(){buildTabs();buildPanels();showTab();checkAll()}
+/* วาดกราฟเบนฟอร์ดใหม่เมื่อความกว้างจอเปลี่ยน */
+let rzW=window.innerWidth,rzT=null;
+window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(window.innerWidth!==rzW){rzW=window.innerWidth;outB()}},150)});
+/* ===== ล้างงานรายแท็บ (ล้างเฉพาะสถานะของแท็บนั้น แท็บอื่นคงเดิม) ===== */
+const TRESET={"intro":["stage"],"A":["a","aFirst"],"B":["b","bFirst"],"C":["c"],"D":["d"],"E":["f"]};
+function tresetHTML(id){return `<div class="treset" data-treset="${id}"><button type="button" class="tr-open" id="trOpen-${id}" aria-expanded="false" aria-controls="trc-${id}">ล้างงานแท็บนี้</button><div class="trc" id="trc-${id}" role="group" aria-labelledby="trq-${id}" hidden><span id="trq-${id}">ล้างคำตอบ ผลป้อนกลับ และสถานะของแท็บนี้หรือไม่ งานในแท็บอื่นยังอยู่ครบ</span><div class="btnrow"><button type="button" class="btn" id="trYes-${id}">ยืนยันล้างแท็บนี้</button><button type="button" class="btn ghost" id="trNo-${id}">ยกเลิก</button></div></div></div>`}
+function addTreset(){Object.keys(TRESET).forEach(id=>{const p=document.getElementById("p-"+id);if(p&&!p.querySelector(".treset"))p.insertAdjacentHTML("beforeend",tresetHTML(id))})}
+function resetTab(id){if(!TRESET[id])return;const b=blank();TRESET[id].forEach(k=>{S[k]=b[k]});const t=S.tab;buildPanels();S.tab=t;showTab();checkAll();save();
+  toast("ล้างงานแท็บนี้แล้ว งานในแท็บอื่นยังอยู่ครบ");const o=document.getElementById("trOpen-"+id);if(o)o.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest('[id^="trOpen-"],[id^="trYes-"],[id^="trNo-"]');if(!el)return;
+  const i=el.id.indexOf("-"),kind=el.id.slice(0,i),id=el.id.slice(i+1);const box=document.getElementById("trc-"+id),op=document.getElementById("trOpen-"+id);if(!box||!op)return;
+  if(kind==="trOpen"){const show=box.hidden;box.hidden=!show;op.setAttribute("aria-expanded",String(show));if(show)document.getElementById("trNo-"+id).focus()}
+  else if(kind==="trNo"){box.hidden=true;op.setAttribute("aria-expanded","false");op.focus()}
+  else resetTab(id)});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const box=e.target.closest&&e.target.closest(".trc");if(!box)return;const id=box.id.slice(4);box.hidden=true;const op=document.getElementById("trOpen-"+id);if(op){op.setAttribute("aria-expanded","false");op.focus()}});
+
+function boot(){
+  rebuild();
+  document.getElementById("btnExport").addEventListener("click",doExport);
+  document.getElementById("btnPrint").addEventListener("click",doPrint);
+  document.getElementById("btnCopy").addEventListener("click",()=>{const t=findingText();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("คัดลอกข้อตรวจพบแล้ว")).catch(()=>{S.tab="E";showTab();toast("คัดลอกไม่ได้ เลือกข้อความในโมดูล E แทน")})});
+  document.getElementById("btnReset").addEventListener("click",()=>{document.getElementById("resetConfirm").hidden=false});
+  document.getElementById("btnResetNo").addEventListener("click",()=>{document.getElementById("resetConfirm").hidden=true});
+  document.getElementById("btnResetYes").addEventListener("click",()=>{S=blank();try{localStorage.removeItem(SKEY)}catch(e){}document.getElementById("resetConfirm").hidden=true;rebuild();toast("เริ่มใหม่แล้ว")});
+  const tk=document.getElementById("btnKey");
+  if(tk){tk.addEventListener("click",()=>{const on=!document.body.classList.contains("showkey");document.body.classList.toggle("showkey",on);tk.setAttribute("aria-pressed",on)})}
+  const tf=document.getElementById("btnFill");
+  if(tf&&HAS_KEY){tf.addEventListener("click",()=>{const t=S.tab;fillModel();S.tab=t;rebuild();toast("เติมแนวตอบแล้ว")})}
+}
+function fillModel(){if(!HAS_KEY)return;
+  S.stage=4;
+  S.a={pred:PRED.a,ch:Object.fromEntries(ACT.map(x=>[x.id,x.ok])),order:[...ACT_ORDER]};S.aFirst=Object.fromEntries([["pred",true],...ACT.map(x=>[x.id,true])]);
+  SC.forEach(x=>{const m=x.ans.find(a=>a.lv==="ok");S.b[x.id]={cat:m.cat,br:m.br};S.bFirst[x.id]=true});
+  S.c=Object.assign(S.c,{ran:{t:true,b:true,r:true},lo:String(BAND_LO),q1:"t2",q2:"b1",q3:"r1",est:KEY.C.est});
+  S.d={order:[...D_MODEL],type:Object.fromEntries(PPL.map(p=>[p.id,typeOK(p.id)]))};
+  S.f={...KEY.finding};save();
+}
+boot();
+</script>

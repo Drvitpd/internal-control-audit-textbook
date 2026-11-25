@@ -1,25 +1,5 @@
 <!doctype html>
-<html lang="th"><head><meta name="gate-root" content="../"><!--GATE-->
-<style id="gate-css">html.gate-lock body>*:not(#gate){display:none!important}
-#gate{position:fixed;inset:0;z-index:99999;background:#F2F7FB;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Sarabun,system-ui,sans-serif;color:#1d2b3a}
-#gate .gb{background:#fff;border:1px solid #d9e1ea;border-top:5px solid #1F5C8B;border-radius:12px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 6px 24px rgba(31,56,100,.12)}
-#gate img{height:30px}#gate h2{font-size:1.15rem;color:#1F5C8B;margin:12px 0 4px;line-height:1.4}#gate p{margin:0 0 14px;font-size:.95rem;color:#4b5d70;line-height:1.55}
-#gate .row{display:flex;gap:6px;align-items:stretch}#gate .row>*{margin:0;box-sizing:border-box}#gate input[type=password],#gate input[type=text]{flex:1;font:inherit;font-size:1.05rem;padding:10px 12px;border:1px solid #b9c6d4;border-radius:8px;letter-spacing:.06em;min-width:0}
-#gate .eye{font:inherit;padding:0 12px;border:1px solid #b9c6d4;background:#fff;border-radius:8px;cursor:pointer;color:#1F5C8B}
-#gate label{display:flex;gap:6px;align-items:center;font-size:.9rem;margin:10px 0 14px;color:#4b5d70}
-#gate .go{width:100%;font:inherit;font-weight:700;font-size:1rem;padding:11px;border:0;border-radius:8px;background:#1F5C8B;color:#fff;cursor:pointer}
-#gate .err{color:#9b2c2c;font-size:.9rem;min-height:1.3em;margin-top:8px}</style>
-<script>(function(){var H="36814aaf3a1d75ace5b20e3e47a9976edb3211618775bd95ed61814baea359b5",K="icia_gate";function ok(){try{return localStorage.getItem(K)===H||sessionStorage.getItem(K)===H}catch(e){return false}}
-if(ok())return;document.documentElement.classList.add("gate-lock");
-function norm(s){return (s||"").toUpperCase().replace(/[\s\-]/g,"")}
-async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
-function build(){var root=(document.querySelector('meta[name="gate-root"]')||{}).content||"";var d=document.createElement("div");d.id="gate";
-d.innerHTML='<form class="gb" autocomplete="off"><img src="'+root+'img/logo.png" alt="Dr.VIT &amp; PD"><h2>แอปประจำเล่ม<br>การควบคุมภายใน<br>และการตรวจสอบภายใน</h2><p>สำหรับผู้ซื้อตำรา โปรดใส่รหัสเข้าแอปที่พิมพ์ไว้ในตำรา</p><div class="row"><input id="gate-in" type="password" placeholder="รหัสเข้าแอป" aria-label="รหัสเข้าแอป"><button type="button" class="eye" aria-label="แสดงหรือซ่อนรหัส">แสดง</button></div><label><input type="checkbox" id="gate-rem" checked> จำรหัสในเครื่องนี้</label><button class="go" type="submit">เปิดแอป</button><div class="err" role="alert"></div></form>';
-document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("#gate-in"),e=d.querySelector(".err"),b=d.querySelector(".eye");
-b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"ซ่อน":"แสดง";i.focus()};
-f.onsubmit=async function(ev){ev.preventDefault();var h=await sha(norm(i.value));if(h===H){try{(d.querySelector("#gate-rem").checked?localStorage:sessionStorage).setItem(K,H)}catch(x){}document.documentElement.classList.remove("gate-lock");d.remove()}else{e.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";i.select()}};setTimeout(function(){i.focus()},50)}
-if(document.body)build();else document.addEventListener("DOMContentLoaded",build)})();</script>
-<!--/GATE--><meta charset="utf-8">
+<html lang="th"><head><meta charset="utf-8">
 <title>แอป 14 · ห้องเขียนข้อตรวจพบสยามตัวอย่าง (ผู้เรียน 131-307)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -482,4 +462,45 @@ function boot(){rebuild();
   const tf=document.getElementById("btnFill");if(tf&&HAS_KEY)tf.addEventListener("click",()=>{const t=S.tab;fillModel();S.tab=t;rebuild();toast("เติมแนวตอบแล้ว")})}
 boot();
 
-</script>
+</script><!--SKIN--><style id="drvit-skin">
+:root:not([data-theme="dark"]){--bg:#F2F6FA;--surface:#fff;--sunk:#E7EDF4;--ink:#18263A;--muted:#5B6B7E;--line:#DCE4EE;--accent:#E8731B;--accent-soft:#FDEBDD;--tax:#1F5C8B;--tax-soft:#E3EEF7;--brand:#E8731B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1621;--surface:#172131;--line:#2A3A50;--tax:#7FB3E0;--accent:#F39A55}}
+body{font-size:16px;-webkit-text-size-adjust:100%}
+header{border-top:0!important;position:relative;box-shadow:0 1px 0 var(--line)}
+header::before{content:"";display:block;height:5px;background:linear-gradient(90deg,#E8731B 0%,#1D3E9E 100%)}
+header .wrap{padding-block:14px 12px!important;gap:12px!important}
+.brand{gap:8px 14px!important}
+.logo{height:38px!important;padding:4px 8px!important;border:1px solid var(--line)}
+.drv-home{display:inline-flex;align-items:center;gap:6px;font:600 .85rem var(--f-display,Sarabun);color:var(--tax);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);order:-1;margin-left:auto}
+.drv-home:hover{border-color:var(--tax)}
+h1{color:var(--tax)!important;font-size:clamp(1.3rem,4.6vw,1.75rem)!important}
+.sub{font-size:.88rem!important;line-height:1.5}
+.toolbar{gap:8px!important}
+.toolbar .status{flex-basis:100%;display:flex;align-items:center;gap:6px}
+.toolbar .status::before{content:"";width:8px;height:8px;border-radius:50%;background:#3C8A4E;flex:none}
+.tbtn{border-radius:999px!important;padding:7px 14px!important;background:var(--surface)!important;border-color:var(--line)!important;min-height:36px}
+.tbtn:hover{border-color:var(--tax)!important;color:var(--tax)}
+nav{box-shadow:0 4px 14px -10px rgba(24,38,58,.35)}
+nav .wrap{gap:6px!important;padding-block:10px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink)!important;padding:8px 14px!important;min-height:40px;scroll-snap-align:start}
+nav button b{color:var(--accent)!important}
+nav button[aria-selected="true"]{background:var(--tax)!important;border-color:var(--tax)!important;color:#fff!important;box-shadow:0 3px 10px -4px rgba(31,92,139,.6)}
+nav button[aria-selected="true"] b{color:#FFD9B8!important}
+main .wrap{padding-block:18px 64px!important}
+.lead{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;color:var(--ink)!important;max-width:none!important}
+.wp{border-radius:14px!important;border-color:var(--line)!important;box-shadow:0 2px 10px -6px rgba(24,38,58,.25);overflow:hidden}
+.wph{background:linear-gradient(180deg,var(--tax-soft),var(--surface));padding:12px 16px!important}
+.wph h2{color:var(--tax)}
+.wph .idx{background:var(--tax)!important;border-radius:999px!important;padding:2px 9px!important}
+.obj>div{background:var(--bg)!important;border:1px solid var(--line);border-left:3px solid var(--tax);border-radius:10px!important}
+.obj>div>b{color:var(--tax)!important}
+.scroll{border-radius:10px!important}
+th{background:var(--tax-soft)!important;color:var(--tax)!important}
+select,input[type=text],input[type=number],textarea{border-radius:8px!important;padding:8px 10px!important;background:var(--surface)!important}
+@media (max-width:560px){.logo{height:30px!important}.wpb{padding:12px!important}.wph{padding:10px 12px!important}.drv-home{font-size:.8rem;padding:5px 10px}}
+@media print{header::before,.drv-home,nav{display:none!important}}
+@media (max-width:560px){.toolbar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.toolbar::-webkit-scrollbar{display:none}.toolbar>*{flex:none}.toolbar .status{flex-basis:auto}}
+nav .wrap{padding-left:max(16px,env(safe-area-inset-left,0px))!important;padding-right:16px!important}
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector("header .brand");if(b&&!document.querySelector(".drv-home")){var a=document.createElement("a");a.className="drv-home";a.href="../";a.textContent="← หน้ารวม 19 บท";b.appendChild(a)}});</script><!--/SKIN-->

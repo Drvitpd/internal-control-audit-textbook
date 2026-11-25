@@ -1,4 +1,20 @@
-<!doctype html><html lang="th"><head><meta name="gate-root" content=""><!--GATE-->
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แอปประจำเล่ม · การควบคุมภายในและการตรวจสอบภายใน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#1F5C8B;--blue:#1D3E9E;--orange:#E8731B;--ink:#1d2b3a;--mute:#5a6b7c;--line:#d9e1ea;--bg:#f6f8fb;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e6edf5;--mute:#a9b7c6;--line:#2c3a4a;--bg:#0f1720;--card:#16212d;--navy:#7fb3e0}}
+*{box-sizing:border-box}body{margin:0;font-family:Sarabun,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--line)}.bar{height:6px;background:linear-gradient(90deg,var(--orange),var(--blue))}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}.hd{padding-top:20px;padding-bottom:18px}.hd img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+h1{word-break:keep-all;font-size:1.6rem;margin:10px 0 2px;color:var(--navy)}.sub{color:var(--mute);margin:0}.au{margin:8px 0 0;font-size:.95rem}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid #C8932B;border-radius:8px;padding:12px 14px;margin:18px 0;font-size:.95rem}
+ol{list-style:none;padding:0;margin:0 0 30px}li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.t{flex:1;min-width:0}.t b{display:block}.t span{color:var(--mute);font-size:.9rem}
+.b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.b a{text-decoration:none;font-weight:600;font-size:.9rem;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.app{background:var(--navy);color:#fff}.wb{border:1px solid var(--navy);color:var(--navy)}
+@media (max-width:560px){li{flex-wrap:wrap}.b{width:100%;justify-content:stretch}.b a{flex:1;text-align:center}}
+footer{color:var(--mute);font-size:.85rem;padding:0 0 30px}</style><meta name="gate-root" content=""><!--GATE-->
 <style id="gate-css">html.gate-lock body>*:not(#gate){display:none!important}
 #gate{position:fixed;inset:0;z-index:99999;background:#F2F7FB;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Sarabun,system-ui,sans-serif;color:#1d2b3a}
 #gate .gb{background:#fff;border:1px solid #d9e1ea;border-top:5px solid #1F5C8B;border-radius:12px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 6px 24px rgba(31,56,100,.12)}
@@ -18,23 +34,7 @@ document.body.appendChild(d);var f=d.querySelector("form"),i=d.querySelector("#g
 b.onclick=function(){var s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"ซ่อน":"แสดง";i.focus()};
 f.onsubmit=async function(ev){ev.preventDefault();var h=await sha(norm(i.value));if(h===H){try{(d.querySelector("#gate-rem").checked?localStorage:sessionStorage).setItem(K,H)}catch(x){}document.documentElement.classList.remove("gate-lock");d.remove()}else{e.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";i.select()}};setTimeout(function(){i.focus()},50)}
 if(document.body)build();else document.addEventListener("DOMContentLoaded",build)})();</script>
-<!--/GATE--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>แอปประจำเล่ม · การควบคุมภายในและการตรวจสอบภายใน</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-<style>:root{--navy:#1F5C8B;--blue:#1D3E9E;--orange:#E8731B;--ink:#1d2b3a;--mute:#5a6b7c;--line:#d9e1ea;--bg:#f6f8fb;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--ink:#e6edf5;--mute:#a9b7c6;--line:#2c3a4a;--bg:#0f1720;--card:#16212d;--navy:#7fb3e0}}
-*{box-sizing:border-box}body{margin:0;font-family:Sarabun,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-header{background:var(--card);border-bottom:1px solid var(--line)}.bar{height:6px;background:linear-gradient(90deg,var(--orange),var(--blue))}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px}.hd{padding-top:20px;padding-bottom:18px}.hd img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
-h1{word-break:keep-all;font-size:1.6rem;margin:10px 0 2px;color:var(--navy)}.sub{color:var(--mute);margin:0}.au{margin:8px 0 0;font-size:.95rem}
-.note{background:var(--card);border:1px solid var(--line);border-left:4px solid #C8932B;border-radius:8px;padding:12px 14px;margin:18px 0;font-size:.95rem}
-ol{list-style:none;padding:0;margin:0 0 30px}li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
-.n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.t{flex:1;min-width:0}.t b{display:block}.t span{color:var(--mute);font-size:.9rem}
-.b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.b a{text-decoration:none;font-weight:600;font-size:.9rem;padding:7px 12px;border-radius:7px;white-space:nowrap}
-.app{background:var(--navy);color:#fff}.wb{border:1px solid var(--navy);color:var(--navy)}
-@media (max-width:560px){li{flex-wrap:wrap}.b{width:100%;justify-content:stretch}.b a{flex:1;text-align:center}}
-footer{color:var(--mute);font-size:.85rem;padding:0 0 30px}</style></head><body>
+<!--/GATE--></head><body>
 <header><div class="bar"></div><div class="wrap hd"><img src="img/logo.png" alt="Dr.VIT &amp; PD"><h1>การควบคุมภายใน<wbr> และการตรวจสอบภายใน</h1>
 <p class="sub">Internal Control and Internal Auditing · แอปประจำเล่มและคู่มือฝึก 19 บท</p>
 <p class="au">ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p></div></header>

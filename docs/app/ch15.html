@@ -300,12 +300,12 @@ const METH={"":"เลือก",inq:"สอบถาม",doc:"ตรวจเ�
 const M0={PF1:"rp",PF2:"da",PF3:"doc",PF4:"rp"};
 const STAT={"":"เลือก",closed:"ปิด (ยืนยันประสิทธิผล)",wait:"ดำเนินการครบ รอทดสอบประสิทธิผล",part:"ดำเนินการบางส่วน",late:"ล่าช้า",acc:"ปิดโดยยอมรับความเสี่ยง"};
 const S0={sep:{PF1:"wait",PF2:"part",PF3:"late",PF4:"closed"},dec:{PF1:"closed",PF2:"acc",PF3:"closed",PF4:"closed"}};
-const CRIT=[["c1","ตอบสาเหตุ"],["c2","ทำงานตามที่ออกแบบ"],["c3","ทำงานต่อเนื่อง"],["c4","ความเสี่ยงคงเหลืออยู่ในระดับที่ยอมรับได้"]];
+const CRIT=[["c1","ตอบสาเหตุ"],["c2","ทำงานตามที่ออกแบบ"],["c3","ทำงานต่อเนื่อง"],["c4","ความเสี่ยงที่เหลืออยู่อยู่ในระดับที่ยอมรับได้"]];
 const C0={c1:true,c2:false,c3:false,c4:false};
 /* E */
 const MKT=1482,MAIN5=1170,EXCESS=5.62,UNEXPL=0.72,TRIG_PCT=5,TRIG_MB=1,CHARTER_MB=5;
 const Q3=[3,127],Q4=[1,48];
-const STEPS=[["s1","ผู้ตรวจยืนยันข้อเท็จจริงและวัดความเสี่ยงคงเหลือ"],["s2","หัวหน้าหน่วยงานประเมินเทียบระดับที่องค์กรยอมรับได้"],["s3","หารือกับผู้บริหารระดับสูง"],["s4","สื่อสารต่อคณะกรรมการตรวจสอบถ้ายังไม่ได้ข้อยุติ"]];
+const STEPS=[["s1","ผู้ตรวจยืนยันข้อเท็จจริงและวัดความเสี่ยงที่เหลืออยู่"],["s2","หัวหน้าหน่วยงานประเมินเทียบระดับที่องค์กรยอมรับได้"],["s3","หารือกับผู้บริหารระดับสูง"],["s4","สื่อสารต่อคณะกรรมการตรวจสอบถ้ายังไม่ได้ข้อยุติ"]];
 const ORD={"":"ลำดับ","1":"1","2":"2","3":"3","4":"4"};
 const JSEL={"":"เลือก",info:"ไม่เกินระดับ ไม่ยกระดับ รายงานคณะกรรมการเพื่อทราบพร้อมเงื่อนไขการเปิดใหม่",esc:"ยกระดับต่อคณะกรรมการตามมาตรฐาน 11.5 ทันที",none:"ปิดเรื่องโดยไม่ต้องรายงาน เพราะต่ำกว่า 5 ล้านบาท"};
 /* F */
@@ -363,13 +363,13 @@ function introHTML(){const fu=fuHours();return `<p class="lead">ผู้เร�
 ${wp("0","เรื่องที่เกิดขึ้น","บทที่ 15 · มิ.ย. ถึง ธ.ค. 25X6",`<ol class="tl">${TL.map(e=>`<li><b>${e[0]}</b><span>${esc(e[1])}</span></li>`).join("")}</ol>
 <div class="kpi"><div><b>55</b><span>ชั่วโมงทำรายงานในงบของงาน</span></div><div><b>9</b><span>หน้าของรายงาน</span></div><div><b>11</b><span>ผู้รับภายใน</span></div><div><b>${fu.tot}</b><span>ชั่วโมงติดตามผลจาก 800</span></div></div>`)}
 ${wp("0","บุคคลในเรื่อง","",`<div class="facts">${PEOPLE.map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join("")}</div>`)}
-${wp("0","ลำดับงานในแอป","ใช้เวลาประมาณ 90 ถึง 120 นาที",`<div class="flow"><div>วางข้อตรวจพบเข้าวัตถุประสงค์และสรุปสามชั้น (A)</div><div>ตรวจร่างตามคุณลักษณะ 7 ข้อและเขียนสรุปหนึ่งหน้า (B)</div><div>เลือกผู้รับและตัดสินฉบับแก้ (C)</div><div>เลือกวิธียืนยันและสถานะสองวันที่ (D)</div><div>คำนวณความเสี่ยงคงเหลือและเดินลำดับขั้น 11.5 (E)</div><div>จัดแดชบอร์ดสี่ช่องและธีม (F)</div></div>
+${wp("0","ลำดับงานในแอป","ใช้เวลาประมาณ 90 ถึง 120 นาที",`<div class="flow"><div>วางข้อตรวจพบเข้าวัตถุประสงค์และสรุปสามชั้น (A)</div><div>ตรวจร่างตามคุณลักษณะ 7 ข้อและเขียนสรุปหนึ่งหน้า (B)</div><div>เลือกผู้รับและตัดสินฉบับแก้ (C)</div><div>เลือกวิธียืนยันและสถานะสองวันที่ (D)</div><div>คำนวณความเสี่ยงที่เหลืออยู่และเดินลำดับขั้น 11.5 (E)</div><div>จัดแดชบอร์ดสี่ช่องและธีม (F)</div></div>
 <p class="small muted">ตัวเลขเป็นผลสรุปของบท ผลป้อนกลับตรวจความสอดคล้องกับบท และตรวจถ้อยคำด้วยรายการคำที่กำหนด จึงจับคำที่เกินหลักฐานได้เพียงบางส่วน ไม่ได้แทนการสอบทานของหัวหน้าหน่วยงาน งานบันทึกในเบราว์เซอร์นี้เท่านั้น</p>
 <p class="small muted">LO ที่ฝึก: LO 15.2 ถึง 15.5 · CIA 2025 ส่วนที่ 3 หัวข้อ D4 ถึง D8</p>
 <div class="btnrow"><button class="btn" id="btnStart" type="button">เริ่มที่โมดูล A</button></div>${keyBox(HAS_KEY?esc(KEY.intro):"")}`)}
 ${wp("0","แหล่งจริงที่ใช้เทียบ","ชื่อทางการ ไม่ยกเนื้อหามาตรฐาน",`<ul class="links"><li>The Institute of Internal Auditors (ค.ศ. 2024) Global Internal Audit Standards มาตรฐาน 11.3 11.4 11.5 14.5 15.1 และ 15.2</li><li>The Institute of Internal Auditors (ค.ศ. 2024) CIA Exam Syllabus ส่วนที่ 3</li><li>ประกาศตลาดหลักทรัพย์แห่งประเทศไทย เรื่อง คุณสมบัติและขอบเขตการดำเนินงานของคณะกรรมการตรวจสอบ พ.ศ. 2558 ข้อ 7(6)</li></ul>`)}`}
 /* ----- A ----- */
-function AHTML(){const a=S.a;return `<p class="lead">วางข้อตรวจพบและข้อสังเกตเข้าวัตถุประสงค์ของงาน แล้วเลือกข้อสรุปรายวัตถุประสงค์และข้อสรุปของงานตามมาตราวัด 3 ระดับ (หัวข้อ 15.2.4 และ 15.2.5 แบบ T15-02)</p>
+function AHTML(){const a=S.a;return `<p class="lead">วางข้อตรวจพบและข้อสังเกตเข้าวัตถุประสงค์ของงานที่ได้รับมอบหมาย แล้วเลือกข้อสรุปรายวัตถุประสงค์และข้อสรุปของงานตามมาตราวัด 3 ระดับ (หัวข้อ 15.2.4 และ 15.2.5 แบบ T15-02)</p>
 ${wp("A1","วางข้อตรวจพบเข้าวัตถุประสงค์","T15-02 ส่วนที่ 2",`<div class="obj">${ITEMS.map(x=>`<div><b>${esc(x.t)}</b><span class="small muted">ระดับ ${LVT[x.lv]}</span><label class="f">วัตถุประสงค์<select data-ao="${x.id}">${opts(OBJSEL,a.o[x.id])}</select></label><div class="fb" id="fbA-${x.id}"></div></div>`).join("")}</div>`)}
 ${wp("A2","ข้อสรุปรายวัตถุประสงค์และของงาน","กฎตั้งต้นเป็นจุดเริ่ม ไม่ใช่สูตร",`<div class="obj">${OBJ.map(([k,t])=>`<div><b>วัตถุประสงค์ ${esc(t)}</b><label class="f">ข้อสรุป<select data-al="${k}">${opts(SCALE,a.l[k])}</select></label><div class="fb" id="fbA-${k}"></div></div>`).join("")}<div><b>ข้อสรุปของงาน IA-25X6-02</b><label class="f">ข้อสรุป<select data-al="all">${opts(SCALE,a.l.all)}</select></label><div class="fb" id="fbA-all"></div></div></div>
 <div class="note small">ความเสียหายตั้งแต่ 5 ล้านบาทที่ยังไม่ได้คืน: ไม่พบ · การทุจริตที่มีมูล: ไม่พบ</div>${keyBox(HAS_KEY?esc(KEY.A):"")}`)}`}
@@ -423,8 +423,8 @@ function checkD(){const d=S.d;let ok=0,any=0;
   const cc=CRIT.filter(([k])=>d.c[k]!==C0[k]);if(CRIT.some(([k])=>d.c[k])){any++;if(!cc.length){ok++;render("fbD-crit",[["ok","ผ่านเฉพาะเกณฑ์ตอบสาเหตุ ข้ออื่นยังไม่มีรายการพอทดสอบ"]])}else render("fbD-crit",[["ng","ทบทวน: "+cc.map(([,t])=>t).join(" · ")]])}else render("fbD-crit",[]);
   dot("D",ok===PF.length*3+1?"ok":any?"part":"")}
 /* ----- E ----- */
-function EHTML(){const e=S.e,R=resid();return `<p class="lead">คำนวณความเสี่ยงคงเหลือของกลุ่มวัตถุดิบที่ไม่อยู่ในช่องราคาอ้างอิง แล้วเดินลำดับขั้นของมาตรฐาน 11.5 (หัวข้อ 15.6 แบบ T15-05)</p>
-${wp("E1","ความเสี่ยงคงเหลือของ PF-02","T15-05 ส่วนที่ 2",`<div class="facts"><div><b>${MKT.toLocaleString("en-US")}</b>ล้านบาท การซื้อราคาตลาดทั้งหมดต่อปี</div><div><b>${MAIN5.toLocaleString("en-US")}</b>ล้านบาท วัตถุดิบ 5 กลุ่มหลักในช่องราคาอ้างอิง</div><div><b>${EXCESS}</b>ล้านบาท ส่วนเกินเพดานทั้งปี</div><div><b>${UNEXPL}</b>ล้านบาท ส่วนเกินที่อธิบายไม่ได้ทั้งปี</div></div>
+function EHTML(){const e=S.e,R=resid();return `<p class="lead">คำนวณความเสี่ยงที่เหลืออยู่ของกลุ่มวัตถุดิบที่ไม่อยู่ในช่องราคาอ้างอิง แล้วเดินลำดับขั้นของมาตรฐาน 11.5 (หัวข้อ 15.6 แบบ T15-05)</p>
+${wp("E1","ความเสี่ยงที่เหลืออยู่ของ PF-02","T15-05 ส่วนที่ 2",`<div class="facts"><div><b>${MKT.toLocaleString("en-US")}</b>ล้านบาท การซื้อราคาตลาดทั้งหมดต่อปี</div><div><b>${MAIN5.toLocaleString("en-US")}</b>ล้านบาท วัตถุดิบ 5 กลุ่มหลักในช่องราคาอ้างอิง</div><div><b>${EXCESS}</b>ล้านบาท ส่วนเกินเพดานทั้งปี</div><div><b>${UNEXPL}</b>ล้านบาท ส่วนเกินที่อธิบายไม่ได้ทั้งปี</div></div>
 <div class="calc"><label class="f">กลุ่มที่เหลือ (ล้านบาท)<input type="number" step="any" id="eRest" value="${esc(e.v.rest)}"></label><label class="f">สัดส่วนของกลุ่มที่เหลือ (ร้อยละ)<input type="number" step="any" id="ePct" value="${esc(e.v.pct)}"></label><label class="f">ค่ากลางที่อธิบายไม่ได้ (ล้านบาทต่อปี)<input type="number" step="any" id="eMid" value="${esc(e.v.mid)}"></label><label class="f">ขอบบนทางระมัดระวัง (ล้านบาทต่อปี)<input type="number" step="any" id="eUp" value="${esc(e.v.up)}"></label></div><div class="fb" id="fbE-v"></div>
 <div class="kpi"><div><b>ร้อยละ ${R.q3}</b><span>อนุมัติหลังสั่งซื้อ ไตรมาส 3 (${Q3[0]} จาก ${Q3[1]} ใบ)</span></div><div><b>ร้อยละ ${R.q4}</b><span>อนุมัติหลังสั่งซื้อด้วยมือ ไตรมาส 4 (${Q4[0]} จาก ${Q4[1]} ใบ)</span></div><div><b>ร้อยละ ${TRIG_PCT} หรือ ${TRIG_MB} ล้านบาทต่อปี</b><span>เงื่อนไขติดตามที่ทำให้เปิดเรื่องใหม่ 2 ข้อ (กำหนดโดยหัวหน้าหน่วยงาน ไม่ใช่ระดับที่ยอมรับได้)</span></div></div>`)}
 ${wp("E2","ลำดับขั้นและการตัดสิน","มาตรฐาน 11.5",`<div class="obj">${STEPS.map(([k,t])=>`<div><b>${t}</b><label class="f">ลำดับ<select data-eo="${k}">${opts(ORD,e.o[k])}</select></label></div>`).join("")}</div><div class="fb" id="fbE-o"></div>
@@ -435,7 +435,7 @@ function checkE(){const e=S.e,R=resid();let ok=0,any=0;const L=[];
   [["rest",R.rest,0.5,"กลุ่มที่เหลือ 1,482 หัก 1,170"],["pct",R.pct,0.05,"312 หาร 1,482"],["mid",R.mid,0.005,"0.72 คูณสัดส่วน"],["up",R.up,0.005,"สมมติว่าส่วนที่อธิบายไม่ได้ทั้งหมดอยู่ในกลุ่มที่เหลือ"]].forEach(([k,x,t,h])=>{const v=e.v[k];if(v===""||v==null)return;any++;const g=near(v,x,t);if(g)ok++;L.push([g?"ok":"ng",(g?"ตรงกับบท: ":"ทบทวน: ")+h+(g?" = "+x:"")])});
   render("fbE-v",L.map(([c,t])=>[c,t.replace(" = "," ได้ ")]));
   const ord=STEPS.map(([k])=>e.o[k]);if(ord.some(Boolean)){any++;const g=ord.join("")==="1234";if(g)ok++;render("fbE-o",[[g?"ok":"ng",g?"ลำดับตรงกับมาตรฐาน 11.5":"ยืนยันข้อเท็จจริงก่อนประเมิน และหารือก่อนสื่อสารต่อคณะกรรมการ"]])}else render("fbE-o",[]);
-  if(e.j){any++;const g=e.j==="info";if(g)ok++;render("fbE-j",[[g?"ok":"ng",g?"ค่ากลางและขอบบนอยู่ในระดับที่ยอมรับได้ (กฎบัตร และจุดเทียบตามร่างตารางที่ 4.12) จึงรายงานเพื่อทราบพร้อมเงื่อนไขติดตาม":(e.j==="esc"?"ความเสี่ยงคงเหลือยังอยู่ในระดับที่ยอมรับได้ จึงยังไม่ยกระดับ":"การยอมรับยังควรรายงานคณะกรรมการเพื่อทราบ")]])}else render("fbE-j",[]);
+  if(e.j){any++;const g=e.j==="info";if(g)ok++;render("fbE-j",[[g?"ok":"ng",g?"ค่ากลางและขอบบนอยู่ในระดับที่ยอมรับได้ (กฎบัตร และจุดเทียบตามร่างตารางที่ 4.12) จึงรายงานเพื่อทราบพร้อมเงื่อนไขติดตาม":(e.j==="esc"?"ความเสี่ยงที่เหลืออยู่ยังอยู่ในระดับที่ยอมรับได้ จึงยังไม่ยกระดับ":"การยอมรับยังควรรายงานคณะกรรมการเพื่อทราบ")]])}else render("fbE-j",[]);
   const a=parseFloat(e.t.a),n=parseFloat(e.t.n),u=parseFloat(e.t.u)||0;
   if(isFinite(a)&&isFinite(n)&&n>0){const t=trig(a,n,u);render("fbE-t",[[t.hit?"ng":"ok",`ร้อยละ ${t.pct}`+(t.hit?" เข้าเงื่อนไข เปิดเรื่องใหม่และเริ่มที่การหารือกับผู้บริหารระดับสูง":" ยังอยู่ในเงื่อนไข เฝ้าดูต่อ")]])}else render("fbE-t",[]);
   dot("E",ok===6?"ok":any?"part":"")}
@@ -485,7 +485,7 @@ function csv(){const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const L=[];con
   DRAFT.forEach(x=>row("B คุณลักษณะ",x.t,ATTR[S.b.m[x.id]]||"-"));row("B สรุป","สรุปสำหรับผู้บริหาร",S.b.sum);
   RCP.forEach(r=>row("C ผู้รับ",r.t,RSEL[S.c.r[r.id]]||"-"));row("C ฉบับแก้","นัยสำคัญ",ERRSEL[S.c.err]||"-");row("C ฉบับแก้","ผู้รับ",WHOSEL[S.c.who]||"-");
   PF.forEach(p=>row("D ทะเบียน",p.n,[METH[S.d.m[p.id]]||"-","30 ก.ย. "+(STAT[S.d.s.sep[p.id]]||"-"),"31 ธ.ค. "+(STAT[S.d.s.dec[p.id]]||"-")].join(" · ")));
-  row("E ความเสี่ยงคงเหลือ","กลุ่มที่เหลือ สัดส่วน ค่ากลาง ขอบบน",[S.e.v.rest,S.e.v.pct,S.e.v.mid,S.e.v.up].join(" · "));row("E การตัดสิน","",JSEL[S.e.j]||"-");
+  row("E ความเสี่ยงที่เหลืออยู่","กลุ่มที่เหลือ สัดส่วน ค่ากลาง ขอบบน",[S.e.v.rest,S.e.v.pct,S.e.v.mid,S.e.v.up].join(" · "));row("E การตัดสิน","",JSEL[S.e.j]||"-");
   PANELS.forEach(([k,t])=>row("F แดชบอร์ด",t,PSEL[S.f.p[k]]||"-"));THEMES.forEach(x=>row("F ธีม",x.t,TSEL[S.f.t[x.id]]||"-"));return "﻿"+L.join("\r\n")}
 async function doExport(){const blob=new Blob([csv()],{type:"text/csv"});const name="ia-replab-ch15.csv";let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){}
   if(dl){try{await dl.save({filename:name,data:blob});toast("บันทึกไฟล์แล้ว");return}catch(e){toast(e&&e.code==="declined"?"ยกเลิกการบันทึกไฟล์":"บันทึกไฟล์ไม่สำเร็จ ลองอีกครั้ง");return}}

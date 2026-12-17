@@ -1,0 +1,42 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แจ้งปัญหาและข้อผิดพลาด · การควบคุมภายในและการตรวจสอบภายใน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--navy:#1F5C8B;--blue:#1D3E9E;--orange:#E8731B;--ink:#1d2b3a;--mute:#5a6b7c;--line:#d9e1ea;--bg:#f6f8fb;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#e6edf5;--mute:#a9b7c6;--line:#2c3a4a;--bg:#0f1720;--card:#16212d;--navy:#7fb3e0}}
+*{box-sizing:border-box}body{margin:0;font-family:Sarabun,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--card);border-bottom:1px solid var(--line)}.bar{height:6px;background:linear-gradient(90deg,var(--orange),var(--blue))}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}.hd{padding-top:20px;padding-bottom:18px}.hd img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+h1{word-break:keep-all;font-size:1.6rem;margin:10px 0 2px;color:var(--navy)}.sub{color:var(--mute);margin:0}.au{margin:8px 0 0;font-size:.95rem}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid #C8932B;border-radius:8px;padding:12px 14px;margin:18px 0;font-size:.95rem}
+ol{list-style:none;padding:0;margin:0 0 30px}li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}
+.n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.t{flex:1;min-width:0}.t b{display:block}.t span{color:var(--mute);font-size:.9rem}
+.b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.b a{text-decoration:none;font-weight:600;font-size:.9rem;padding:7px 12px;border-radius:7px;white-space:nowrap}
+.app{background:var(--navy);color:#fff}.wb{border:1px solid var(--navy);color:var(--navy)}
+@media (max-width:560px){li{flex-wrap:wrap}.b{width:100%;justify-content:stretch}.b a{flex:1;text-align:center}}
+footer{color:var(--mute);font-size:.85rem;padding:0 0 30px}</style><style>h2{color:var(--navy);font-size:1.2rem;margin:26px 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0}
+.card ol{list-style:decimal;padding-left:22px;margin:6px 0}.card li{display:list-item;background:none;border:0;padding:2px 0;margin:0}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;margin:6px 0}
+.wait{color:var(--mute);font-style:normal}code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--navy);white-space:nowrap}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}a{color:var(--navy)}</style></head><body>
+<header><div class="bar"></div><div class="wrap hd"><img src="../img/logo.png" alt="Dr.VIT &amp; PD"><h1>แจ้งปัญหาและข้อผิดพลาด</h1>
+<p class="sub">ตำรา การควบคุมภายในและการตรวจสอบภายใน · ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p></div></header><main class="wrap">
+<div class="note">หน้านี้สำหรับแจ้งปัญหาการเปิดแอปประจำบทหรือคู่มือฝึก และแจ้งข้อผิดพลาดที่พบในเล่ม คณะผู้เขียนตรวจทุกเรื่องกับต้นฉบับและมาตรฐานฉบับภาษาไทยก่อนตอบ และตอบกลับภายใน 3 วันทำการเมื่อผู้แจ้งให้อีเมลไว้</div>
+<h2>เปิดแอปหรือคู่มือฝึกไม่ได้ ลองตรวจก่อน</h2>
+<div class="card"><ol>
+<li>ดูป้าย <b>บทที่</b> บนหน้าใส่รหัส ว่าตรงกับบทที่ต้องการเปิด แต่ละบทใช้รหัสของตนเอง รหัสของบทหนึ่งเปิดบทอื่นไม่ได้</li>
+<li>รหัสพิมพ์ไว้ที่แถบแอปในหน้าเปิดบท ขึ้นต้นด้วย <code>IA</code> ตามด้วยเลขบทสองหลัก เช่น บทที่ 7 ขึ้นต้นด้วย <code>IA07</code> ตัวพิมพ์เล็กหรือใหญ่ก็ได้</li>
+<li>รหัสเดียวกันใช้เปิดทั้งแอปประจำบทและคู่มือฝึกของบทนั้น</li>
+<li>ถ้าเพิ่งมีการปรับแอป ให้กดโหลดหน้าใหม่ หรือรอประมาณ 2 นาทีแล้วเปิดอีกครั้ง</li>
+<li>สแกน QR ไม่ได้ ให้พิมพ์ที่อยู่ที่พิมพ์ไว้ใต้ QR ลงในเบราว์เซอร์แทน</li>
+</ol></div>
+<h2>พบข้อผิดพลาดในเล่ม</h2>
+<div class="card">กรุณาดู <a href="../errata/">รายการแก้ไขในเล่ม</a> ก่อน ถ้ายังไม่มีเรื่องที่พบ แจ้งผ่านแบบฟอร์มด้านล่าง พร้อมเล่ม บท เลขหน้า และข้อความเดิมที่พบ</div>
+<h2>แบบฟอร์มแจ้งปัญหา</h2>
+<div class="card" id="form"><p>แบบฟอร์มเปิดได้โดยไม่ต้องลงชื่อเข้าใช้ Google <b>ห้ามกรอกรหัสเข้าแอปเต็ม</b> แบบฟอร์มถามเฉพาะ 4 ตัวแรก เช่น IA07</p>
+<p id="fb"></p></div>
+<script>(function(){var FORM_URL="";var el=document.getElementById("fb");
+if(FORM_URL){el.innerHTML='<a class="btn" href="'+FORM_URL+'" target="_blank" rel="noopener">เปิดแบบฟอร์มแจ้งปัญหา</a>';}
+else{el.innerHTML='<span class="wait">แบบฟอร์มกำลังจัดเตรียม จะเปิดใช้ในเร็ว ๆ นี้</span>';}})();</script>
+<footer><p><a href="../">หน้ารวมแอปและคู่มือฝึก</a> · <a href="../support/">แจ้งปัญหา</a> · <a href="../errata/">รายการแก้ไขในเล่ม</a></p><p>© 2569 ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา</p></footer></main></body></html>
